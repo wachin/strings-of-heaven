@@ -1,5 +1,10 @@
 # Desktop catalog editor (PyQt6)
 
+> 🇪🇸 **¿Estás aprendiendo?** Hay una guía paso a paso en español, pensada para
+> quien empieza: [`docs/GUIA-PRINCIPIANTES.md`](../../docs/GUIA-PRINCIPIANTES.md).
+> Cubre cómo encender el servidor de desarrollo, cómo añadir canciones con este
+> editor y cómo publicarlas.
+
 A desktop form **identical to the web one** that writes one JSON file per song
 into `shared/data/catalog/`. It exists so songs can be reviewed carefully, one at
 a time, and then published to everybody with a normal `git commit` + `git push`.

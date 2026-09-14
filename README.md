@@ -1170,6 +1170,7 @@ bumped once a dataset arrives so memoized selectors (`selectAllSuffixes`,
 | Document | What it covers |
 |---|---|
 | **README.md** (this file) | What the project is, how to run it, how to publish songs |
+| [`docs/GUIA-PRINCIPIANTES.md`](./docs/GUIA-PRINCIPIANTES.md) | **En español.** Guía paso a paso para quien está aprendiendo: qué es el servidor de desarrollo, cómo encenderlo, cómo añadir canciones con el editor y cómo publicarlas |
 | [`docs/CHORD_NAMES.md`](./docs/CHORD_NAMES.md) | **Every chord name the app can show**, per root note and instrument, generated from the data |
 | [`ROADMAP.md`](./ROADMAP.md) | Full implementation plan, third-party submodule guide, data model, conventions |
 | [`AGENT-HANDOFF.md`](./AGENT-HANDOFF.md) | Exact project state for the next agent: what works, every bug found with its root cause, and what is pending |

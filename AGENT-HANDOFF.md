@@ -1125,6 +1125,32 @@ Sigue en pie la decisión ya registrada: las canciones del catálogo se muestran
 **solo lectura**, con un botón **"Sugerir cambio"** que pasa por revisión, en lugar
 de Edit/Delete directos.
 
+### 21.3 `docs/GUIA-PRINCIPIANTES.md` — guía en español
+
+El propietario no entendía la explicación del dev server y pidió una versión
+«como para un estudiante de colegio de informática», con los comandos exactos y
+las instrucciones del editor de canciones. Se creó esa guía **en español**, con:
+
+- **Qué es cada cosa**: tabla comparando la web publicada (`wachin.github.io`)
+  contra el servidor de desarrollo (`127.0.0.1:5173`), y una analogía del mesero
+  para explicar qué es un servidor de desarrollo.
+- **Por qué el servidor del agente se apaga**: cada comando del agente corre en
+  una **caja temporal que se destruye al terminar** (como un salón que se vacía y
+  se apaga tras cada clase), así que cualquier servidor que encienda muere con
+  ella. La solución es que el usuario lo encienda en **su** terminal.
+- **Los comandos**, destacados: `cd web && npm run dev`, `Ctrl + C` para parar,
+  `lsof -ti:5173 | xargs kill` si el puerto está ocupado.
+- **Añadir canciones paso a paso** con `python tools/song-editor/main.py`:
+  rellenar campos, las 4 reglas del body, comprobar con la vista previa y los
+  badges, guardar, y usar *Import from Catalogo/\*.txt*.
+- **Publicar**: los 3 comandos de git explicados en una línea cada uno, **y qué
+  hacer si no sabe git** (guardar y avisar al administrador).
+- **Problemas comunes** (tabla síntoma → causa → solución) y un **glosario**.
+
+`docs/GUIA-PRINCIPIANTES.md` es la única documentación en español aparte de este
+handoff; el resto del repo está en inglés. Enlazada desde el README y desde
+`tools/song-editor/README.md`.
+
 ---
 
 **Estado: LISTO PARA CONTINUAR** ✅
