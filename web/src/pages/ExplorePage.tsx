@@ -159,11 +159,21 @@ export function ExplorePage() {
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-          {filtered.map((chord) => (
-            <ChordCard key={chord.suffix} chordKey={chord.key} suffix={chord.suffix} />
-          ))}
-        </div>
+        <>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+            {filtered.map((chord) => (
+              <ChordCard key={chord.suffix} chordKey={chord.key} suffix={chord.suffix} />
+            ))}
+          </div>
+
+          {/* Clicking a card opens the chord page with every voicing, which is
+              not obvious from the card alone. */}
+          <p className="rounded-lg border border-indigo-200 bg-indigo-50 px-4 py-3 text-center text-sm text-indigo-700 dark:border-indigo-900 dark:bg-indigo-950/40 dark:text-indigo-300">
+            {filtered.length === 1
+              ? 'Click on the found chord to view the variations.'
+              : 'Click on any chord to view its variations.'}
+          </p>
+        </>
       )}
     </section>
   );

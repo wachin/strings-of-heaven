@@ -205,3 +205,41 @@ describe('ExplorePage — searching another note', () => {
     expect(countLine()).toContain('for G on guitar');
   });
 });
+
+describe('ExplorePage — telling the user the chord is clickable', () => {
+  const search = () => screen.getByRole('searchbox', { name: 'Search chords' });
+
+  it('invites the user to open the single chord that was found', async () => {
+    const user = userEvent.setup();
+    renderExplore();
+
+    await user.type(search(), 'Cm');
+
+    expect(
+      screen.getByText('Click on the found chord to view the variations.'),
+    ).toBeInTheDocument();
+  });
+
+  it('uses the plural wording when several chords are listed', () => {
+    renderExplore();
+
+    expect(screen.getByText('Click on any chord to view its variations.')).toBeInTheDocument();
+  });
+
+  it('gives the card a tooltip saying it opens the variations', () => {
+    renderExplore();
+
+    const card = screen.getByText('C Major').closest('a');
+    expect(card).toHaveAttribute('title', 'C Major — open to view all its variations');
+  });
+
+  it('shows no hint when nothing matched', async () => {
+    const user = userEvent.setup();
+    renderExplore();
+
+    await user.type(search(), 'zzz');
+
+    expect(screen.getByText(/No chords match/)).toBeInTheDocument();
+    expect(screen.queryByText(/to view the variations/)).not.toBeInTheDocument();
+  });
+});
