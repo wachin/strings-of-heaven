@@ -1,8 +1,9 @@
 Abre mis ojos
 Danilo Montero
 
+[Verso x2]
 E
-Abre mis ojos oh Cristo
+Abre mis ojos Oh Cristo
 B
 Abre mis ojos Te pido
            A
@@ -10,7 +11,7 @@ Yo quiero verte
               E
 Yo quiero verte
 
-[Coro]
+[Coro x2]
            B           C#m
 Y contemplar Tu Majestad
 A                       B
@@ -22,7 +23,7 @@ Cuando cantamos:
         B
 Santo, Santo
 
-[Puente]
+[Interludio x2]
  E
 Santo, Santo, Santo
  B
@@ -32,6 +33,10 @@ Santo, Santo, Santo
  E
 Yo quiero verte.
 
+[Verso x2]
 
+[Coro x2]
 
+[Interludio x2]
 
+[Coro x2]
