@@ -1,10 +1,15 @@
-import { pianoKeys } from '@shared/diagrams/piano';
-import { pitchClassOf } from '@shared/engine/music_theory';
+import { pianoKeys, type PianoKey } from '@shared/diagrams/piano';
+import { pianoInversionPitches } from '@shared/engine/piano_voicings';
 import type { ChordPosition } from '@shared/types';
 
 interface PianoChordDiagramProps {
   position: ChordPosition;
   label: string;
+  /**
+   * Absolute MIDI pitches to mark (the inversions place the notes in different
+   * octaves). Defaults to the root position built from `position.frets`.
+   */
+  pitches?: number[];
 }
 
 /**
@@ -13,10 +18,20 @@ interface PianoChordDiagramProps {
  * white on a black key). Not tied to the app theme — the keyboard is always
  * black and white so it stays easy to read in dark mode too.
  */
-export function PianoChordDiagram({ position, label }: PianoChordDiagramProps) {
+export function PianoChordDiagram({ position, label, pitches }: PianoChordDiagramProps) {
   const noteNames = position.frets as string[];
   const layout = pianoKeys(2);
-  const active = new Set<number>(noteNames.map((name) => pitchClassOf(name)));
+  const midis = pitches ?? pianoInversionPitches(noteNames, 0);
+
+  // A key is identified by pitch class and octave (layout octave 0 = C4..B4).
+  const active = new Set<string>(
+    midis.map((midi) => {
+      const octave = Math.floor(midi / 12) - 5;
+      return `${((midi % 12) + 12) % 12}:${octave}`;
+    }),
+  );
+  const isActive = (k: PianoKey) => active.has(`${k.pitchClass}:${k.octave}`);
+
   const ariaLabel = `${label} chord on piano: press ${noteNames.join(', ')}`;
 
   const whiteKeys = layout.keys.filter((k) => k.type === 'white');
@@ -59,7 +74,7 @@ export function PianoChordDiagram({ position, label }: PianoChordDiagramProps) {
 
       {/* Chord notes: black dot near the bottom of a white key */}
       {whiteKeys
-        .filter((k) => active.has(k.pitchClass))
+        .filter(isActive)
         .map((k) => (
           <circle
             key={`wd${k.index}`}
@@ -72,7 +87,7 @@ export function PianoChordDiagram({ position, label }: PianoChordDiagramProps) {
 
       {/* Chord notes: white dot on a black key */}
       {blackKeys
-        .filter((k) => active.has(k.pitchClass))
+        .filter(isActive)
         .map((k) => (
           <circle
             key={`bd${k.index}`}

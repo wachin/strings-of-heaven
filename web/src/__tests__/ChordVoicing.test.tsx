@@ -50,14 +50,48 @@ describe('ChordVoicing — piano inversions', () => {
     expect(screen.getByText('E/B')).toBeInTheDocument();
   });
 
-  it('does not show inversion controls for guitar', () => {
+  it('moves the marked keys when changing inversion', async () => {
+    const user = userEvent.setup();
+    renderPiano();
+
+    const dots = () =>
+      Array.from(document.querySelectorAll('svg circle')).map((c) => c.getAttribute('cx')).sort();
+    const before = dots();
+    expect(before).toHaveLength(3);
+
+    await user.click(screen.getByRole('button', { name: 'Next inversion' }));
+    const after = dots();
+    expect(after).toHaveLength(3);
+    expect(after).not.toEqual(before);
+  });
+
+  it('cycles the fingering positions for guitar', async () => {
+    const user = userEvent.setup();
     render(
       <Provider store={createAppStore()}>
         <ChordVoicing chordKey="E" suffix="major" instrument="guitar" label="E" />
       </Provider>,
     );
 
-    expect(screen.getByRole('img', { name: /E Major chord on guitar/ })).toBeInTheDocument();
-    expect(screen.queryByText('Root')).not.toBeInTheDocument();
+    expect(screen.getByText('Position 1')).toBeInTheDocument();
+    const first = screen.getByRole('img', { name: /E Major chord on guitar/ }).getAttribute('aria-label');
+
+    await user.click(screen.getByRole('button', { name: 'Next position' }));
+
+    expect(screen.getByText('Position 2')).toBeInTheDocument();
+    const second = screen.getByRole('img', { name: /E Major chord on guitar/ }).getAttribute('aria-label');
+    expect(second).not.toBe(first);
+  });
+
+  it('draws the guitar diagram in plain black and white', () => {
+    render(
+      <Provider store={createAppStore()}>
+        <ChordVoicing chordKey="E" suffix="major" instrument="guitar" label="E" />
+      </Provider>,
+    );
+
+    const svg = screen.getByRole('img', { name: /E Major chord on guitar/ });
+    expect(svg.innerHTML).not.toMatch(/indigo/);
+    expect(svg.querySelector('rect')?.getAttribute('class')).toContain('fill-white');
   });
 });

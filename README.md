@@ -35,7 +35,8 @@ Strings Of Heaven lets musicians look up chord diagrams, explore scales, learn m
 - **Clickable chords** — tap any chord in a song to open its diagram
 - **Hover preview** — hover (or keyboard-focus) a chord in the body to see its diagram in a small popover (for piano, its inversions are clickable there too)
 - **Chords panel** — a side panel with the song's chords and **Guitar / Ukulele / Piano** tabs; switching a tab changes the diagrams and the hover preview for the whole page
-- **Piano inversions** — each piano chord has `‹ Root ›`, `‹ Inversion #1 ›`, `‹ Inversion #2 ›`… like chord sites, and the keyboard is plain black and white with a dot on each note
+- **Voicing navigation** — every chord has `‹ ›` arrows: piano shows `Root` / `Inversion #1` / `Inversion #2`… (the notes move to different octaves, so the keyboard really changes), guitar and ukulele walk through their fingerings (`Position 1`, `Position 2`, …)
+- **Black and white diagrams** — guitar, ukulele and piano diagrams are plain black on white, like chord sites, in both light and dark mode
 - **Section headers** — `[Verse 1]`, `[Chorus]`, `[Bridge]` are detected and styled
 - **Search & edit** — search your songs by title, artist or content; edit them in place
 - **Desktop catalog editor** — a PyQt6 app that publishes reviewed songs to everybody (see below)

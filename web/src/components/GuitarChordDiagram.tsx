@@ -46,6 +46,9 @@ export function GuitarChordDiagram({
       aria-label={`${label} chord on ${instrumentName}, ${positionLabel}: frets ${fretText}`}
       className="mx-auto block h-auto max-w-full"
     >
+      {/* Plain white background: the diagram is black on white in both themes. */}
+      <rect x={0} y={0} width={layout.width} height={layout.height} rx={6} className="fill-white" />
+
       {Array.from({ length: layout.fretsShown }, (_, i) => i + 1).map((f) => (
         <line
           key={`f${f}`}
@@ -53,7 +56,7 @@ export function GuitarChordDiagram({
           x2={layout.stringX(strings - 1)}
           y1={layout.fretLineY(f)}
           y2={layout.fretLineY(f)}
-          className="stroke-slate-300 dark:stroke-slate-700"
+          className="stroke-slate-800"
           strokeWidth={1.5}
         />
       ))}
@@ -65,7 +68,7 @@ export function GuitarChordDiagram({
           x2={layout.stringX(s)}
           y1={layout.nutY}
           y2={layout.fretLineY(layout.fretsShown)}
-          className="stroke-slate-400 dark:stroke-slate-500"
+          className="stroke-slate-900"
           strokeWidth={1.25}
         />
       ))}
@@ -77,7 +80,7 @@ export function GuitarChordDiagram({
           width={(strings - 1) * layout.stringSpacing + 10}
           height={6}
           rx={1.5}
-          className="fill-slate-800 dark:fill-slate-200"
+          className="fill-slate-900"
         />
       ) : (
         <text
@@ -85,7 +88,7 @@ export function GuitarChordDiagram({
           y={(layout.nutY + layout.fretLineY(1)) / 2 + 4}
           fontSize={12}
           textAnchor="middle"
-          className="fill-slate-500 dark:fill-slate-400"
+          className="fill-slate-900"
         >
           {baseFret}fr
         </text>
@@ -100,12 +103,12 @@ export function GuitarChordDiagram({
             r={5}
             fill="none"
             strokeWidth={2}
-            className="stroke-slate-800 dark:stroke-slate-200"
+            className="stroke-slate-900"
           />
         ) : (
           <g
             key={`m${m.stringIndex}`}
-            className="stroke-slate-800 dark:stroke-slate-200"
+            className="stroke-slate-900"
             strokeWidth={2}
           >
             <line
@@ -132,7 +135,7 @@ export function GuitarChordDiagram({
           width={layout.stringX(b.toString) - layout.stringX(b.fromString)}
           height={16}
           rx={8}
-          className="fill-slate-800/30 dark:fill-slate-200/30"
+          className="fill-slate-900/30"
         />
       ))}
 
@@ -142,7 +145,7 @@ export function GuitarChordDiagram({
             cx={layout.stringX(d.s)}
             cy={layout.dotY(d.rel)}
             r={9}
-            className="fill-indigo-600 dark:fill-indigo-400"
+            className="fill-slate-900"
           />
           {fingers[d.s] > 0 && (
             <text
@@ -151,7 +154,7 @@ export function GuitarChordDiagram({
               fontSize={10}
               textAnchor="middle"
               dominantBaseline="central"
-              className="fill-white dark:fill-slate-950 font-medium"
+              className="fill-white font-medium"
             >
               {fingers[d.s]}
             </text>
@@ -166,7 +169,7 @@ export function GuitarChordDiagram({
           y={layout.labelY}
           fontSize={10}
           textAnchor="middle"
-          className="fill-slate-400 dark:fill-slate-500"
+          className="fill-slate-700"
         >
           {name}
         </text>

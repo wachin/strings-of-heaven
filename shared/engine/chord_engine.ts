@@ -376,9 +376,12 @@ export function resolveChordsFromBody(
     const note = rootMatch[1];
     const rawSuffix = rootMatch[2] ?? '';
 
-    const suffix =
-      SHORTHAND_TO_SUFFIX[rawSuffix] ??
-      findEquivalentSuffix(rawSuffix || 'major', note, instrument);
+    // Resolve the shorthand first, then make sure this instrument has that
+    // suffix: piano stores "m" where guitar stores "minor", for example.
+    // Without this check, a "C#m" in the song asked piano for "minor" and the
+    // panel said "not available" for a chord piano does have.
+    const candidate = SHORTHAND_TO_SUFFIX[rawSuffix] ?? (rawSuffix || 'major');
+    const suffix = findEquivalentSuffix(candidate, note, instrument);
 
     results.push({ raw, note, suffix });
   }

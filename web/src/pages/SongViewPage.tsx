@@ -191,7 +191,7 @@ export function SongViewPage() {
       )}
 
       {/* Body + chords panel */}
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_420px] lg:items-start">
         <div className="min-w-0 overflow-x-auto rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
           <SongBody body={song.body} instrument={chordInstrument} />
         </div>

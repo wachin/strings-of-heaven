@@ -1444,4 +1444,67 @@ su `›` → `G/B | ‹ Inversion #1 ›`.
 
 ---
 
+## 27. Arreglos de acordes: C#m, inversiones reales, posiciones y blanco y negro (24 dic 2026)
+
+Feedback del propietario tras ver la captura de «Abre mis ojos»:
+
+> el panel debe ser más ancho · **C#m no aparece** (dice «Not available for
+> piano») · las flechas de inversión **no cambian el acorde** · que guitarra y
+> ukelele también tengan flechas · **todo en blanco y negro** como UG en
+> inicio, explore y en cualquier lado.
+
+### 1. C#m en piano — bug de resolución de sufijos
+
+`resolveChordsFromBody` hacía `SHORTHAND_TO_SUFFIX[rawSuffix] ?? findEquivalentSuffix(...)`:
+para `m` devolvía `minor` **sin comprobar** que ese instrumento lo tenga. Piano
+guarda `m` (guitarra/ukelele guardan `minor`), así que `C#m` pedía `minor` y
+`getChord` devolvía undefined → «Not available for piano». Arreglo: resolver
+siempre con `findEquivalentSuffix(candidato, note, instrument)` (la tabla
+`SUFFIX_EQUIVALENTS` ya mapea `minor ↔ m`). Test en
+`shared/__tests__/piano_voicings.test.ts`.
+
+### 2. Inversiones que sí cambian el dibujo (piano)
+
+Antes solo cambiaba la etiqueta (E → E/G#): la rotación de notas tiene el mismo
+conjunto de clases de altura, así que el teclado se veía igual. Ahora se pasan
+**pitches MIDI absolutos** con octavas:
+
+- **`shared/engine/piano_voicings.ts`** (nuevo): `pianoInversionPitches(notes, k)`
+  (E4 G#4 B4 → G#4 B4 E5 → B4 E5 G#5; el bajo se coloca en la tecla más baja de
+  su clase ≥ C4) y `pianoInversionNotes(notes, k)`.
+- **`PianoChordDiagram`**: prop opcional `pitches`; las teclas se marcan por
+  **(pitch class + octava)**, no por clase de altura sola.
+
+### 3. Flechas en guitarra y ukelele
+
+Los datos ya tienen varias posiciones por acorde (media 4 en guitarra, 3.7 en
+ukelele). `ChordVoicing` las recorre con las mismas flechas: etiqueta
+`Position 1`, `Position 2`… y `ChordDiagram positionIndex={index}`.
+(Piano mantiene `Root` / `Inversion #N`.)
+
+### 4. Panel más ancho
+
+`SongViewPage`: `lg:grid-cols-[minmax(0,1fr)_420px]` (antes 320px). Medido a
+1280px: aside 420px, cuerpo 552px, sin scroll horizontal.
+
+### 5. Blanco y negro en todas partes
+
+`GuitarChordDiagram` (lo usa también `UkuleleChordDiagram`) pasa de
+gris/índigo a **negro sobre blanco**: líneas `stroke-slate-800/900`, puntos y
+barra `fill-slate-900`, número de dedo blanco, y un **rect blanco de fondo**
+para que se lea igual en modo oscuro. `PianoChordDiagram` ya era B/N.
+`ChordDiagram` (inicio, explore, página de acorde, panel y popover) usa esos
+componentes.
+
+### Verificación
+
+- **150 jest + 78 vitest**; `tsc` y build OK.
+- Chrome (local): panel con C#m resuelto (E, B, A, C#m con diagrama);
+  inversión E → E/G# y **los puntos del teclado cambian** (`cx` distintos);
+  guitarra «Position 1» → «position at fret 2: frets xx2454»; ukelele
+  «Position 1» → frets 4442; sin clases `indigo`; rect blanco de fondo.
+- A 1280px: panel 420px sin desbordes.
+
+---
+
 **Estado: LISTO PARA CONTINUAR** ✅
