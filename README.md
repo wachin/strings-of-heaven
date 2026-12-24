@@ -30,6 +30,7 @@ Strings Of Heaven lets musicians look up chord diagrams, explore scales, learn m
 
 ### Song sheets
 
+- **Songbook first** — the index opens on the songs and their artists; the chord explorer moved to `/chords` and is linked from the footer («Discover»)
 - **Song sheets with chords** — write lyrics with chord names aligned above the syllables
 - **Chords stay aligned** — each chord keeps its original column, so it sits exactly above the syllable it belongs to
 - **Clickable chords** — tap any chord in a song to open its diagram
@@ -1111,10 +1112,11 @@ place to use the app and to check changes *before* they are published:
 
 | Page | What you can do there |
 |---|---|
-| `/` | Landing page and navigation |
+| `/` | **Songbook**: the published songs and, below, the artists (each artist opens `/songs?q=<name>`) |
+| `/chords` | Chord explorer, «Every chord. Three instruments.» — reached from the footer |
 | `/explore`, `/chord/:key/:suffix` | Browse chords, switch instrument, see every voicing |
 | `/scales`, `/theory` | Scale viewer and music theory reference |
-| `/songs` | The songs **saved in this browser**; search, edit, delete |
+| `/songs` | Published catalog + the songs **saved in this browser**; search (`?q=` prefilters), edit, delete |
 | `/song/:id` | A single song with clickable chords that open their diagram |
 | `/submit` | **Add or edit a song**, with live preview and chord detection |
 

@@ -61,10 +61,10 @@ function seed(songs: SongEntry[]) {
   localStorage.setItem(storage.keys.songs, JSON.stringify(songs));
 }
 
-function renderPage() {
+function renderPage(initialEntry = '/songs') {
   return render(
     <Provider store={createAppStore()}>
-      <MemoryRouter>
+      <MemoryRouter initialEntries={[initialEntry]}>
         <SongsPage />
       </MemoryRouter>
     </Provider>,
@@ -138,6 +138,14 @@ describe('SongsPage — catalog and local songs', () => {
     await user.type(screen.getByRole('searchbox', { name: 'Search songs' }), 'zzz');
 
     expect(screen.getByText('No songs match your search.')).toBeInTheDocument();
+  });
+
+  it('opens filtered by the artist in ?q=', async () => {
+    renderPage('/songs?q=Espinosa');
+
+    expect(await screen.findByText('A quién iré')).toBeInTheDocument();
+    expect(screen.queryByText('Como el ciervo')).not.toBeInTheDocument();
+    expect(screen.getByRole('searchbox', { name: 'Search songs' })).toHaveValue('Espinosa');
   });
 
   it('deletes a local song', async () => {

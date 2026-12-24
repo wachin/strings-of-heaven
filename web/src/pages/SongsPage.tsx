@@ -11,7 +11,7 @@
  */
 
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { DIFFICULTY_LABELS, SONG_TYPE_LABELS } from '@shared/types/song';
 import type { SongEntry } from '@shared/types/song';
 import { mergeSongs, type SongWithSource } from '@shared/song/catalog';
@@ -39,7 +39,7 @@ function SongRow({
           <div className="flex flex-wrap items-center gap-2">
             <Link
               to={`/song/${encodeURIComponent(song.id)}`}
-              className="font-semibold text-indigo-600 hover:underline dark:text-indigo-400"
+              className="font-semibold text-indigo-700 hover:underline dark:text-indigo-300"
             >
               {song.title}
             </Link>
@@ -77,7 +77,7 @@ function SongRow({
             )}
           </div>
 
-          <p className="text-xs text-slate-400 dark:text-slate-500">
+          <p className="text-xs text-slate-500 dark:text-slate-400">
             Last edited {new Date(song.updatedAt).toLocaleDateString()}
           </p>
         </div>
@@ -131,11 +131,18 @@ export function SongsPage() {
   usePageTitle('Songs — Strings Of Heaven');
   const { songs, deleteSong, loadSongs, loading, error } = useSongStorage();
   const { songs: publishedCatalog } = usePublishedCatalog();
-  const [query, setQuery] = useState('');
+  const [searchParams] = useSearchParams();
+  const queryFromUrl = searchParams.get('q') ?? '';
+  const [query, setQuery] = useState(queryFromUrl);
 
   useEffect(() => {
     loadSongs();
   }, [loadSongs]);
+
+  // An artist link on the index opens this page with ?q=<artist>.
+  useEffect(() => {
+    setQuery(queryFromUrl);
+  }, [queryFromUrl]);
 
   const all = useMemo(() => mergeSongs(songs, publishedCatalog), [songs, publishedCatalog]);
 
@@ -210,7 +217,7 @@ export function SongsPage() {
           <p className="text-slate-500 dark:text-slate-400">No songs yet.</p>
           <Link
             to="/submit"
-            className="mt-3 inline-block text-sm font-medium text-indigo-600 hover:underline dark:text-indigo-400"
+            className="mt-3 inline-block text-sm font-medium text-indigo-700 hover:underline dark:text-indigo-300"
           >
             Add your first song →
           </Link>

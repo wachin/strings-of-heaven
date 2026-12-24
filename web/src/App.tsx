@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
-import { Navigate, NavLink, Route, Routes } from 'react-router-dom';
+import { Link, Navigate, NavLink, Route, Routes } from 'react-router-dom';
 import { loadChordDatabases } from '@shared/engine/chord_engine';
 import { bumpDataEpoch, selectInstrument, selectTheme, toggleTheme } from '@shared/store';
 import { useAppDispatch, useAppSelector } from './hooks';
 import { HomePage } from './pages/HomePage';
+import { ChordsPage } from './pages/ChordsPage';
 import { ExplorePage } from './pages/ExplorePage';
 import { ChordPage } from './pages/ChordPage';
 import { ScalesPage } from './pages/ScalesPage';
@@ -97,6 +98,7 @@ export default function App() {
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6">
         <Routes>
           <Route path="/" element={<HomePage />} />
+          <Route path="/chords" element={<ChordsPage />} />
           <Route path="/explore" element={<ExplorePage />} />
           <Route path="/chord/:key/:suffix" element={<ChordPage />} />
           <Route path="/scales" element={<ScalesPage />} />
@@ -111,9 +113,60 @@ export default function App() {
         </Routes>
       </main>
 
-      <footer className="border-t border-slate-200 dark:border-slate-800">
-        <div className="mx-auto max-w-5xl px-4 py-4 text-sm text-slate-500 dark:text-slate-400">
-          Strings of Heaven — open source, GPL-3.0 licensed. Chord data from chords-db (MIT).
+      <footer className="border-t border-slate-200 bg-white/60 dark:border-slate-800 dark:bg-slate-950">
+        <div className="mx-auto grid max-w-5xl gap-8 px-4 py-8 sm:grid-cols-2">
+          <div>
+            <p className="text-lg font-bold">Strings of Heaven</p>
+            <p className="mt-2 max-w-xs text-sm text-slate-600 dark:text-slate-400">
+              Every chord. Three instruments.
+            </p>
+          </div>
+
+          <nav aria-label="Discover">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              Discover
+            </h2>
+            <ul className="mt-3 space-y-2 text-sm">
+              <li>
+                <Link
+                  to="/chords"
+                  className="text-indigo-700 hover:underline dark:text-indigo-300"
+                >
+                  Every chord. Three instruments.
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/explore"
+                  className="text-indigo-700 hover:underline dark:text-indigo-300"
+                >
+                  Explore
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/scales"
+                  className="text-indigo-700 hover:underline dark:text-indigo-300"
+                >
+                  Scales
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/theory"
+                  className="text-indigo-700 hover:underline dark:text-indigo-300"
+                >
+                  Theory
+                </Link>
+              </li>
+            </ul>
+          </nav>
+        </div>
+
+        <div className="border-t border-slate-200 dark:border-slate-800">
+          <div className="mx-auto max-w-5xl px-4 py-4 text-sm text-slate-500 dark:text-slate-400">
+            Strings of Heaven — open source, GPL-3.0 licensed. Chord data from chords-db (MIT).
+          </div>
         </div>
       </footer>
     </div>

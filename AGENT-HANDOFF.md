@@ -1524,4 +1524,45 @@ Ultimate Guitar) y piano 2 por fila (como estaba).
 
 ---
 
+## 29. Inicio = cancionero + pie tipo Ultimate Guitar (24 dic 2026)
+
+El propietario pidió que el inicio muestre **canciones y artistas** (la finalidad
+del sitio) en vez de acordes, y un pie de página como el de Ultimate Guitar.
+
+### Cambios
+
+- **`HomePage.tsx`**: reescrita. Secciones **Songs** (24 primeras del catálogo
+  con enlace a `/song/:id`, «All N songs →») y **Artists** (chips con el nombre
+  y cuántas canciones tiene; enlazan a `/songs?q=<artista>`). Usa
+  `usePublishedCatalog()`.
+- **`ChordsPage.tsx`** (nuevo): es la antigua HomePage («Every chord. Three
+  instruments.», selector de instrumento/acorde y tarjetas). Ruta **`/chords`**.
+- **`App.tsx`**: ruta `/chords`; pie de página nuevo con la columna
+  **Discover** («Every chord. Three instruments.» → `/chords`, **Explore**
+  → `/explore`, **Scales** → `/scales`, **Theory** → `/theory`) y la línea de
+  licencia debajo.
+- **`SongsPage.tsx`**: lee `?q=` para prefiltrar (lo usan los chips de artistas);
+  contraste oscuro mejorado: títulos `dark:text-indigo-300` y «Last edited»
+  `text-slate-500 dark:text-slate-400`.
+- **Tests**: `HomePage.test.tsx` (5) y caso `?q=` en `SongsPage.test.tsx`.
+  **150 jest + 84 vitest**, tsc y build OK.
+
+### Nota sobre el tema
+
+El tema por defecto del store es **oscuro** (`shared/store/uiSlice.ts`), por eso
+el propietario veía el sitio así. Colores medidos en Chrome:
+- claro: título `rgb(67,56,202)` sobre `rgb(255,255,255)` (tarjeta) y
+  `rgb(248,250,252)` (página);
+- oscuro: título `rgb(165,180,252)` sobre `rgb(15,23,42)`;
+- enlaces del pie: claro `rgb(67,56,202)`, oscuro `rgb(165,180,252)`.
+
+### Verificación en Chrome
+
+`/` → h1 «Songs», h2 «Songs» y «Artists», 24 tarjetas de canción y 104 chips de
+artistas; pie con los 4 enlaces y sus rutas; `/chords` muestra el explorador
+(«Every chord. Three instruments.»); clic en un artista → `/songs?q=…` con 1
+resultado filtrado.
+
+---
+
 **Estado: LISTO PARA CONTINUAR** ✅
