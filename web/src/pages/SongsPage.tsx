@@ -15,8 +15,8 @@ import { Link, useNavigate } from 'react-router-dom';
 import { DIFFICULTY_LABELS, SONG_TYPE_LABELS } from '@shared/types/song';
 import type { SongEntry } from '@shared/types/song';
 import { mergeSongs, type SongWithSource } from '@shared/song/catalog';
-import { CATALOG_SONGS } from '../data/catalogSongs';
 import { usePageTitle } from '../hooks/usePageTitle';
+import { usePublishedCatalog } from '../hooks/usePublishedCatalog';
 import { useSongStorage } from '../hooks/useSongStorage';
 
 function SongRow({
@@ -130,13 +130,14 @@ function SongRow({
 export function SongsPage() {
   usePageTitle('Songs — Strings Of Heaven');
   const { songs, deleteSong, loadSongs, loading, error } = useSongStorage();
+  const { songs: publishedCatalog } = usePublishedCatalog();
   const [query, setQuery] = useState('');
 
   useEffect(() => {
     loadSongs();
   }, [loadSongs]);
 
-  const all = useMemo(() => mergeSongs(songs, CATALOG_SONGS), [songs]);
+  const all = useMemo(() => mergeSongs(songs, publishedCatalog), [songs, publishedCatalog]);
 
   const q = query.trim().toLowerCase();
   const matches = (song: SongEntry) =>
@@ -153,8 +154,8 @@ export function SongsPage() {
     if (songs.length > 0) {
       parts.push(`${songs.length} saved in this browser`);
     }
-    if (CATALOG_SONGS.length > 0) {
-      parts.push(`${CATALOG_SONGS.length} in the published catalog`);
+    if (publishedCatalog.length > 0) {
+      parts.push(`${publishedCatalog.length} in the published catalog`);
     }
     return parts.length > 0 ? `${parts.join(' · ')}.` : 'No songs yet.';
   })();

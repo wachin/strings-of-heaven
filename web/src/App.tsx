@@ -11,6 +11,10 @@ import { TheoryPage } from './pages/TheoryPage';
 import { SongsPage } from './pages/SongsPage';
 import { SongViewPage } from './pages/SongViewPage';
 import { SubmitSongPage } from './pages/SubmitSongPage';
+import { LoginPage } from './pages/LoginPage';
+import { MySubmissionsPage } from './pages/MySubmissionsPage';
+import { ReviewPage } from './pages/ReviewPage';
+import { AuthMenu } from './components/AuthMenu';
 
 const NAV = [
   { to: '/', label: 'Home' },
@@ -77,6 +81,7 @@ export default function App() {
                 {item.label}
               </NavLink>
             ))}
+            <AuthMenu />
             <button
               type="button"
               onClick={() => dispatch(toggleTheme())}
@@ -99,6 +104,9 @@ export default function App() {
           <Route path="/songs" element={<SongsPage />} />
           <Route path="/song/:id" element={<SongViewPage />} />
           <Route path="/submit" element={<SubmitSongPage />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/submissions" element={<MySubmissionsPage />} />
+          <Route path="/review" element={<ReviewPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>

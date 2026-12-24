@@ -7,7 +7,7 @@
  * out of the project site (on GitHub Pages "/" is the user's own site).
  */
 
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { BrowserRouter } from 'react-router-dom';
 import { Provider } from 'react-redux';
@@ -16,6 +16,12 @@ import { emptySongEntry } from '@shared/types';
 import type { SongEntry } from '@shared/types';
 import { storage } from '@shared/config';
 import App from '../App';
+
+// Keep tests offline: the published-catalog hook would otherwise query Supabase.
+vi.mock('../supabase/moderation', () => ({
+  fetchApprovedSubmissions: async () => [],
+  fetchMyRole: async () => 'contributor',
+}));
 import { routerBasename } from '../router';
 
 const BASE = '/strings-of-heaven/';

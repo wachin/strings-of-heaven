@@ -1265,4 +1265,89 @@ mano las canciones con avisos (tonalidades vacías, artistas dudosos).
 
 ---
 
+## 24. Flujo de moderación con Supabase (24 dic 2026)
+
+Implementado el flujo «enviar → revisión humana → publicación». Los 3
+colaboradores **no usan git**: reciben una cuenta (email + contraseña).
+
+### Proyecto Supabase
+
+- URL: `https://adtczybjtjgscpotpbam.supabase.co` — clave **publishable** en
+  `shared/supabase.ts` (ambas son públicas y se commitean a propósito; la
+  seguridad es la RLS, **nunca** la `service_role`/secret).
+- Esquema aplicado desde `supabase/schema.sql`: `profiles` (quién modera) y
+  `submissions` (cola). El propietario lo ejecutó; `Table Editor` muestra ambas.
+- Verificado por REST con la clave pública:
+  - `GET /rest/v1/submissions` (anónimo) → `200 []` (solo aprobadas, aún no hay);
+  - `POST /rest/v1/submissions` (anónimo) → `401`, `row-level security policy`;
+  - `GET /rest/v1/profiles` (anónimo) → `[]` (la RLS solo deja ver el propio).
+- Ajuste de Auth comprobado con `/auth/v1/settings`: `disable_signup=false`,
+  `mailer_autoconfirm=false` → **los alta por API piden confirmar email**; las
+  cuentas hay que crearlas en el dashboard (**Authentication → Users → Add user**,
+  marcando *Auto Confirm User*).
+
+### Código
+
+- `shared/supabase.ts` — URL + clave publishable (públicas).
+- `shared/song/moderation.ts` — tipos (`Submission`, `SubmissionRow`,
+  `PublishedSubmission`), `rowToSubmission`, `draftFromSong`, `describeChanges`,
+  `mergePublishedSongs(bundled, approved)` (una edición aprobada reemplaza los
+  campos de `targetSongId` y sube `version`; una nueva aprobada recibe id =
+  slug, con `-2`, `-3` si colisiona; pendientes/rechazadas se ignoran).
+- `web/src/supabase/client.ts` y `web/src/supabase/moderation.ts` — cliente y
+  llamadas (`signInWithEmail`, `submitForReview`, `fetchApprovedSubmissions`,
+  `fetchMySubmissions`, `fetchPendingSubmissions`, `fetchReviewedSubmissions`,
+  `reviewSubmission`, `fetchMyRole`, `friendlyError`).
+- `web/src/hooks/useAuth.ts` — sesión + rol (fallback a `contributor`).
+  `web/src/hooks/usePublishedCatalog.ts` — catálogo empaquetado + aprobadas;
+  si Supabase falla, sigue con el catálogo empaquetado.
+- `web/src/pages/LoginPage.tsx` (`/login`), `MySubmissionsPage.tsx`
+  (`/submissions`), `ReviewPage.tsx` (`/review`, solo moderadores).
+- `SubmitSongPage.tsx`: modo `?suggest=<id>` (prefill + «Send suggestion»),
+  «Send for review» para canciones nuevas (si hay sesión), «Save in this
+  browser» sigue igual. `SongViewPage.tsx`: «Suggest a change» en publicadas.
+  `SongsPage.tsx`: usa el hook. `AuthMenu.tsx` en la cabecera.
+- `scripts/export_approved.ts` + `.mjs` + `npm run export:approved` (dry run; `--write`
+  escribe `shared/data/catalog/*.json`): la mitad «respaldo en git» del híbrido.
+  Usa solo la clave pública (las aprobadas son de lectura pública) y no duplica
+  canciones ya exportadas.
+- Tests: `shared/__tests__/moderation.test.ts` (9), `web/src/__tests__/ReviewPage.test.tsx`
+  (5), `LoginPage.test.tsx` (4); mocks de `../supabase/moderation` en
+  `SongsPage`/`SongViewPage`/`spaRouting` para que los tests no salgan a la red.
+  Total: **145 jest + 65 vitest**. `tsc` y build OK.
+
+### Verificado en Chrome (sin sesión)
+
+- `/login` muestra el formulario; `/review` y `/submissions` piden iniciar
+  sesión; `/song/<id>` trae el enlace «Suggest a change» →
+  `/submit?suggest=<id>`; ese formulario sale **prellenado** (título «A quién
+  iré», body) y el botón es «Send suggestion».
+- **NO verificado el flujo con sesión real** (no hay cuentas creadas todavía y
+  el alta por API exige confirmar email). Falta: crear las 3 cuentas, hacer
+  moderador al propietario y probar login → enviar → aprobar.
+
+### SQL pendiente del propietario
+
+```sql
+-- si las cuentas se crearon ANTES del esquema, falta su fila en profiles:
+insert into public.profiles (user_id)
+select id from auth.users on conflict (user_id) do nothing;
+
+-- hacer moderador a su cuenta:
+update public.profiles set role = 'moderator'
+ where user_id in (select id from auth.users where email = 'SU-CORREO');
+
+-- comprobar:
+select u.email, p.role from public.profiles p join auth.users u on u.id = p.user_id;
+```
+
+### Siguiente
+
+1. Cuentas + rol de moderador, y probar el flujo real de punta a punta.
+2. Tras aprobar algo, correr `npm run export:approved -- --write` y commitear
+   (híbrido). Opcional: automático con GitHub Action.
+3. Revisión manual de las 112 sin tonalidad / 34 con artista dudoso.
+
+---
+
 **Estado: LISTO PARA CONTINUAR** ✅

@@ -39,6 +39,13 @@ const mocks = vi.hoisted(() => {
 
 vi.mock('../data/catalogSongs', () => ({ CATALOG_SONGS: mocks.catalog }));
 
+vi.mock('../supabase/moderation', () => ({
+  fetchApprovedSubmissions: async () => [],
+  fetchMyRole: async () => 'contributor',
+  signInWithEmail: async () => {},
+  signOutNow: async () => {},
+}));
+
 const LOCAL: SongEntry = {
   ...emptySongEntry(),
   id: 'local-1',

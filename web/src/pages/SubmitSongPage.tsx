@@ -11,7 +11,7 @@
  *  - Edit existing song when ?id=<songId> is in the URL.
  */
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import {
   DIFFICULTY_LABELS,
@@ -25,8 +25,12 @@ import {
 } from '@shared/types/song';
 import { getUniqueChordsFromBody, parseSongBody } from '@shared/engine/chord_engine';
 import { validateSongDraft } from '@shared/song/authoring';
+import { draftFromSong } from '@shared/song/moderation';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { useSongStorage } from '../hooks/useSongStorage';
+import { useAuth } from '../hooks/useAuth';
+import { usePublishedCatalog } from '../hooks/usePublishedCatalog';
+import { submitForReview } from '../supabase/moderation';
 
 // ── Small reusable field wrapper ─────────────────────────────────────────────
 
@@ -134,17 +138,33 @@ function ChordBadges({ body }: { body: string }) {
 export function SubmitSongPage() {
   const [searchParams] = useSearchParams();
   const editId = searchParams.get('id');
+  const suggestId = searchParams.get('suggest');
   const isEditing = Boolean(editId);
-  usePageTitle(isEditing ? 'Edit song — Strings Of Heaven' : 'Submit a song — Strings Of Heaven');
+  const isSuggesting = Boolean(suggestId);
+
+  usePageTitle(
+    isSuggesting
+      ? 'Suggest a change — Strings Of Heaven'
+      : isEditing
+        ? 'Edit song — Strings Of Heaven'
+        : 'Submit a song — Strings Of Heaven',
+  );
 
   const navigate = useNavigate();
   const { saveSong, updateSong, getSong, loading, error } = useSongStorage();
+  const { user } = useAuth();
+  const { songs: publishedSongs } = usePublishedCatalog();
 
   const [form, setForm] = useState<SongEntry>(emptySongEntry);
   const [saved, setSaved] = useState(false);
   const [errors, setErrors] = useState<Partial<Record<keyof SongEntry, string>>>({});
   const [showPreview, setShowPreview] = useState(false);
   const [saving, setSaving] = useState(false);
+
+  // Review flow (sending to the moderation queue in Supabase).
+  const [sending, setSending] = useState(false);
+  const [sent, setSent] = useState(false);
+  const [reviewError, setReviewError] = useState<string | null>(null);
 
   // Load existing entry when editing
   useEffect(() => {
@@ -154,6 +174,17 @@ export function SubmitSongPage() {
       });
     }
   }, [editId, getSong]);
+
+  // Prefill the form with a published song when suggesting a change.
+  const suggestionLoaded = useRef(false);
+  useEffect(() => {
+    if (!suggestId || suggestionLoaded.current) return;
+    const found = publishedSongs.find((s) => s.id === suggestId);
+    if (found) {
+      setForm(found);
+      suggestionLoaded.current = true;
+    }
+  }, [suggestId, publishedSongs]);
 
   // ── Field helpers ──────────────────────────────────────────────────────────
 
@@ -211,6 +242,30 @@ export function SubmitSongPage() {
     }
   }
 
+  async function handleSendForReview(event?: React.FormEvent) {
+    event?.preventDefault();
+    if (!validate()) return;
+    setSending(true);
+    setReviewError(null);
+    setSent(false);
+    try {
+      await submitForReview({
+        kind: isSuggesting ? 'edit' : 'new',
+        targetSongId: isSuggesting ? suggestId : null,
+        payload: draftFromSong(form),
+      });
+      setSent(true);
+      // Give the confirmation a moment, then open "My submissions".
+      setTimeout(() => navigate('/submissions'), 900);
+    } catch (err) {
+      setReviewError(
+        err instanceof Error ? err.message : 'Could not send it for review.',
+      );
+    } finally {
+      setSending(false);
+    }
+  }
+
   // ── Layout ─────────────────────────────────────────────────────────────────
 
   return (
@@ -219,23 +274,25 @@ export function SubmitSongPage() {
       <div className="flex items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold">
-            {isEditing ? 'Edit song' : 'Submit a song'}
+            {isSuggesting ? 'Suggest a change' : isEditing ? 'Edit song' : 'Submit a song'}
           </h1>
           <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-            {isEditing
-              ? 'Update the song details below and save.'
-              : 'Fill in the details and paste the chords + lyrics in the body field.'}
+            {isSuggesting
+              ? 'Edit the fields below and send your suggestion. A moderator will review it before it appears on the site.'
+              : isEditing
+                ? 'Update the song details below and save.'
+                : 'Fill in the details and paste the chords + lyrics in the body field.'}
           </p>
         </div>
         <Link
-          to="/songs"
+          to={isSuggesting && suggestId ? `/song/${encodeURIComponent(suggestId)}` : '/songs'}
           className="shrink-0 rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800"
         >
           ← My songs
         </Link>
       </div>
 
-      <form onSubmit={handleSubmit} noValidate className="space-y-8">
+      <form onSubmit={isSuggesting ? handleSendForReview : handleSubmit} noValidate className="space-y-8">
 
         {/* ── Section 1: Identity ─────────────────────────────────────────── */}
         <fieldset className="space-y-4 rounded-xl border border-slate-200 p-5 dark:border-slate-800">
@@ -502,15 +559,15 @@ así clama mi alma por ti Señor.`}
         </fieldset>
 
         {/* ── Actions ─────────────────────────────────────────────────────── */}
-        <div className="flex items-center justify-between gap-4">
+        <div className="flex flex-wrap items-center justify-between gap-4">
           <Link
-            to="/songs"
+            to={isSuggesting && suggestId ? `/song/${encodeURIComponent(suggestId)}` : '/songs'}
             className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800"
           >
             Cancel
           </Link>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             {error && (
               <span className="text-sm text-red-600 dark:text-red-400">
                 Error: {error}
@@ -521,18 +578,67 @@ así clama mi alma por ti Señor.`}
                 ✓ Saved!
               </span>
             )}
-            <button
-              type="submit"
-              disabled={saving || loading}
-              className="rounded-lg bg-indigo-600 px-5 py-2 text-sm font-semibold text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 disabled:opacity-50 dark:focus:ring-offset-slate-950"
-            >
-              {saving || loading 
-                ? 'Saving...' 
-                : isEditing 
-                  ? 'Save changes' 
-                  : 'Save song'
-              }
-            </button>
+            {sent && (
+              <span className="text-sm font-medium text-green-600 dark:text-green-400">
+                ✓ Sent for review!
+              </span>
+            )}
+            {reviewError && (
+              <span role="alert" className="text-sm text-red-600 dark:text-red-400">
+                {reviewError}
+              </span>
+            )}
+
+            {isSuggesting ? (
+              <button
+                type="submit"
+                disabled={sending}
+                className="rounded-lg bg-indigo-600 px-5 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
+              >
+                {sending ? 'Sending…' : 'Send suggestion'}
+              </button>
+            ) : (
+              <>
+                {!isEditing && (
+                  <button
+                    type="submit"
+                    disabled={saving || loading}
+                    className="rounded-lg bg-indigo-600 px-5 py-2 text-sm font-semibold text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 disabled:opacity-50 dark:focus:ring-offset-slate-950"
+                  >
+                    {saving || loading ? 'Saving...' : 'Save in this browser'}
+                  </button>
+                )}
+
+                {isEditing && (
+                  <button
+                    type="submit"
+                    disabled={saving || loading}
+                    className="rounded-lg bg-indigo-600 px-5 py-2 text-sm font-semibold text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 disabled:opacity-50 dark:focus:ring-offset-slate-950"
+                  >
+                    {saving || loading ? 'Saving...' : 'Save changes'}
+                  </button>
+                )}
+
+                {!isEditing &&
+                  (user ? (
+                    <button
+                      type="button"
+                      onClick={() => void handleSendForReview()}
+                      disabled={sending}
+                      className="rounded-lg border border-indigo-300 px-5 py-2 text-sm font-semibold text-indigo-700 hover:bg-indigo-50 disabled:opacity-50 dark:border-indigo-800 dark:text-indigo-300 dark:hover:bg-indigo-900/20"
+                    >
+                      {sending ? 'Sending…' : 'Send for review'}
+                    </button>
+                  ) : (
+                    <span className="text-xs text-slate-500 dark:text-slate-400">
+                      <Link to="/login" className="text-indigo-600 hover:underline dark:text-indigo-400">
+                        Sign in
+                      </Link>{' '}
+                      to send it for review.
+                    </span>
+                  ))}
+              </>
+            )}
           </div>
         </div>
       </form>

@@ -86,3 +86,6 @@ tools/song-editor/.build/
 # Personal
 # ---------
 8vo/
+
+# Local npm cache used when the global one is not writable
+.npm-cache/

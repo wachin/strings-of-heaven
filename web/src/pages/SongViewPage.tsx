@@ -12,8 +12,8 @@ import { Link, useParams } from 'react-router-dom';
 import type { SongEntry } from '@shared/types';
 import { DIFFICULTY_LABELS, SONG_TYPE_LABELS } from '@shared/types/song';
 import { findCatalogSong, type SongSource } from '@shared/song/catalog';
-import { CATALOG_SONGS } from '../data/catalogSongs';
 import { usePageTitle } from '../hooks/usePageTitle';
+import { usePublishedCatalog } from '../hooks/usePublishedCatalog';
 import { useSongStorage } from '../hooks/useSongStorage';
 import { SongBody } from '../components/SongBody';
 
@@ -28,10 +28,16 @@ function MetaChip({ label, value }: { label: string; value: string }) {
 export function SongViewPage() {
   const { id } = useParams<{ id: string }>();
   const { getSong } = useSongStorage();
-  const [song, setSong] = useState<SongEntry | null>(null);
-  const [source, setSource] = useState<SongSource>('local');
-  const [loading, setLoading] = useState(true);
+  const { songs: publishedSongs, loading: catalogLoading } = usePublishedCatalog();
+
+  const [localSong, setLocalSong] = useState<SongEntry | null>(null);
+  const [loadingLocal, setLoadingLocal] = useState(true);
   const [error, setError] = useState<string | null>(null);
+
+  // Local songs win over published ones (the visitor's own copy is shown first).
+  const catalogSong = id ? findCatalogSong(publishedSongs, id) : undefined;
+  const song = localSong ?? catalogSong ?? null;
+  const source: SongSource = localSong ? 'local' : 'catalog';
 
   usePageTitle(song ? `${song.title} — Strings Of Heaven` : 'Song — Strings Of Heaven');
 
@@ -39,31 +45,22 @@ export function SongViewPage() {
     let active = true;
 
     if (!id) {
-      setLoading(false);
+      setLoadingLocal(false);
       return;
     }
 
-    setLoading(true);
+    setLoadingLocal(true);
     setError(null);
 
     getSong(id)
       .then((found) => {
-        if (!active) return;
-        if (found) {
-          setSong(found);
-          setSource('local');
-          return;
-        }
-        // Not in this browser: it may be a published catalog song.
-        const fromCatalog = findCatalogSong(CATALOG_SONGS, id);
-        setSong(fromCatalog ?? null);
-        setSource('catalog');
+        if (active) setLocalSong(found);
       })
       .catch((err: unknown) => {
         if (active) setError(err instanceof Error ? err.message : 'Failed to load song');
       })
       .finally(() => {
-        if (active) setLoading(false);
+        if (active) setLoadingLocal(false);
       });
 
     return () => {
@@ -72,7 +69,7 @@ export function SongViewPage() {
   }, [id, getSong]);
 
   // ── Loading ────────────────────────────────────────────────────────────────
-  if (loading) {
+  if (loadingLocal || (song === null && catalogLoading)) {
     return (
       <div className="flex items-center justify-center py-16" role="status" aria-label="Loading song">
         <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-indigo-600" />
@@ -137,6 +134,14 @@ export function SongViewPage() {
               className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800"
             >
               Edit
+            </Link>
+          )}
+          {source === 'catalog' && (
+            <Link
+              to={`/submit?suggest=${encodeURIComponent(song.id)}`}
+              className="rounded-lg border border-indigo-300 px-3 py-1.5 text-sm font-medium text-indigo-700 hover:bg-indigo-50 dark:border-indigo-800 dark:text-indigo-300 dark:hover:bg-indigo-900/20"
+            >
+              Suggest a change
             </Link>
           )}
           <Link

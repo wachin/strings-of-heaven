@@ -157,6 +157,52 @@ PyQt6 (main.py) ──JSON──▶ Node (engine_cli.ts) ──▶ shared/engine
 
 Full details: [`tools/song-editor/README.md`](./tools/song-editor/README.md).
 
+### Moderation — collaborating without git
+
+The people who help with the songbook do not use git, so they get an account
+instead: signed-in collaborators **send a new song** or **suggest a change** to
+a published song, and nothing appears on the site until a moderator approves it.
+
+| Page | Who | What it does |
+|---|---|---|
+| `/login` | anyone | email + password (accounts are created by the administrator in Supabase → Authentication → Users) |
+| `/submit` | signed-in | **Send for review** for a new song; `/submit?suggest=<id>` (opened from **Suggest a change** on a song page) sends an edit suggestion |
+| `/submissions` | signed-in | **My submissions**: pending / approved / rejected, with the moderator's note |
+| `/review` | moderators | the queue: preview the submission, **Approve** / **Reject** with an optional note |
+
+How it works:
+
+- Supabase project (free plan). The schema is in [`supabase/schema.sql`](./supabase/schema.sql):
+  `profiles` (who is a moderator) and `submissions` (the queue).
+- **The rules live in the database (RLS)**: a signed-in user can only insert a
+  `pending` submission in their own name — the database refuses `approved` even
+  if the browser is tampered with; only a moderator can change the status;
+  approved submissions are public. The publishable key alone cannot write.
+- `usePublishedCatalog()` merges the bundled `shared/data/catalog/*.json` with
+  the approved submissions from Supabase (an approved edit updates the song and
+  bumps its version; an approved new song is added to the catalogue). If
+  Supabase is unreachable the site falls back to the bundled catalogue.
+- **Permanent copy**: `npm run export:approved` (dry run; add `--write` to save)
+  copies the approved submissions into `shared/data/catalog/*.json` so they ship
+  in the bundle and keep working offline after a commit.
+
+The project URL and the **publishable** key are in
+[`shared/supabase.ts`](./shared/supabase.ts) — both are public by design and safe
+to commit. Security comes from RLS, not from hiding the key. Never commit the
+`service_role` / secret key.
+
+Making yourself a moderator (Supabase SQL Editor, once, after creating your
+account):
+
+```sql
+update public.profiles set role = 'moderator'
+ where user_id in (select id from auth.users where email = 'YOU@EXAMPLE.COM');
+
+-- if the account was created before the schema, a profile may be missing:
+insert into public.profiles (user_id)
+select id from auth.users on conflict (user_id) do nothing;
+```
+
 ---
 
 ## Deployment
@@ -285,10 +331,11 @@ Database: PostgreSQL       → Railway/Supabase
 ├── app/                  # React Native — Android & iOS  (Phase 3, not created yet)
 ├── web/                  # ✓ React + Redux SPA (Vite) — deployed to GitHub Pages
 │   ├── src/
-│   │   ├── pages/        # Home, Explore, Chord, Scales, Theory, Songs, SongView, SubmitSong
+│   │   ├── pages/        # Home, Explore, Chord, Scales, Theory, Songs, SongView, SubmitSong, Login, MySubmissions, Review
 │   │   ├── components/   # diagrams, selectors, SongBody (clickable chords)
-│   │   ├── hooks/        # usePageTitle, useSongStorage (localStorage / API)
+│   │   ├── hooks/        # usePageTitle, useSongStorage, useAuth, usePublishedCatalog
 │   │   ├── data/         # catalogSongs.ts — bundles shared/data/catalog/*.json
+│   │   ├── supabase/     # client.ts + moderation.ts (auth, submissions API)
 │   │   └── __tests__/    # vitest tests
 │   ├── index.html
 │   └── vite.config.ts    # base path, dev server host, 404.html SPA fallback, catalog watch
@@ -298,7 +345,8 @@ Database: PostgreSQL       → Railway/Supabase
 │   │   └── music_theory.ts     # notes, intervals, scales, song parser, transposition
 │   ├── song/
 │   │   ├── authoring.ts        # ✓ validation, slugs, Catalogo/*.txt parser (single source of truth)
-│   │   └── catalog.ts          # ✓ published catalog vs. local songs (merge, find, sort)
+│   │   ├── catalog.ts          # ✓ published catalog vs. local songs (merge, find, sort)
+│   │   └── moderation.ts       # ✓ submissions + merge of approved songs into the catalogue
 │   ├── store/            # Redux Toolkit store, slices, selectors, thunks
 │   ├── diagrams/         # pure geometry for fretboard & piano SVG
 │   ├── data/             # processed chord JSON + catalog/ (published songs, one JSON per song)
@@ -306,12 +354,16 @@ Database: PostgreSQL       → Railway/Supabase
 │   ├── types.ts          # Instrument, ChordPosition, …
 │   ├── types/song.ts     # SongEntry, SongDraft, label maps
 │   ├── config.ts         # feature flags, storage keys, API endpoint list
+│   ├── supabase.ts       # public Supabase URL + publishable key
 │   └── __tests__/        # jest tests (engine, store, diagrams, authoring)
 ├── tools/
 │   └── song-editor/      # ✓ PyQt6 desktop editor → writes shared/data/catalog/*.json
 ├── scripts/
-│   └── process_chords.js # regenerates shared/data/*.json from chords-db
-├── Catalogo/             # 271 legacy song sheets (.txt) still to be reviewed
+│   ├── process_chords.js # regenerates shared/data/*.json from chords-db
+│   ├── import_catalogo.*  # bulk import Catalogo/*.txt → shared/data/catalog/*.json
+│   └── export_approved.*  # copies approved Supabase submissions into the catalogue
+├── supabase/schema.sql   # ✓ moderation tables + RLS policies
+├── Catalogo/             # 288 legacy song sheets (.txt)
 ├── .github/workflows/    # deploy.yml — type-check, test, build and deploy to Pages
 ├── api/                  # Node.js / Express REST API (optional, later phase)
 ├── third-party/          # Reference submodules (read-only — see below)
@@ -1236,8 +1288,8 @@ See [`ROADMAP.md`](./ROADMAP.md) for the full implementation plan, including:
 | Transpose / capo controls on the song page | ⏳ Pending (the engine already supports it) |
 | Chords panel (Guitar/Ukulele/Piano) beside the song | ⏳ Pending |
 | Autoscroll, print/PDF, global search | ⏳ Pending |
-| Moderation workflow (submit → human review → publish) | ⏳ Design agreed, not built |
-| Optional Supabase backend for shared submissions | ⏳ Planned |
+| Moderation workflow (submit → human review → publish) | ✅ Done — Supabase queues approved/rejected; RLS enforces it |
+| Supabase backend for shared submissions | ✅ In use (publishable key in `shared/supabase.ts`) |
 | React Native app | ⏳ Not started |
 
 ---
