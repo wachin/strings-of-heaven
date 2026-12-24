@@ -33,12 +33,15 @@ function VoicingNav({
   label,
   previousLabel,
   nextLabel,
+  wide,
   onPrevious,
   onNext,
 }: {
   label: string;
   previousLabel: string;
   nextLabel: string;
+  /** Wider label area for "Root" / "Inversion #1" (piano). */
+  wide?: boolean;
   onPrevious: () => void;
   onNext: () => void;
 }) {
@@ -54,7 +57,9 @@ function VoicingNav({
       >
         ‹
       </button>
-      <span className="min-w-[78px] text-center">{label}</span>
+      <span className={wide ? 'min-w-[78px] text-center' : 'min-w-[32px] text-center'}>
+        {label}
+      </span>
       <button
         type="button"
         aria-label={nextLabel}
@@ -114,6 +119,7 @@ export function ChordVoicing({ chordKey, suffix, instrument, label }: ChordVoici
             label={positionLabel}
             previousLabel="Previous inversion"
             nextLabel="Next inversion"
+            wide
             onPrevious={() => setVoicing((i) => (i - 1 + count) % count)}
             onNext={() => setVoicing((i) => (i + 1) % count)}
           />
@@ -140,7 +146,7 @@ export function ChordVoicing({ chordKey, suffix, instrument, label }: ChordVoici
       />
       {count > 1 && (
         <VoicingNav
-          label={`Position ${index + 1}`}
+          label={`${index + 1} of ${count}`}
           previousLabel="Previous position"
           nextLabel="Next position"
           onPrevious={() => setVoicing((i) => (i - 1 + count) % count)}

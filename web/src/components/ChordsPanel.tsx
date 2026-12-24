@@ -103,7 +103,13 @@ export function ChordsPanel({ body, instrument, onInstrumentChange }: ChordsPane
           No chords found in this song.
         </p>
       ) : (
-        <ul className="mt-3 grid grid-cols-2 gap-3">
+        <ul
+          className={
+            instrument === 'piano'
+              ? 'mt-3 grid grid-cols-2 gap-3'
+              : 'mt-3 grid grid-cols-4 gap-2'
+          }
+        >
           {chords.map((chord) => (
             <li
               key={chord.raw}

@@ -1507,4 +1507,21 @@ componentes.
 
 ---
 
+## 28. Tamaño de la rejilla de acordes (24 dic 2026)
+
+El propietario pidió que guitarra y ukelele se vean **4 diagramas por fila** (como
+Ultimate Guitar) y piano 2 por fila (como estaba).
+
+- **`ChordsPanel.tsx`**: la rejilla usa `grid-cols-4 gap-2` para guitarra y
+  ukelele, `grid-cols-2 gap-3` para piano.
+- **`ChordVoicing.tsx`**: `VoicingNav` acepta `wide` (piano: `Root` /
+  `Inversion #N`, `min-w-[78px]`); guitarra/ukelele usan el contador compacto
+  de UG **`1 of N`** (`min-w-[32px]`).
+- Tests: `ChordVoicing.test.tsx` actualizado de `Position 1` a `/^1 of \d+$/`.
+- Verificado en Chrome a 1280px: Guitar 4 por fila (celda 91px, svg 72×78,
+  «‹ 1 of 4 ›»), Ukulele 4 por fila (celda 91px, svg 72×107), Piano 2 por fila
+  (celda 187px, svg 169px, «‹ Root ›»). **150 jest + 78 vitest**, tsc y build OK.
+
+---
+
 **Estado: LISTO PARA CONTINUAR** ✅

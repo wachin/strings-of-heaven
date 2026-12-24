@@ -73,12 +73,12 @@ describe('ChordVoicing — piano inversions', () => {
       </Provider>,
     );
 
-    expect(screen.getByText('Position 1')).toBeInTheDocument();
+    expect(screen.getByText(/^1 of \d+$/)).toBeInTheDocument();
     const first = screen.getByRole('img', { name: /E Major chord on guitar/ }).getAttribute('aria-label');
 
     await user.click(screen.getByRole('button', { name: 'Next position' }));
 
-    expect(screen.getByText('Position 2')).toBeInTheDocument();
+    expect(screen.getByText(/^2 of \d+$/)).toBeInTheDocument();
     const second = screen.getByRole('img', { name: /E Major chord on guitar/ }).getAttribute('aria-label');
     expect(second).not.toBe(first);
   });
