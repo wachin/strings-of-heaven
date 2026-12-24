@@ -63,7 +63,7 @@ describe('ChordsPanel', () => {
     await user.click(screen.getByRole('tab', { name: 'Piano' }));
 
     expect(screen.getByRole('tab', { name: 'Piano' })).toHaveAttribute('aria-selected', 'true');
-    expect(screen.getByRole('img', { name: /G Major chord on piano/ })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: /G chord on piano/ })).toBeInTheDocument();
   });
 
   it('says so when the body has no chords', () => {

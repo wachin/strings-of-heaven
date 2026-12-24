@@ -13,7 +13,7 @@
  * so the scrollable body container does not clip it.
  */
 
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { parseSongBody, resolveChordsFromBody } from '@shared/engine/chord_engine';
@@ -21,7 +21,7 @@ import type { ParsedSongLine } from '@shared/engine/chord_engine';
 import { selectInstrument } from '@shared/store';
 import type { Instrument } from '@shared/types';
 import { useAppSelector } from '../hooks';
-import { ChordDiagram } from './ChordDiagram';
+import { ChordVoicing } from './ChordVoicing';
 
 interface SongBodyProps {
   /** Raw song body text, as stored in `SongEntry.body`. */
@@ -94,19 +94,33 @@ function ChordToken({
   const [rect, setRect] = useState<
     { left: number; top: number; width: number; height: number } | null
   >(null);
+  const hideTimer = useRef<number | null>(null);
+
+  function cancelHide() {
+    if (hideTimer.current !== null) {
+      window.clearTimeout(hideTimer.current);
+      hideTimer.current = null;
+    }
+  }
 
   function show() {
+    cancelHide();
     const el = anchor.current;
     if (!el) return;
     const r = el.getBoundingClientRect();
     setRect({ left: r.left, top: r.top, width: r.width, height: r.height });
   }
 
-  function hide() {
-    setRect(null);
+  // Small delay so the pointer can travel from the chord into the popover —
+  // its piano inversions are buttons that need a click.
+  function hideLater() {
+    cancelHide();
+    hideTimer.current = window.setTimeout(() => setRect(null), 200);
   }
 
-  const POPOVER_WIDTH = 150;
+  useEffect(() => () => cancelHide(), []);
+
+  const POPOVER_WIDTH = 190;
   const viewportWidth = typeof window === 'undefined' ? 1024 : window.innerWidth;
   const left = rect
     ? Math.max(
@@ -127,9 +141,9 @@ function ChordToken({
         title={`${chord} chord diagram`}
         className={CHORD_LINK}
         onMouseEnter={show}
-        onMouseLeave={hide}
+        onMouseLeave={hideLater}
         onFocus={show}
-        onBlur={hide}
+        onBlur={hideLater}
       >
         {chord}
       </Link>
@@ -144,10 +158,18 @@ function ChordToken({
               width: POPOVER_WIDTH,
               transform: above ? 'translateY(-100%)' : undefined,
             }}
-            className="pointer-events-none fixed z-50 rounded-lg border border-slate-200 bg-white p-2 shadow-lg dark:border-slate-700 dark:bg-slate-900"
+            onMouseEnter={cancelHide}
+            onMouseLeave={hideLater}
+            onFocus={cancelHide}
+            onBlur={hideLater}
+            className="fixed z-50 rounded-lg border border-slate-200 bg-white p-2 shadow-lg dark:border-slate-700 dark:bg-slate-900"
           >
-            <p className="text-center text-xs font-semibold">{chord}</p>
-            <ChordDiagram chordKey={info.note} suffix={info.suffix} instrument={instrument} />
+            <ChordVoicing
+              chordKey={info.note}
+              suffix={info.suffix}
+              instrument={instrument}
+              label={chord}
+            />
           </div>,
           document.body,
         )}

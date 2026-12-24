@@ -8,7 +8,6 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import {
-  chordDisplayName,
   isChordDatabaseLoaded,
   loadChordDatabases,
   resolveChordsFromBody,
@@ -16,7 +15,7 @@ import {
 import { bumpDataEpoch, selectDataEpoch } from '@shared/store';
 import type { Instrument } from '@shared/types';
 import { useAppDispatch, useAppSelector } from '../hooks';
-import { ChordDiagram } from './ChordDiagram';
+import { ChordVoicing } from './ChordVoicing';
 
 const TABS: { id: Instrument; label: string }[] = [
   { id: 'guitar', label: 'Guitar' },
@@ -110,16 +109,11 @@ export function ChordsPanel({ body, instrument, onInstrumentChange }: ChordsPane
               key={chord.raw}
               className="rounded-lg border border-slate-200 p-2 dark:border-slate-800"
             >
-              <p
-                className="mb-1 text-center text-xs font-semibold"
-                title={chordDisplayName(chord.note, chord.suffix)}
-              >
-                {chord.raw}
-              </p>
-              <ChordDiagram
+              <ChordVoicing
                 chordKey={chord.note}
                 suffix={chord.suffix}
                 instrument={instrument}
+                label={chord.raw}
               />
             </li>
           ))}

@@ -1397,4 +1397,51 @@ al salir, el tooltip desaparece.
 
 ---
 
+## 26. Inversiones de piano + teclado blanco y negro (24 dic 2026)
+
+Petición del propietario: en el panel (y en el popover del cuerpo) mostrar
+`‹ Root ›`, `‹ Inversion #1 ›`, `‹ Inversion #2 ›` como Ultimate Guitar, y el
+teclado de piano en **blanco y negro** (le es más fácil de leer).
+
+### Cómo se calculan las inversiones
+
+Los datos de piano (`shared/data/piano_chords.json`) guardan **una sola
+posición** por acorde, en posición fundamental (`frets: ['E','G#','B']`). Una
+inversión es la **rotación** de esas notas: índice 1 → `['G#','B','E']` (bajo
+G#), índice 2 → `['B','E','G#']` (bajo B). No se añadieron datos: se calcula en
+`ChordVoicing`. Un acorde de 3 notas tiene Root + 2 inversiones; uno de 7ª (4
+notas) tendría Root + 3. La etiqueta muestra el bajo: `E`, `E/G#`, `E/B`.
+
+### Cambios
+
+- **`PianoChordDiagram.tsx`**: rediseñado en **blanco y negro** fijo (sin depender
+  del tema): teclas blancas `fill-white`, negras `fill-slate-900`, y las notas
+  del acorde como **punto** (negro sobre tecla blanca, blanco sobre tecla negra),
+  como en UG. Se quitaron los grados (1, 3, 5) y el relleno índigo. El
+  `aria-label` sigue: `"<label> chord on piano: press E, G#, B"`.
+- **`ChordVoicing.tsx`** (nuevo): etiqueta + diagrama. En piano calcula las
+  inversiones y añade la fila `‹ Root ›` / `‹ Inversion #N ›` con botones
+  `aria-label="Previous inversion"` / `"Next inversion"` (cíclico). En
+  guitarra/ukelele es solo etiqueta + diagrama (sin controles).
+- **`ChordsPanel.tsx`**: las celdas usan `ChordVoicing` (la celda de piano ahora
+  es `G` + teclado + `‹ Root ›`).
+- **`SongBody.tsx`**: el popover usa `ChordVoicing` y es **interactivo**: ya no
+  es `pointer-events-none`, se cierra con ~200 ms de retardo (`hideLater`) para
+  que el puntero entre y pueda pulsar las flechas; `onFocus/onBlur` equivalentes
+  para teclado. Ancho del popover 150 → 190 px.
+- Tests: `ChordVoicing.test.tsx` (4 nuevas: Root, recorrido Root→#1→#2→Root,
+  botón anterior, sin controles en guitarra); ajustados `SongBody` (espera el
+  cierre retardado) y `ChordsPanel` (aria de piano ahora `"G chord on piano"`).
+  **145 jest + 76 vitest**, `tsc` y build OK.
+
+### Verificado en Chrome
+
+Panel con pestaña **Piano**: primera celda `G`, `‹ Root ›`, aria
+`G chord on piano: press G, B, D`; fills `rgb(255,255,255)` y `rgb(15,23,42)`.
+Clic en `›` → `G/B`, `‹ Inversion #1 ›`, aria `G/B chord on piano: press B, D, G`.
+Popover al pasar sobre un acorde (con Piano activo): `G | ‹ Root ›` y clic en
+su `›` → `G/B | ‹ Inversion #1 ›`.
+
+---
+
 **Estado: LISTO PARA CONTINUAR** ✅

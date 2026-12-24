@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { render, screen, within } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { Provider } from 'react-redux';
@@ -69,7 +69,9 @@ describe('SongBody', () => {
     ).toBeInTheDocument();
 
     await user.unhover(link);
-    expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
+    // The popover waits ~200 ms before closing so the pointer can move into it
+    // (its piano inversions are clickable).
+    await waitFor(() => expect(screen.queryByRole('tooltip')).not.toBeInTheDocument());
   });
 
   it('accepts CRLF bodies without misaligning chords', () => {
