@@ -1311,6 +1311,9 @@ colaboradores **no usan git**: reciben una cuenta (email + contraseña).
   escribe `shared/data/catalog/*.json`): la mitad «respaldo en git» del híbrido.
   Usa solo la clave pública (las aprobadas son de lectura pública) y no duplica
   canciones ya exportadas.
+- **`docs/SUPABASE.md`** — tutorial en inglés de todo lo hecho en Supabase
+  (proyecto, opciones, SQL Editor, tablas, RLS, cuentas, moderador, curl), solo
+  con lo que hicimos y los datos reales.
 - Tests: `shared/__tests__/moderation.test.ts` (9), `web/src/__tests__/ReviewPage.test.tsx`
   (5), `LoginPage.test.tsx` (4); mocks de `../supabase/moderation` en
   `SongsPage`/`SongViewPage`/`spaRouting` para que los tests no salgan a la red.

@@ -191,6 +191,8 @@ The project URL and the **publishable** key are in
 to commit. Security comes from RLS, not from hiding the key. Never commit the
 `service_role` / secret key.
 
+Full walkthrough, screen by screen: [`docs/SUPABASE.md`](./docs/SUPABASE.md).
+
 Making yourself a moderator (Supabase SQL Editor, once, after creating your
 account):
 
@@ -363,6 +365,7 @@ Database: PostgreSQL       → Railway/Supabase
 │   ├── import_catalogo.*  # bulk import Catalogo/*.txt → shared/data/catalog/*.json
 │   └── export_approved.*  # copies approved Supabase submissions into the catalogue
 ├── supabase/schema.sql   # ✓ moderation tables + RLS policies
+├── docs/SUPABASE.md      # ✓ Supabase tutorial (what we did and why)
 ├── Catalogo/             # 288 legacy song sheets (.txt)
 ├── .github/workflows/    # deploy.yml — type-check, test, build and deploy to Pages
 ├── api/                  # Node.js / Express REST API (optional, later phase)
@@ -1250,6 +1253,7 @@ bumped once a dataset arrives so memoized selectors (`selectAllSuffixes`,
 | **README.md** (this file) | What the project is, how to run it, how to publish songs |
 | [`docs/GUIA-PRINCIPIANTES.md`](./docs/GUIA-PRINCIPIANTES.md) | **En español.** Guía paso a paso para quien está aprendiendo: qué es el servidor de desarrollo, cómo encenderlo, cómo añadir canciones con el editor y cómo publicarlas |
 | [`docs/CHORD_NAMES.md`](./docs/CHORD_NAMES.md) | **Every chord name the app can show**, per root note and instrument, generated from the data |
+| [`docs/SUPABASE.md`](./docs/SUPABASE.md) | **Supabase tutorial** — the moderation queue, step by step, using only what this project actually did (project setup, SQL Editor, tables, RLS, accounts, moderator) |
 | [`ROADMAP.md`](./ROADMAP.md) | Full implementation plan, third-party submodule guide, data model, conventions |
 | [`AGENT-HANDOFF.md`](./AGENT-HANDOFF.md) | Exact project state for the next agent: what works, every bug found with its root cause, and what is pending |
 | [`tools/song-editor/README.md`](./tools/song-editor/README.md) | The desktop catalog editor: install, workflow, architecture |
