@@ -641,38 +641,26 @@ VITE_API_BASE_URL=https://api.com   # Para modo servidor
 
 ## 16. Siguiente agente — Tareas inmediatas sugeridas
 
-### 🔴 SIGUIENTE (bloquea todo lo demás): que la web lea el catálogo
+### ✅ HECHO (23 dic 2026): la web ya lee el catálogo
 
-`tools/song-editor` ya escribe `shared/data/catalog/<slug>.json`, pero **la web
-todavía no los carga**. Sin esto, las canciones publicadas no se ven en el
-navegador ni en el móvil.
+`SongsPage` y `SongViewPage` muestran `shared/data/catalog/*.json` como catálogo
+público **de solo lectura** (badge *Catalog*, sin Edit/Delete); las canciones
+locales conservan Edit/Delete. Ver **sección 22**. No queda nada pendiente de
+esto.
 
-1. Cargar los JSON con `import.meta.glob` (o un índice generado) desde
-   `shared/data/catalog/`.
-2. Mezclarlos con las canciones locales en `SongsPage` / `SongViewPage` /
-   `useSongStorage`.
-3. **Decisión ya tomada por el propietario:** las canciones del catálogo son
-   **públicas y de solo lectura** — se muestran con una etiqueta "Catalog" y
-   **sin** Edit/Delete. Las locales mantienen Edit/Delete. Las ediciones a una
-   canción publicada irán por un flujo de **"Sugerir cambio" → revisión humana**.
-4. Tests: catálogo + locales mezclados, y que un `id` del catálogo no ofrezca
-   editar ni borrar.
-
-### 🔵 DESPUÉS: flujo de moderación (envío → revisión humana → publicación)
+### 🔴 SIGUIENTE: flujo de moderación (envío → revisión humana → publicación)
 
 Requisito del propietario, como en las webs de acordes: nada se publica sin que
 una persona lo revise. Diseño acordado:
 
 - Estados: `pending` → `approved` | `rejected` (con motivo visible).
 - Dos tipos: **canción nueva** y **sugerencia de edición** sobre una existente.
-- Tres caminos posibles (ver sección 18.5 en cuanto se decida):
-  1. **Pull Requests de GitHub** (gratis, sin infra, diff visible) — bueno si los
-     colaboradores se manejan con git.
-  2. **Supabase** con RLS: el colaborador solo puede insertar `pending`; **la
-     propia base de datos impide publicar** sin ser moderador.
-  3. **Híbrido**: envío por Supabase + publicación al catálogo de git.
-- **Pendiente de responder:** ¿los 3 colaboradores usan git o necesitan una web
-  con cuenta?
+- **Decisión ya tomada: los 3 colaboradores NO usan git**, así que la opción de
+  *Pull Requests* queda descartada. Hay que montar **Supabase** (cuenta + RLS:
+  el colaborador solo puede insertar `pending`; **la propia base de datos impide
+  publicar** sin ser moderador) con una página de envío/moderación para ellos.
+- El propietario ya creó su cuenta de Supabase; falta crear el proyecto y la
+  tabla/RLS.
 
 ### 🟢 Cuando lo anterior esté: features de la vista de canción
 
@@ -681,11 +669,8 @@ una persona lo revise. Diseño acordado:
 - **P4/P5** `TransposeControls` + `CapoSelector` — el motor ya expone
   `transposeSongBody`; "Sounding key" calculado.
 - **P6** Autoscroll · **P7** Impresión/PDF · **P8** Búsqueda global.
-- **Opción D (antigua P9)** — revisar las 271 canciones de `Catalogo/` con el
-  editor de escritorio (importar `.txt` → revisar → guardar JSON).
-
-**Recomendación:** **Opción B** (panel de acordes) o **Opción C** (transposición), que
-completan la experiencia de la vista de canción recién creada.
+- **Opción D (antigua P9)** — revisar las canciones de `Catalogo/` (288 `.txt`)
+  con el editor de escritorio (importar `.txt` → revisar → guardar JSON).
 
 ---
 
@@ -1118,8 +1103,8 @@ muestran `Cm`). Corregido comparando **nombres**.
 | Tema | Decisión |
 |---|---|
 | **Moderación / ediciones** | **Ninguno de los 3 colaboradores sabe usar git.** Por tanto la opción de *Pull Requests* queda **descartada**: el flujo de envío → revisión humana → publicación tiene que ser **una web con cuentas (Supabase)**, no git. Ver sección 16. |
-| **Conectar la web al catálogo** | **Mañana.** Antes quiere revisar y añadir canciones una a una con el editor PyQt6 (`tools/song-editor`). |
-| **Orden de trabajo** | 1) Él añade canciones con el editor. 2) Se conecta la web a `shared/data/catalog/`. 3) Flujo de moderación con Supabase. |
+| **Conectar la web al catálogo** | ✅ **Hecho el 23 dic 2026** (sección 22). |
+| **Orden de trabajo** | 1) Él añade canciones con el editor. 2) ✅ Se conectó la web a `shared/data/catalog/`. 3) Siguiente: flujo de moderación con Supabase. |
 
 Sigue en pie la decisión ya registrada: las canciones del catálogo se muestran en
 **solo lectura**, con un botón **"Sugerir cambio"** que pasa por revisión, en lugar
@@ -1150,6 +1135,65 @@ las instrucciones del editor de canciones. Se creó esa guía **en español**, c
 `docs/GUIA-PRINCIPIANTES.md` es la única documentación en español aparte de este
 handoff; el resto del repo está en inglés. Enlazada desde el README y desde
 `tools/song-editor/README.md`.
+
+---
+
+## 22. La web ya lee el catálogo publicado (23 dic 2026)
+
+Tras ~100 días, el propietario había editado `Catalogo/` (288 `.txt`) pero **no
+había guardado ninguna canción con el editor**: `shared/data/catalog/` no existía.
+La tarea acordada era conectar la web a ese catálogo. Se hizo.
+
+### Archivos
+
+- **`shared/song/catalog.ts`** (nuevo, TS puro): `SongSource = 'local' | 'catalog'`,
+  `SongWithSource`, `sortCatalogSongs` (alfabético, insensible a mayúsculas),
+  `mergeSongs(local, catalog)` (catálogo primero y ordenado, luego locales en su
+  orden) y `findCatalogSong(catalog, id)`.
+- **`web/src/data/catalogSongs.ts`** (nuevo): `import.meta.glob('@shared/data/catalog/*.json', { eager: true, import: 'default' })`
+  → `CATALOG_SONGS`. Vite lo empaqueta en el bundle (sin petición de red).
+- **`shared/data/catalog/README.md`**: explica la carpeta y que se escribe con el
+  editor. **No hay ningún `.json` todavía** — el propietario quiere revisarlas una
+  a una con el editor.
+- **`SongsPage.tsx`**: reescrita. Dos grupos: **Your songs** (localStorage, con
+  Edit/Delete) y **Published catalog** (badge *Catalog*, **sin** Edit/Delete).
+  El buscador filtra ambos. Contador: "N saved in this browser · M in the
+  published catalog".
+- **`SongViewPage.tsx`**: busca primero en localStorage y **si no, en el
+  catálogo**. Si es del catálogo: chip *Catalog* y **sin botón Edit**. El mensaje
+  de "no encontrada" pasó a "This song was not found.".
+- **`web/vite.config.ts`**: plugin `catalogWatch()` (solo `serve`).
+- **Tests**: `shared/__tests__/catalog.test.ts`, `web/src/__tests__/SongsPage.test.tsx`
+  (nuevo) y casos nuevos en `SongViewPage.test.tsx`. Total: **136 jest + 56 vitest**.
+
+### Dos hallazgos al verificar
+
+1. **El dev server no veía canciones nuevas.** `import.meta.glob` se resuelve al
+   transformar el módulo, y `shared/data/catalog` está **fuera** del root de Vite
+   (`web/`), así que Vite no lo vigilaba: guardar una canción con el servidor
+   encendido no la mostraba hasta reiniciar. Solución: plugin `catalogWatch()`
+   que añade esa carpeta al watcher, invalida el módulo y hace `full-reload`.
+   Verificado en Chrome: al crear/borrar un JSON la página se actualiza sola.
+2. **`QApplication` se colgaba en modo headless** en este entorno. No era Qt ni
+   el proyecto: la variable `QT_QPA_PLATFORMTHEME=qt5ct` lo bloquea. Para pruebas
+   sin pantalla: `env -u QT_QPA_PLATFORMTHEME -u DISPLAY QT_QPA_PLATFORM=offscreen python3 …`
+   (o usar el display real, que también funciona).
+
+### Verificación real
+
+- Canción creada **con el editor de verdad** (importar un `.txt` de `Catalogo/` y
+  `save_song()`), y en Chrome: `/songs` → "Published catalog · 1", badge *Catalog*,
+  **0 botones Edit/Delete**; `/song/<slug>` → título, 38 acordes clicables, chip
+  *Catalog* y **sin Edit**.
+- El `npm run build` empaqueta la canción dentro del bundle (3 apariciones del
+  título en `dist/assets/index-*.js`).
+- La canción de prueba **se eliminó** después: no se publica nada sin revisión
+  del propietario. `shared/data/catalog/` solo tiene el README.
+
+### Siguiente
+
+Flujo de moderación con **Supabase** (los 3 colaboradores no usan git), ver
+sección 16. Antes, el propietario añadirá canciones una a una con el editor.
 
 ---
 

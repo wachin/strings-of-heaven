@@ -1,15 +1,18 @@
 /**
- * SongViewPage — read-only view of a single saved song (/song/:id).
+ * SongViewPage — view of a single song (/song/:id).
  *
- * Shows the song metadata, the performance notes written by the submitter, and
- * the body rendered with clickable chords (see `SongBody`). From here the user
- * can jump to the edit form, which updates this same entry in place.
+ * Looks for the song in this browser first, then in the published catalog
+ * (`shared/data/catalog/`). Published songs are read-only: they belong to every
+ * visitor, so they get no Edit button; a song saved in this browser can still be
+ * edited in place.
  */
 
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import type { SongEntry } from '@shared/types';
 import { DIFFICULTY_LABELS, SONG_TYPE_LABELS } from '@shared/types/song';
+import { findCatalogSong, type SongSource } from '@shared/song/catalog';
+import { CATALOG_SONGS } from '../data/catalogSongs';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { useSongStorage } from '../hooks/useSongStorage';
 import { SongBody } from '../components/SongBody';
@@ -26,6 +29,7 @@ export function SongViewPage() {
   const { id } = useParams<{ id: string }>();
   const { getSong } = useSongStorage();
   const [song, setSong] = useState<SongEntry | null>(null);
+  const [source, setSource] = useState<SongSource>('local');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -44,7 +48,16 @@ export function SongViewPage() {
 
     getSong(id)
       .then((found) => {
-        if (active) setSong(found);
+        if (!active) return;
+        if (found) {
+          setSong(found);
+          setSource('local');
+          return;
+        }
+        // Not in this browser: it may be a published catalog song.
+        const fromCatalog = findCatalogSong(CATALOG_SONGS, id);
+        setSong(fromCatalog ?? null);
+        setSource('catalog');
       })
       .catch((err: unknown) => {
         if (active) setError(err instanceof Error ? err.message : 'Failed to load song');
@@ -87,7 +100,7 @@ export function SongViewPage() {
       <section className="space-y-4">
         <div className="rounded-xl border border-dashed border-slate-300 p-10 text-center dark:border-slate-700">
           <p className="text-slate-500 dark:text-slate-400">
-            This song does not exist in this browser.
+            This song was not found.
           </p>
           <Link
             to="/songs"
@@ -105,7 +118,7 @@ export function SongViewPage() {
     <section className="space-y-5">
       <nav aria-label="Breadcrumb" className="text-sm">
         <Link to="/songs" className="text-indigo-600 hover:underline dark:text-indigo-400">
-          My songs
+          Songs
         </Link>
         <span className="mx-2 text-slate-400">/</span>
         <span>{song.title}</span>
@@ -118,12 +131,14 @@ export function SongViewPage() {
         </div>
 
         <div className="flex shrink-0 items-center gap-2">
-          <Link
-            to={`/submit?id=${encodeURIComponent(song.id)}`}
-            className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800"
-          >
-            Edit
-          </Link>
+          {source === 'local' && (
+            <Link
+              to={`/submit?id=${encodeURIComponent(song.id)}`}
+              className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800"
+            >
+              Edit
+            </Link>
+          )}
           <Link
             to="/songs"
             className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800"
@@ -135,6 +150,11 @@ export function SongViewPage() {
 
       {/* Metadata */}
       <div className="flex flex-wrap gap-1.5">
+        {source === 'catalog' && (
+          <span className="rounded bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">
+            Catalog
+          </span>
+        )}
         <span className="rounded bg-indigo-100 px-2 py-0.5 text-xs font-medium text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300">
           {SONG_TYPE_LABELS[song.type]}
         </span>

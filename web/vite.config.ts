@@ -49,8 +49,43 @@ function spaFallback(): Plugin {
   };
 }
 
+/**
+ * The song catalog lives outside the Vite root (`../shared/data/catalog`), so
+ * the dev server does not watch it. Without this plugin, saving a song with the
+ * desktop editor shows nothing in the browser until the server is restarted.
+ */
+function catalogWatch(): Plugin {
+  return {
+    name: 'soh-catalog-watch',
+    apply: 'serve',
+    configureServer(server) {
+      const catalogDir = path.resolve(__dirname, '../shared/data/catalog');
+      if (!fs.existsSync(catalogDir)) return;
+
+      server.watcher.add(catalogDir);
+
+      const onCatalogChange = (file: string) => {
+        if (!file.endsWith('.json')) return;
+
+        // The glob in catalogSongs.ts decided its imports at transform time;
+        // invalidate it so the next load sees the added/removed file.
+        for (const mod of server.moduleGraph.idToModuleMap.values()) {
+          if (mod.id && mod.id.includes('catalogSongs')) {
+            server.moduleGraph.invalidateModule(mod);
+          }
+        }
+        server.ws.send({ type: 'full-reload' });
+      };
+
+      server.watcher.on('add', onCatalogChange);
+      server.watcher.on('change', onCatalogChange);
+      server.watcher.on('unlink', onCatalogChange);
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react(), spaFallback()],
+  plugins: [react(), spaFallback(), catalogWatch()],
   
   // GitHub Pages base path configuration
   base: getBasePath(),

@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { Provider } from 'react-redux';
@@ -7,6 +7,36 @@ import { emptySongEntry } from '@shared/types';
 import type { SongEntry } from '@shared/types';
 import { storage } from '@shared/config';
 import { SongViewPage } from '../pages/SongViewPage';
+
+// One published song, as if it came from shared/data/catalog/*.json.
+const mocks = vi.hoisted(() => {
+  const base = {
+    type: 'chords' as const,
+    capo: 0,
+    tuning: 'Standard',
+    key: 'D',
+    bpm: 0,
+    timeSignature: '4/4' as const,
+    difficulty: 'beginner' as const,
+    description: '',
+    body: '[Intro]\nG A Bm F#m',
+    createdAt: '2026-09-14T00:00:00.000Z',
+    updatedAt: '2026-09-14T00:00:00.000Z',
+    version: 1,
+  };
+  return {
+    catalog: [
+      {
+        ...base,
+        id: 'a-quien-ire-luis-enrrique-espinosa',
+        title: 'A quién iré',
+        artist: 'Luis Enrrique Espinosa',
+      },
+    ],
+  };
+});
+
+vi.mock('../data/catalogSongs', () => ({ CATALOG_SONGS: mocks.catalog }));
 
 const SONG: SongEntry = {
   ...emptySongEntry(),
@@ -44,7 +74,7 @@ function renderAt(path: string) {
   );
 }
 
-describe('SongViewPage', () => {
+describe('SongViewPage — songs from this browser', () => {
   beforeEach(() => {
     localStorage.clear();
   });
@@ -86,16 +116,38 @@ describe('SongViewPage', () => {
     seed([]);
     renderAt('/song/does-not-exist');
 
-    expect(
-      await screen.findByText('This song does not exist in this browser.'),
-    ).toBeInTheDocument();
+    expect(await screen.findByText('This song was not found.')).toBeInTheDocument();
   });
 
   it('does not render the song body when the id does not match', async () => {
     seed([SONG]);
     renderAt('/song/other-id');
 
-    await screen.findByText('This song does not exist in this browser.');
+    await screen.findByText('This song was not found.');
     expect(screen.queryByRole('link', { name: 'Em' })).not.toBeInTheDocument();
+  });
+});
+
+describe('SongViewPage — songs from the published catalog', () => {
+  beforeEach(() => {
+    localStorage.clear();
+  });
+
+  const catalogId = 'a-quien-ire-luis-enrrique-espinosa';
+
+  it('opens a catalog song even though it is not in this browser', async () => {
+    renderAt(`/song/${catalogId}`);
+
+    expect(await screen.findByRole('heading', { name: 'A quién iré' })).toBeInTheDocument();
+    expect(screen.getByText('Luis Enrrique Espinosa')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'G' })).toHaveAttribute('href', '/chord/G/major');
+  });
+
+  it('labels the song as Catalog and offers no Edit button', async () => {
+    renderAt(`/song/${catalogId}`);
+
+    await screen.findByRole('heading', { name: 'A quién iré' });
+    expect(screen.getByText('Catalog')).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Edit' })).not.toBeInTheDocument();
   });
 });

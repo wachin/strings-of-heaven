@@ -73,9 +73,16 @@ Strings Of Heaven lets musicians look up chord diagrams, explore scales, learn m
 | **Editable in the browser** | Yes — Edit and Delete | No — repo content is the source of truth |
 | **Survives clearing browsing data** | No | Yes |
 
-> 🚧 **Status:** the desktop editor already writes the catalog files, but **the web
-> app does not read `shared/data/catalog/` yet**, so songs saved there are not shown
-> in the browser. That is the next task — see [Current status](#current-status).
+> ✅ **How it shows up:** the web app bundles every `*.json` in
+> `shared/data/catalog/` (Vite's `import.meta.glob`, see
+> `web/src/data/catalogSongs.ts`). Published songs appear on `/songs` under
+> **Published catalog**, marked with a **Catalog** badge and **without Edit or
+> Delete**; the songs in this browser keep Edit/Delete. `/song/<id>` opens either
+> kind.
+>
+> While `npm run dev` is running, saving a song in the editor reloads the page
+> automatically (`catalogWatch` in `web/vite.config.ts`); a production build
+> picks up the committed files the same way.
 
 > ⚠️ `localStorage` is scoped per **device + browser + origin**. A song added at
 > `http://127.0.0.1:5173/` does **not** appear at
@@ -265,17 +272,20 @@ Database: PostgreSQL       → Railway/Supabase
 │   │   ├── pages/        # Home, Explore, Chord, Scales, Theory, Songs, SongView, SubmitSong
 │   │   ├── components/   # diagrams, selectors, SongBody (clickable chords)
 │   │   ├── hooks/        # usePageTitle, useSongStorage (localStorage / API)
+│   │   ├── data/         # catalogSongs.ts — bundles shared/data/catalog/*.json
 │   │   └── __tests__/    # vitest tests
 │   ├── index.html
-│   └── vite.config.ts    # base path, dev server host, 404.html SPA fallback
+│   └── vite.config.ts    # base path, dev server host, 404.html SPA fallback, catalog watch
 ├── shared/               # ✓ platform-agnostic code (web today, app later)
 │   ├── engine/
 │   │   ├── chord_engine.ts     # chord lookup, position parsing, lazy data load
 │   │   └── music_theory.ts     # notes, intervals, scales, song parser, transposition
-│   ├── song/authoring.ts       # ✓ validation, slugs, Catalogo/*.txt parser (single source of truth)
+│   ├── song/
+│   │   ├── authoring.ts        # ✓ validation, slugs, Catalogo/*.txt parser (single source of truth)
+│   │   └── catalog.ts          # ✓ published catalog vs. local songs (merge, find, sort)
 │   ├── store/            # Redux Toolkit store, slices, selectors, thunks
 │   ├── diagrams/         # pure geometry for fretboard & piano SVG
-│   ├── data/             # processed chord JSON + catalog/ (published songs)
+│   ├── data/             # processed chord JSON + catalog/ (published songs, one JSON per song)
 │   ├── constants/theory.ts
 │   ├── types.ts          # Instrument, ChordPosition, …
 │   ├── types/song.ts     # SongEntry, SongDraft, label maps
@@ -1205,7 +1215,8 @@ See [`ROADMAP.md`](./ROADMAP.md) for the full implementation plan, including:
 | Web app (chords, scales, theory) | ✅ Live on GitHub Pages |
 | Song sheets: view, clickable chords, submit, edit in place | ✅ Done |
 | Desktop catalog editor (PyQt6) | ✅ Done |
-| **Web reading `shared/data/catalog/`** | ⏳ **Next** — songs saved by the editor are not shown in the browser yet |
+| Working with the PyQt6 editor | ✅ Done — see [beginner guide (Spanish)](./docs/GUIA-PRINCIPIANTES.md) |
+| **Web reading `shared/data/catalog/`** | ✅ Done — published songs are listed under *Published catalog*, read-only |
 | Transpose / capo controls on the song page | ⏳ Pending (the engine already supports it) |
 | Chords panel (Guitar/Ukulele/Piano) beside the song | ⏳ Pending |
 | Autoscroll, print/PDF, global search | ⏳ Pending |

@@ -230,9 +230,14 @@ shared/data/catalog/<nombre-de-la-canción>.json
 
 Arriba, en **Target file**, puedes ver exactamente dónde se va a guardar.
 
+> ✅ **Si tienes la web abierta** (`cd web && npm run dev`), en cuanto guardas la
+> canción la página se recarga sola y aparece en `/songs`, en el grupo
+> **Published catalog**, con la etiqueta verde **Catalog**. No hace falta
+> reiniciar el servidor.
+
 ### 4.6 Aprovechar las canciones antiguas
 
-Si quieres revisar una de las **271 canciones** que ya existían, pulsa
+Si quieres revisar una de las **288 canciones** que ya existían, pulsa
 **Import from Catalogo/\*.txt…**
 
 Se abre un archivo de texto, el programa lo lee y **rellena el formulario por
@@ -281,6 +286,12 @@ GitHub hace lo siguiente **solo**, en más o menos un minuto:
 
 Puedes verlo en la pestaña **Actions** del repositorio en GitHub. Si los dos
 recuadros salen en **verde**, todo fue bien.
+
+**Dónde se ve la canción publicada:** entra a `/songs` (o **Songs** en el menú).
+Aparece en el grupo **Published catalog**, con la etiqueta verde **Catalog**.
+Esas canciones se ven **en todos los dispositivos** y en el navegador **no** tienen
+botones Edit ni Delete (son de todo el mundo). Para corregir una, ábrela en el
+editor de escritorio, guarda los cambios y vuelve a publicar.
 
 > ⚠️ Justo después de publicar, es normal que durante **uno o dos minutos** falten
 > archivos y la página se vea rara. Espera y recarga con `Ctrl + Shift + R`.
