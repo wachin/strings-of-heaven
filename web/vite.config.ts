@@ -113,10 +113,24 @@ export default defineConfig({
     // Ensure proper asset paths for GitHub Pages
     rollupOptions: {
       output: {
-        manualChunks: {
-          // Separate vendor chunks for better caching
-          vendor: ['react', 'react-dom'],
-          ui: ['@reduxjs/toolkit', 'react-redux'],
+        // Keep the published song catalog in its own chunk: it is data, not
+        // code. Adding a song should not invalidate the app bundle, and the app
+        // bundle must not grow every time the catalog does.
+        manualChunks(id) {
+          if (id.includes('/shared/data/catalog/')) return 'catalog';
+          if (
+            id.includes('node_modules/react/') ||
+            id.includes('node_modules/react-dom/')
+          ) {
+            return 'vendor';
+          }
+          if (
+            id.includes('node_modules/@reduxjs/toolkit/') ||
+            id.includes('node_modules/react-redux/')
+          ) {
+            return 'ui';
+          }
+          return undefined;
         },
       },
     },

@@ -1193,7 +1193,75 @@ La tarea acordada era conectar la web a ese catálogo. Se hizo.
 ### Siguiente
 
 Flujo de moderación con **Supabase** (los 3 colaboradores no usan git), ver
-sección 16. Antes, el propietario añadirá canciones una a una con el editor.
+sección 16.
+
+---
+
+## 23. Importación masiva de `Catalogo/` al catálogo publicado (23 dic 2026)
+
+El propietario cambió de plan: en vez de revisar las 288 canciones una a una con
+el editor, pidió añadirlas **todas**. Se hizo con un importador que usa **el
+mismo motor del editor** (`parseCatalogText`, `validateSongDraft`,
+`catalogFileName` de `shared/song/authoring.ts`).
+
+### Herramienta nueva
+
+- **`scripts/import_catalogo.ts`** + **`scripts/import_catalogo.mjs`** (lanza con
+  el esbuild de Vite, sin dependencias nuevas).
+- `npm run import:catalogo` → **dry run** (informe, no escribe).
+- `npm run import:catalogo -- --write` → escribe `shared/data/catalog/*.json`.
+- **Nunca sobrescribe** un JSON que ya exista (las canciones guardadas en el
+  editor están a salvo). Para regenerar, borrar antes los JSON.
+- **Deduplica**: si dos `.txt` dan el mismo título+artista+body, se queda el
+  primero (orden alfabético) y salta el resto.
+- **Colisiones de nombre**: dos canciones distintas con el mismo título+artista
+  se distinguen con `-2`, `-3`…
+- `createdAt`/`updatedAt` = fecha de modificación del `.txt` (reproducible).
+
+### Resultado de la importación
+
+```
+  source .txt files          : 288
+  to be imported             : 281
+  skipped (already in catalog): 1      ← la canción que él había guardado (A quién iré)
+  skipped (identical copy)    : 6      ← copias exactas
+  skipped (invalid draft)     : 0
+  renamed for uniqueness      : 44     ← versiones distintas con mismo título+artista
+  imported with warnings      : 145
+      112 × No key found
+       34 × Artist taken from the file content
+       31 × No [Section] header found
+```
+
+- **282 canciones** en `shared/data/catalog/` (281 importadas + la suya).
+- Ninguna con body, título o artista vacíos.
+- Las 6 copias exactas descartadas (el par `Primero (más antigua)` → `segunda`):
+  Al mundo paz / Al que está sentado en el trono; El es el Rey (Em) / (sin);
+  Hay libertad (Capo 5) / copia; Te alabaré F capo 3 / Te alabarán Oh Jehová
+  Popurrí; Tus cuerdas de amor (Dm) / ChordPro; Ven es hora de adorarle (E)
+  Fercho / Marco Barrientos.
+- Los **112 sin tonalidad** y **34 con artista sacado del texto** (ej.
+  "Cumpleaños felíz" quedó con artista "En este día de tu cumpleaños", que es una
+  estrofa) necesitan revisión humana.
+
+### Bundle
+
+Con 282 canciones en el bundle, el chunk principal pasó de ~117 kB a 533 kB y
+Vite lo avisaba. Se cambió `manualChunks` (función) para que
+`shared/data/catalog/*.json` vaya a su **propio chunk `catalog`** (~398 kB,
+94 gzip); el de la app queda en ~116 kB sin avisos.
+
+### Verificación
+
+- Chrome real: `/songs` → "Published catalog · 282", 282 enlaces, 282 badges
+  *Catalog*, 0 Edit/Delete. `/song/abre-mis-ojos-danilo-montero` → título, 16
+  acordes clicables, chip *Catalog*, sin Edit.
+- `tsc` OK · **136 jest + 56 vitest** · build OK sin avisos.
+
+### Siguiente
+
+Sigue el flujo de moderación con **Supabase** (sección 16). Y conviene revisar a
+mano las canciones con avisos (tonalidades vacías, artistas dudosos).
 
 ---
 

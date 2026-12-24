@@ -1,0 +1,17 @@
+{
+  "id": "quiero-cantar-una-linda-cancion-union-chilena",
+  "title": "Quiero cantar una linda canción",
+  "artist": "Unión Chilena",
+  "type": "chords",
+  "capo": 0,
+  "tuning": "Standard",
+  "key": "D",
+  "bpm": 0,
+  "timeSignature": "4/4",
+  "difficulty": "beginner",
+  "description": "",
+  "body": "[Intro]\nBm Em Bm A\nBm Em Bm A\n\n   D               Bm\nQuiero cantar una linda cancion,\n       Em                    A\nde un hombre que me transformó\n   D               Bm\nquiero cantar una linda cancion\n      Em                     A\nde aquel que me mi vida cambió\n\n[Coro]\n        D      Bm          Em     A\nEs mi amigo Jesús, Es mi amigo Jesús\n        D          Bm       Em       A\nEl es Dios, el es Rey, es amor y verdad,\n        D          Bm      Em          A\nSolo en El, encontre, esa paz que busqué\n        D          Bm       Em A  D\nSolo en El, encontré, la feli ci dad",
+  "createdAt": "2026-09-10T15:29:25.068Z",
+  "updatedAt": "2026-09-10T15:29:25.068Z",
+  "version": 1
+}

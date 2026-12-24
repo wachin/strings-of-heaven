@@ -8,7 +8,8 @@
     "test": "jest",
     "typecheck": "tsc --noEmit",
     "process:chords": "node scripts/process_chords.js",
-    "docs:chords": "node scripts/generate_chord_names.mjs"
+    "docs:chords": "node scripts/generate_chord_names.mjs",
+    "import:catalogo": "node scripts/import_catalogo.mjs"
   },
   "devDependencies": {
     "@reduxjs/toolkit": "^2.5.1",

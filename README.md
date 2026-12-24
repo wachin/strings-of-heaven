@@ -131,6 +131,22 @@ git push          # GitHub Actions rebuilds and deploys in ~1 minute
 It also includes **Import from `Catalogo/*.txt…`**, which reads the legacy
 plain-text song files and fills the form for you to review.
 
+#### Bulk import of `Catalogo/*.txt`
+
+To convert the whole legacy folder at once, with the exact same parser and
+validation as the editor:
+
+```bash
+npm run import:catalogo              # dry run — prints a report, writes nothing
+npm run import:catalogo -- --write   # writes shared/data/catalog/*.json
+```
+
+It never overwrites a catalog file that already exists (songs reviewed in the
+editor are safe), skips byte-identical copies of another song, and appends
+`-2`, `-3`, … when two sources share a title and artist. The run prints the
+warnings for the songs it had to guess about (missing key, artist taken from the
+file content, no `[Section]` headers).
+
 **All the music logic lives in the shared TypeScript engine** — the editor only
 draws the result, so its validation can never drift from the website:
 
