@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { getChord } from '@shared/engine/chord_engine';
 import { chordDisplayName } from '@shared/engine/chord_engine';
 import { selectDataEpoch, selectInstrument } from '@shared/store';
-import type { ProcessedChord } from '@shared/types';
+import type { Instrument, ProcessedChord } from '@shared/types';
 import { useAppSelector } from '../hooks';
 import { GuitarChordDiagram } from './GuitarChordDiagram';
 import { PianoChordDiagram } from './PianoChordDiagram';
@@ -12,6 +12,12 @@ interface ChordDiagramProps {
   chordKey: string;
   suffix: string;
   positionIndex?: number;
+  /**
+   * Render the diagram for this instrument instead of the one in the store.
+   * Used by the song chords panel and the hover preview, where the user picks
+   * the instrument with tabs without changing the global setting.
+   */
+  instrument?: Instrument;
 }
 
 /**
@@ -19,9 +25,15 @@ interface ChordDiagramProps {
  * loads the chord from that instrument's database, and renders the matching
  * diagram. Screens never render instrument-specific diagrams directly.
  */
-export function ChordDiagram({ chordKey, suffix, positionIndex = 0 }: ChordDiagramProps) {
-  const instrument = useAppSelector(selectInstrument);
+export function ChordDiagram({
+  chordKey,
+  suffix,
+  positionIndex = 0,
+  instrument: forcedInstrument,
+}: ChordDiagramProps) {
+  const storeInstrument = useAppSelector(selectInstrument);
   const dataEpoch = useAppSelector(selectDataEpoch);
+  const instrument = forcedInstrument ?? storeInstrument;
   const chord: ProcessedChord | undefined = useMemo(
     () => getChord(chordKey, suffix, instrument),
     [chordKey, suffix, instrument, dataEpoch],

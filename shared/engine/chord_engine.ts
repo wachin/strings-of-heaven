@@ -33,6 +33,11 @@ function databaseFor(instrument: Instrument): ChordDatabase {
   return databases[instrument];
 }
 
+/** True when the chord database for this instrument has been loaded. */
+export function isChordDatabaseLoaded(instrument: Instrument): boolean {
+  return Object.keys(databases[instrument] ?? {}).length > 0;
+}
+
 /** Register one or more loaded datasets (used by tests, native, and loaders). */
 export function setChordDatabases(partial: Partial<Record<Instrument, ChordDatabase>>): void {
   (Object.keys(partial) as Instrument[]).forEach((instrument) => {

@@ -102,13 +102,24 @@ describe('SongViewPage — songs from this browser', () => {
 
     // Metadata chips.
     expect(screen.getByText('Intermediate')).toBeInTheDocument();
-    expect(screen.getByText('Chords')).toBeInTheDocument();
+    // The type chip is a span; the chords panel also has a "Chords" heading.
+    expect(screen.getByText('Chords', { selector: 'span' })).toBeInTheDocument();
     const chips = Array.from(document.querySelectorAll('span')).map((s) => s.textContent);
     expect(chips).toContain('Key: G');
     expect(chips).toContain('Capo: 2');
     expect(chips).toContain('Tempo: 76 BPM');
     expect(chips).toContain('Time: 4/4');
     expect(chips).toContain('Version: 3');
+  });
+
+  it('shows the chords panel with Guitar / Ukulele / Piano tabs', async () => {
+    seed([SONG]);
+    renderAt('/song/song-1');
+
+    await screen.findByRole('heading', { name: 'Como el ciervo' });
+    expect(screen.getByRole('tab', { name: 'Guitar' })).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByRole('tab', { name: 'Ukulele' })).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: 'Piano' })).toBeInTheDocument();
   });
 
   it('links to the edit form for this song', async () => {

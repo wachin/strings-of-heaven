@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { Provider } from 'react-redux';
 import { createAppStore } from '@shared/store';
@@ -52,6 +53,23 @@ describe('SongBody', () => {
     renderBody('Am   G/B');
     expect(screen.getByRole('link', { name: 'Am' })).toHaveAttribute('href', '/chord/A/minor');
     expect(screen.getByRole('link', { name: 'G/B' })).toHaveAttribute('href', '/chord/G/major');
+  });
+
+  it('shows a chord diagram preview while hovering a chord', async () => {
+    const user = userEvent.setup();
+    renderBody(BODY);
+
+    const link = screen.getByRole('link', { name: 'Em' });
+    await user.hover(link);
+
+    const tip = await screen.findByRole('tooltip');
+    expect(tip).toHaveTextContent('Em');
+    expect(
+      within(tip).getByRole('img', { name: /E Minor chord on guitar/ }),
+    ).toBeInTheDocument();
+
+    await user.unhover(link);
+    expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
   });
 
   it('accepts CRLF bodies without misaligning chords', () => {

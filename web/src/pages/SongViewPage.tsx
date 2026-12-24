@@ -12,10 +12,14 @@ import { Link, useParams } from 'react-router-dom';
 import type { SongEntry } from '@shared/types';
 import { DIFFICULTY_LABELS, SONG_TYPE_LABELS } from '@shared/types/song';
 import { findCatalogSong, type SongSource } from '@shared/song/catalog';
+import { selectInstrument } from '@shared/store';
+import type { Instrument } from '@shared/types';
+import { useAppSelector } from '../hooks';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { usePublishedCatalog } from '../hooks/usePublishedCatalog';
 import { useSongStorage } from '../hooks/useSongStorage';
 import { SongBody } from '../components/SongBody';
+import { ChordsPanel } from '../components/ChordsPanel';
 
 function MetaChip({ label, value }: { label: string; value: string }) {
   return (
@@ -29,6 +33,8 @@ export function SongViewPage() {
   const { id } = useParams<{ id: string }>();
   const { getSong } = useSongStorage();
   const { songs: publishedSongs, loading: catalogLoading } = usePublishedCatalog();
+  const storeInstrument = useAppSelector(selectInstrument);
+  const [chordInstrument, setChordInstrument] = useState<Instrument>(storeInstrument);
 
   const [localSong, setLocalSong] = useState<SongEntry | null>(null);
   const [loadingLocal, setLoadingLocal] = useState(true);
@@ -184,9 +190,18 @@ export function SongViewPage() {
         </div>
       )}
 
-      {/* Body */}
-      <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-        <SongBody body={song.body} />
+      {/* Body + chords panel */}
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
+        <div className="min-w-0 overflow-x-auto rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+          <SongBody body={song.body} instrument={chordInstrument} />
+        </div>
+        <div className="lg:sticky lg:top-20">
+          <ChordsPanel
+            body={song.body}
+            instrument={chordInstrument}
+            onInstrumentChange={setChordInstrument}
+          />
+        </div>
       </div>
 
       <p className="text-xs text-slate-400 dark:text-slate-500">

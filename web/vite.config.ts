@@ -118,6 +118,7 @@ export default defineConfig({
         // bundle must not grow every time the catalog does.
         manualChunks(id) {
           if (id.includes('/shared/data/catalog/')) return 'catalog';
+          if (id.includes('node_modules/@supabase/')) return 'supabase';
           if (
             id.includes('node_modules/react/') ||
             id.includes('node_modules/react-dom/')

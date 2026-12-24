@@ -33,6 +33,8 @@ Strings Of Heaven lets musicians look up chord diagrams, explore scales, learn m
 - **Song sheets with chords** — write lyrics with chord names aligned above the syllables
 - **Chords stay aligned** — each chord keeps its original column, so it sits exactly above the syllable it belongs to
 - **Clickable chords** — tap any chord in a song to open its diagram
+- **Hover preview** — hover (or keyboard-focus) a chord in the body to see its diagram in a small popover
+- **Chords panel** — a side panel with the song's chords and **Guitar / Ukulele / Piano** tabs; switching a tab changes the diagrams and the hover preview for the whole page
 - **Section headers** — `[Verse 1]`, `[Chorus]`, `[Bridge]` are detected and styled
 - **Search & edit** — search your songs by title, artist or content; edit them in place
 - **Desktop catalog editor** — a PyQt6 app that publishes reviewed songs to everybody (see below)
@@ -1290,7 +1292,7 @@ See [`ROADMAP.md`](./ROADMAP.md) for the full implementation plan, including:
 | Working with the PyQt6 editor | ✅ Done — see [beginner guide (Spanish)](./docs/GUIA-PRINCIPIANTES.md) |
 | **Web reading `shared/data/catalog/`** | ✅ Done — published songs are listed under *Published catalog*, read-only |
 | Transpose / capo controls on the song page | ⏳ Pending (the engine already supports it) |
-| Chords panel (Guitar/Ukulele/Piano) beside the song | ⏳ Pending |
+| Chords panel (Guitar/Ukulele/Piano) beside the song | ✅ Done — tabs + hover preview |
 | Autoscroll, print/PDF, global search | ⏳ Pending |
 | Moderation workflow (submit → human review → publish) | ✅ Done — Supabase queues approved/rejected; RLS enforces it |
 | Supabase backend for shared submissions | ✅ In use (publishable key in `shared/supabase.ts`) |

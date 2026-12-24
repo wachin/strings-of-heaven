@@ -1353,4 +1353,48 @@ select u.email, p.role from public.profiles p join auth.users u on u.id = p.user
 
 ---
 
+## 25. Panel de acordes + vista previa al pasar el ratón (24 dic 2026)
+
+El propietario pidió el panel de acordes de Ultimate Guitar (pestañas
+**Guitar / Ukulele / Piano**) y que al pasar el ratón por un acorde del cuerpo
+aparezca su diagrama.
+
+### Cambios
+
+- **`web/src/components/ChordsPanel.tsx`** (nuevo): panel lateral «Chords» con
+  `role=tablist` (Guitar/Ukulele/Piano), los acordes únicos del cuerpo
+  (`resolveChordsFromBody`) con su diagrama. El instrumento es **controlado**
+  por la página (para que el popover muestre el mismo). Carga el chunk del
+  instrumento (`loadChordDatabases`) y, mientras carga, muestra «Loading chord
+  diagrams…» en lugar de un parpadeo de «not available».
+- **`ChordDiagram.tsx`**: prop opcional `instrument` que sustituye al del store
+  (lo usan el panel y el popover).
+- **`SongViewPage.tsx`**: estado `chordInstrument` (empieza con el del store) y
+  layout en rejilla `lg:grid-cols-[minmax(0,1fr)_320px]`; el panel va a la
+  derecha (debajo en móvil) y es `sticky` en pantallas grandes. Pasa el
+  instrumento a `SongBody`.
+- **`SongBody.tsx`**: prop opcional `instrument`; cada acorde es un
+  `ChordToken` con **popover al hacer hover/focus** (se renderiza en un
+  **portal** `fixed` para que el contenedor con `overflow-x-auto` no lo recorte;
+  se coloca encima o debajo según el espacio; desaparece al salir). El clic
+  sigue llevando a `/chord/:key/:suffix`.
+- **`shared/engine/chord_engine.ts`**: nuevo `isChordDatabaseLoaded(instrument)`.
+- **`web/vite.config.ts`**: `supabase` en su propio chunk (el principal había
+  crecido a ~372 kB al añadir supabase-js; ahora ~140 kB + `supabase` ~233 kB).
+- Tests: `ChordsPanel.test.tsx` (5), popover en `SongBody.test.tsx` (1), panel
+  en `SongViewPage.test.tsx` (1). **145 jest + 72 vitest**; `tsc` y build OK.
+  En `SongViewPage.test` el `getByText('Chords')` pasó a `{ selector: 'span' }`
+  porque el panel también tiene una cabecera «Chords».
+
+### Verificado en Chrome
+
+`/song/a-quien-ire-luis-enrrique-espinosa`: panel con pestañas (Guitar
+seleccionada), 6 diagramas de guitarra sin parpadeo; clic en **Piano** →
+diagramas de piano (`… chord on piano: press G, B, D`); clic en **Ukulele** →
+diagramas de ukelele; hover sobre un acorde del cuerpo → `role=tooltip` con
+«G» y el diagrama (`G Major chord on guitar, open position: frets 320003`);
+al salir, el tooltip desaparece.
+
+---
+
 **Estado: LISTO PARA CONTINUAR** ✅

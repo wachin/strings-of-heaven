@@ -1,5 +1,6 @@
 /**
- * SongBody — renders a song body (lyrics + chord lines) with clickable chords.
+ * SongBody — renders a song body (lyrics + chord lines) with clickable chords
+ * and a hover preview of each chord diagram.
  *
  * Lines are classified by the shared parser (`parseSongBody`). Each chord token
  * keeps its original character column, so the chords stay aligned above the
@@ -7,41 +8,56 @@
  *
  * Clicking a chord opens its diagram at /chord/:key/:suffix, resolved through
  * `resolveChordsFromBody` (shorthand suffixes such as "m" → "minor" are mapped
- * to the spelling used by the chord database).
+ * to the spelling used by the chord database). Hovering (or keyboard-focusing)
+ * a chord shows a small floating preview — the diagram is rendered in a portal
+ * so the scrollable body container does not clip it.
  */
 
-import { useMemo } from 'react';
+import { useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { parseSongBody, resolveChordsFromBody } from '@shared/engine/chord_engine';
 import type { ParsedSongLine } from '@shared/engine/chord_engine';
 import { selectInstrument } from '@shared/store';
+import type { Instrument } from '@shared/types';
 import { useAppSelector } from '../hooks';
+import { ChordDiagram } from './ChordDiagram';
 
 interface SongBodyProps {
   /** Raw song body text, as stored in `SongEntry.body`. */
   body: string;
   /** Optional extra classes for the outer container. */
   className?: string;
+  /** Instrument for the chord links and the hover preview (defaults to the store). */
+  instrument?: Instrument;
 }
 
 const CHORD_LINK =
   'text-amber-600 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 dark:text-amber-400';
 const CHORD_PLAIN = 'text-amber-600 dark:text-amber-400';
 
+/** What we know about one chord token. */
+interface ChordInfo {
+  /** Diagram URL for the current instrument. */
+  href: string;
+  note: string;
+  suffix: string;
+}
+
 /** One piece of a chord line: either filler whitespace/text or a chord token. */
 interface Segment {
   text: string;
   /** Present when this segment is a chord token. */
   chord?: string;
-  /** Diagram URL; absent when the chord could not be resolved. */
-  href?: string;
+  /** Present when the chord could be resolved. */
+  info?: ChordInfo;
 }
 
 /**
  * Split a parsed chord line into ordered segments without losing any
  * whitespace, so the rendered line matches the source layout column by column.
  */
-function segmentChordLine(line: ParsedSongLine, hrefs: Map<string, string>): Segment[] {
+function segmentChordLine(line: ParsedSongLine, infos: Map<string, ChordInfo>): Segment[] {
   const segments: Segment[] = [];
   let cursor = 0;
 
@@ -52,7 +68,7 @@ function segmentChordLine(line: ParsedSongLine, hrefs: Map<string, string>): Seg
     segments.push({
       text: token.chord,
       chord: token.chord,
-      href: hrefs.get(token.chord),
+      info: infos.get(token.chord),
     });
     cursor = token.column + token.chord.length;
   }
@@ -64,18 +80,98 @@ function segmentChordLine(line: ParsedSongLine, hrefs: Map<string, string>): Seg
   return segments;
 }
 
-export function SongBody({ body, className = '' }: SongBodyProps) {
-  const instrument = useAppSelector(selectInstrument);
+/** A chord token: link to the chord page + hover/focus preview of its diagram. */
+function ChordToken({
+  chord,
+  info,
+  instrument,
+}: {
+  chord: string;
+  info: ChordInfo;
+  instrument: Instrument;
+}) {
+  const anchor = useRef<HTMLAnchorElement>(null);
+  const [rect, setRect] = useState<
+    { left: number; top: number; width: number; height: number } | null
+  >(null);
+
+  function show() {
+    const el = anchor.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    setRect({ left: r.left, top: r.top, width: r.width, height: r.height });
+  }
+
+  function hide() {
+    setRect(null);
+  }
+
+  const POPOVER_WIDTH = 150;
+  const viewportWidth = typeof window === 'undefined' ? 1024 : window.innerWidth;
+  const left = rect
+    ? Math.max(
+        8,
+        Math.min(
+          rect.left + rect.width / 2 - POPOVER_WIDTH / 2,
+          viewportWidth - POPOVER_WIDTH - 8,
+        ),
+      )
+    : 0;
+  const above = rect ? rect.top > 200 : false;
+
+  return (
+    <>
+      <Link
+        ref={anchor}
+        to={info.href}
+        title={`${chord} chord diagram`}
+        className={CHORD_LINK}
+        onMouseEnter={show}
+        onMouseLeave={hide}
+        onFocus={show}
+        onBlur={hide}
+      >
+        {chord}
+      </Link>
+      {rect &&
+        createPortal(
+          <div
+            role="tooltip"
+            aria-label={`${chord} chord`}
+            style={{
+              left,
+              top: above ? rect.top - 10 : rect.top + rect.height + 10,
+              width: POPOVER_WIDTH,
+              transform: above ? 'translateY(-100%)' : undefined,
+            }}
+            className="pointer-events-none fixed z-50 rounded-lg border border-slate-200 bg-white p-2 shadow-lg dark:border-slate-700 dark:bg-slate-900"
+          >
+            <p className="text-center text-xs font-semibold">{chord}</p>
+            <ChordDiagram chordKey={info.note} suffix={info.suffix} instrument={instrument} />
+          </div>,
+          document.body,
+        )}
+    </>
+  );
+}
+
+export function SongBody({ body, className = '', instrument: forcedInstrument }: SongBodyProps) {
+  const storeInstrument = useAppSelector(selectInstrument);
+  const instrument = forcedInstrument ?? storeInstrument;
 
   // Normalise CRLF so column positions match what the user sees.
   const normalized = useMemo(() => body.replace(/\r\n?/g, '\n'), [body]);
   const lines = useMemo(() => parseSongBody(normalized), [normalized]);
 
-  /** Chord as written ("Em", "G/B") → diagram URL for the current instrument. */
-  const hrefs = useMemo(() => {
-    const map = new Map<string, string>();
+  /** Chord as written ("Em", "G/B") → its diagram URL and resolution. */
+  const infos = useMemo(() => {
+    const map = new Map<string, ChordInfo>();
     for (const { raw, note, suffix } of resolveChordsFromBody(normalized, instrument)) {
-      map.set(raw, `/chord/${encodeURIComponent(note)}/${encodeURIComponent(suffix)}`);
+      map.set(raw, {
+        href: `/chord/${encodeURIComponent(note)}/${encodeURIComponent(suffix)}`,
+        note,
+        suffix,
+      });
     }
     return map;
   }, [normalized, instrument]);
@@ -106,16 +202,14 @@ export function SongBody({ body, className = '' }: SongBodyProps) {
         if (line.type === 'chord') {
           return (
             <div key={i} className="whitespace-pre">
-              {segmentChordLine(line, hrefs).map((segment, j) =>
-                segment.chord && segment.href ? (
-                  <Link
+              {segmentChordLine(line, infos).map((segment, j) =>
+                segment.chord && segment.info ? (
+                  <ChordToken
                     key={j}
-                    to={segment.href}
-                    title={`${segment.chord} chord diagram`}
-                    className={CHORD_LINK}
-                  >
-                    {segment.text}
-                  </Link>
+                    chord={segment.chord}
+                    info={segment.info}
+                    instrument={instrument}
+                  />
                 ) : (
                   <span key={j} className={segment.chord ? CHORD_PLAIN : undefined}>
                     {segment.text}
