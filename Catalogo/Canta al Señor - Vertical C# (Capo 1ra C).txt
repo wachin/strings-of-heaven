@@ -1,12 +1,11 @@
 Canta al Señor (C#)
 Vertical
-
 Poner el Capotraste en la 1ra
 
 [Intro x3]
 Am  G  F
 
-[Verso]
+[Verso I]
 C         G         Am       G    F
 Mi Cristo, mi Rey, nadie es como tu
          C                G
@@ -14,6 +13,7 @@ Toda mi vida, quiero exaltar,
                 A#     G
 las maravillas de tu amor
 
+[Verso II]
 C          G
 Consuelo,  refugio,
  Am        G         F
@@ -33,8 +33,9 @@ Incomparables promesas me das
    Am  G  F  Am  G  F
 Señor
 
-[Verso]
+[Verso I]
 
+[Verso II]
 
 [Coro I y II]
  C          Am       F

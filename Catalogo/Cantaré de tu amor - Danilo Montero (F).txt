@@ -49,26 +49,3 @@ de tu gran amor cantaré
 [Coro]
 
 [Puente X1]
-
-
--------------------------------
-RESUMEN DE ACORDES PARA MEMORIZAR
-
-[Intro]
-C F C F
-C F C F
-
-[Verso S]
-F C
-F C
-F G Am
-F G
-
-[Coro]
-Am G F
-C G
-Am G F
-
-[Puente]
-Dm G
-F G
