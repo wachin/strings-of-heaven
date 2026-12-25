@@ -1623,4 +1623,26 @@ inglés (`C Major`), y tras recargar sigue en inglés.
 
 ---
 
+## 31. Toque táctil = mismo popover que el hover (25 dic 2026)
+
+El propietario aclaró que en el móvil, al tocar un acorde del cuerpo, **no**
+quiere que se abra la página del acorde (eso lo saca de la canción): quiere lo
+mismo que el hover de escritorio — el diagrama encima.
+
+- **`SongBody.tsx`**: `isTouchPointer()` = `matchMedia('(pointer: coarse)').matches`.
+  El `onClick` del enlace del acorde, cuando es táctil, hace
+  `event.preventDefault()` + `show()` → muestra el mismo popover sin navegar.
+  En escritorio (`pointer: fine`) el clic sigue abriendo `/chord/...`.
+- El popover sigue siendo clicable en táctil (flechas de inversión/posición) y
+  se cierra al tocar fuera (mouseleave/blur → `hideLater`).
+- Tests nuevos en `SongBody.test.tsx`: con `matchMedia` simulado coarse, el
+  clic muestra el tooltip y NO navega (se sigue viendo la letra); con puntero
+  fino, el clic abre la página del acorde. **150 jest + 86 vitest**.
+- Verificado en Chrome táctil (390×844): tap a +7 px del acorde → tooltip
+  visible y `location.pathname` sigue en `/song/...`; tap fuera → tooltip
+  desaparece; tap en «Posición siguiente» → cambia el diagrama y sigue en la
+  canción; en escritorio el clic navega a `/chord/E/major`.
+
+---
+
 **Estado: LISTO PARA CONTINUAR** ✅

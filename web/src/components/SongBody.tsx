@@ -81,6 +81,18 @@ function segmentChordLine(line: ParsedSongLine, infos: Map<string, ChordInfo>): 
   return segments;
 }
 
+/**
+ * True on phones and tablets (no hover): a tap has to behave like the desktop
+ * hover — show the diagram in place — instead of leaving the song.
+ */
+function isTouchPointer(): boolean {
+  return (
+    typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(pointer: coarse)').matches
+  );
+}
+
 /** A chord token: link to the chord page + hover/focus preview of its diagram. */
 function ChordToken({
   chord,
@@ -121,6 +133,15 @@ function ChordToken({
 
   useEffect(() => () => cancelHide(), []);
 
+  function handleClick(event: React.MouseEvent<HTMLAnchorElement>) {
+    if (isTouchPointer()) {
+      // Touch screen: show the same popover that hovering shows on a desktop,
+      // and stay on the song.
+      event.preventDefault();
+      show();
+    }
+  }
+
   const POPOVER_WIDTH = 190;
   const viewportWidth = typeof window === 'undefined' ? 1024 : window.innerWidth;
   const left = rect
@@ -145,6 +166,7 @@ function ChordToken({
         onMouseLeave={hideLater}
         onFocus={show}
         onBlur={hideLater}
+        onClick={handleClick}
       >
         {chord}
       </Link>

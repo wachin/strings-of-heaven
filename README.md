@@ -49,7 +49,7 @@ English (the default context).
 - **Song sheets with chords** — write lyrics with chord names aligned above the syllables
 - **Chords stay aligned** — each chord keeps its original column, so it sits exactly above the syllable it belongs to
 - **Clickable chords** — tap any chord in a song to open its diagram
-- **Hover preview** — hover (or keyboard-focus) a chord in the body to see its diagram in a small popover (for piano, its inversions are clickable there too)
+- **Hover preview** — hover (or keyboard-focus) a chord in the body to see its diagram in a small popover (for piano, its inversions are clickable there too). On a touch screen, **tapping** a chord shows the same popover without leaving the song; the chord page is still reachable from the Explore page
 - **Chords panel** — a side panel with the song's chords and **Guitar / Ukulele / Piano** tabs; switching a tab changes the diagrams and the hover preview for the whole page
 - **Voicing navigation** — every chord has `‹ ›` arrows: piano shows `Root` / `Inversion #1` / `Inversion #2`… (the notes move to different octaves, so the keyboard really changes), guitar and ukulele walk through their fingerings (`1 of 4`, `2 of 4`, … like chord sites)
 - **Panel grid** — four guitar/ukulele diagrams per row (2 for the larger piano keyboards), like Ultimate Guitar

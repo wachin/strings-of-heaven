@@ -1,7 +1,7 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { Provider } from 'react-redux';
 import { createAppStore } from '@shared/store';
 import { SongBody } from '../components/SongBody';
@@ -83,5 +83,70 @@ describe('SongBody', () => {
   it('shows a placeholder when the body is empty', () => {
     renderBody('   ');
     expect(screen.getByText('This song has no body yet.')).toBeInTheDocument();
+  });
+});
+
+describe('SongBody — tapping a chord on a touch screen', () => {
+  const originalMatchMedia = window.matchMedia;
+
+  function mockPointer(coarse: boolean) {
+    Object.defineProperty(window, 'matchMedia', {
+      writable: true,
+      configurable: true,
+      value: (query: string) => ({
+        matches: coarse && query.includes('coarse'),
+        media: query,
+        onchange: null,
+        addListener: () => {},
+        removeListener: () => {},
+        addEventListener: () => {},
+        removeEventListener: () => {},
+        dispatchEvent: () => false,
+      }),
+    });
+  }
+
+  function renderWithRoute() {
+    return render(
+      <Provider store={createAppStore()}>
+        <MemoryRouter initialEntries={['/song/x']}>
+          <Routes>
+            <Route path="/song/x" element={<SongBody body={BODY} />} />
+            <Route path="/chord/:key/:suffix" element={<p>chord page</p>} />
+          </Routes>
+        </MemoryRouter>
+      </Provider>,
+    );
+  }
+
+  afterEach(() => {
+    Object.defineProperty(window, 'matchMedia', {
+      writable: true,
+      configurable: true,
+      value: originalMatchMedia,
+    });
+  });
+
+  it('shows the diagram in place and does NOT leave the song', async () => {
+    mockPointer(true);
+    const user = userEvent.setup();
+    renderWithRoute();
+
+    await user.click(screen.getByRole('link', { name: 'Em' }));
+
+    const tip = await screen.findByRole('tooltip');
+    expect(within(tip).getByRole('img', { name: /E Minor chord on guitar/ })).toBeInTheDocument();
+    expect(screen.queryByText('chord page')).not.toBeInTheDocument();
+    expect(screen.getByText('Como el ciervo busca por las aguas,')).toBeInTheDocument();
+  });
+
+  it('a mouse click on a desktop still opens the chord page', async () => {
+    mockPointer(false);
+    const user = userEvent.setup();
+    renderWithRoute();
+
+    await user.click(screen.getByRole('link', { name: 'Em' }));
+
+    expect(await screen.findByText('chord page')).toBeInTheDocument();
   });
 });
