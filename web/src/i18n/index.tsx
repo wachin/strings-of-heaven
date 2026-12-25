@@ -170,7 +170,7 @@ const I18nContext = createContext<I18nValue>({
 });
 
 export function I18nProvider({ children }: { children: ReactNode }) {
-  const [lang, setLang] = useState<Lang>(() => {
+  const [lang, setLangState] = useState<Lang>(() => {
     try {
       const saved = window.localStorage.getItem(STORAGE_KEY);
       if (saved === 'es' || saved === 'en') return saved;
@@ -182,12 +182,18 @@ export function I18nProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = lang;
+  }, [lang]);
+
+  // Only a manual choice is remembered: the language detected from the system
+  // is used for the visit without writing anything to the browser.
+  const setLang = useCallback((next: Lang) => {
+    setLangState(next);
     try {
-      window.localStorage.setItem(STORAGE_KEY, lang);
+      window.localStorage.setItem(STORAGE_KEY, next);
     } catch {
       // ignore
     }
-  }, [lang]);
+  }, []);
 
   const t = useCallback<Translate>((key, vars) => translate(lang, key, vars), [lang]);
   const chordName = useCallback(

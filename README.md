@@ -45,7 +45,7 @@ The interface is **bilingual English / Spanish**. On the first visit the app
 reads the operating system / browser language (`navigator.languages`) and opens
 in Spanish when it starts with `es`; otherwise English. A small **ES / EN**
 button in the header switches it, and the choice is remembered in
-`localStorage` (`soh.language`). Chord display names are localized too
+`localStorage` (`soh.language`, written only when the ES/EN button is used, so a first visit stores nothing). Chord display names are localized too
 (`C Major` → `Do Mayor`). The song content itself is whatever the catalog
 contains (today: Spanish songs).
 
@@ -1164,6 +1164,7 @@ place to use the app and to check changes *before* they are published:
 | `/chords` | Chord explorer, «Every chord. Three instruments.» — reached from the footer |
 | `/explore`, `/chord/:key/:suffix` | Browse chords, switch instrument, see every voicing |
 | `/scales`, `/theory` | Scale viewer and music theory reference |
+| `/privacy` | Privacy & cookies page (bilingual) — explains that there are no cookies/analytics, what is stored in the browser and what goes to Supabase on sign-in/submission |
 | `/songs` | Published catalog + the songs **saved in this browser**; search (`?q=` prefilters), edit, delete |
 | `/song/:id` | A single song: clickable chords (hover/tap for the diagram), a **chords panel** with Guitar/Ukulele/Piano tabs (on phones it sits above the lyrics and the body runs edge to edge, like chord sites) |
 | `/submit` | **Add or edit a song**, with live preview and chord detection |

@@ -50,6 +50,46 @@ export const en = {
   'footer.chordData': 'Chord data from',
   'footer.source': 'Source code on GitHub',
   'footer.social': 'Follow me',
+  // ── Privacy notice + page ──────────────────────────────────────────────
+  'notice.label': 'Cookie and local storage notice',
+  'notice.text':
+    'This site uses no tracking cookies or analytics. It only stores in your browser your preferences, your local songs and your session if you sign in.',
+  'notice.more': 'More information',
+  'notice.ok': 'Got it',
+  'footer.privacy': 'Privacy & cookies',
+  'privacy.title': 'Privacy and cookies',
+  'privacy.intro':
+    'Strings of Heaven is a free, open-source chord and songbook app (GPL-3.0). This page explains what is stored in your browser and what happens when you use the community features.',
+  'privacy.cookiesTitle': 'Cookies',
+  'privacy.cookiesText':
+    'This site sets no cookies at all — not even for analytics. There are no ad networks, no tracking pixels and no third-party embeds.',
+  'privacy.storageTitle': 'What is stored on your device',
+  'privacy.storageIntro':
+    'The app uses your browser\'s local storage only for what you ask it to do:',
+  'privacy.storageLangTitle': 'Language',
+  'privacy.storageLangText':
+    'Remembers whether you chose English or Spanish, so the site opens in that language next time. It is only written when you switch it with the ES / EN button.',
+  'privacy.storageSongsTitle': 'Your local songs',
+  'privacy.storageSongsText':
+    'Songs you create in this browser, stored under strings-of-heaven-songs. They never leave your device.',
+  'privacy.storageSessionTitle': 'Your session',
+  'privacy.storageSessionText':
+    'If you sign in to submit or review songs, Supabase keeps your session token in this browser so you stay logged in.',
+  'privacy.storageNoticeTitle': 'This notice',
+  'privacy.storageNoticeText':
+    'We store a flag so the notice does not appear on every visit.',
+  'privacy.storageDelete':
+    'You can delete all of it from your browser settings (clear site data for this site), or by using a private/incognito window.',
+  'privacy.serverTitle': 'What is sent when you sign in or submit a song',
+  'privacy.serverText':
+    'If you create an account or submit a song for review, your email (for the account) and the song content (title, artist, body…) go to our Supabase project. A moderator reviews it and, if approved, it is published in the community catalogue. We do not sell or share this data, and you can ask for it to be deleted at the contact below.',
+  'privacy.noTrackTitle': 'No analytics, no advertising',
+  'privacy.noTrackText':
+    'We do not measure visits, do not use marketing cookies and do not track you across sites. The only network requests go to Supabase (community catalogue, sign-in, moderation).',
+  'privacy.contactTitle': 'Contact',
+  'privacy.contactText':
+    'Questions or data requests: linuxfrontier@proton.me. The source code is on GitHub — GPL-3.0.',
+  'privacy.updated': 'Last updated: 25 December 2026',
   'footer.email': 'Email',
 
   // ── Home (songbook) ─────────────────────────────────────────────────────
@@ -406,6 +446,46 @@ export const es: Record<MessageKey, string> = {
   'footer.chordData': 'Acordes de',
   'footer.source': 'Código en GitHub',
   'footer.social': 'Sígueme',
+  // ── Privacy notice + page ──────────────────────────────────────────────
+  'notice.label': 'Aviso de cookies y almacenamiento local',
+  'notice.text':
+    'Esta web no usa cookies de seguimiento ni analítica. Solo guarda en tu navegador tus preferencias, tus canciones locales y tu sesión si inicias sesión.',
+  'notice.more': 'Más información',
+  'notice.ok': 'Entendido',
+  'footer.privacy': 'Privacidad y cookies',
+  'privacy.title': 'Privacidad y cookies',
+  'privacy.intro':
+    'Strings of Heaven es una aplicación libre y de código abierto de acordes y cancionero (GPL-3.0). Esta página explica qué se guarda en tu navegador y qué ocurre cuando usas las funciones de la comunidad.',
+  'privacy.cookiesTitle': 'Cookies',
+  'privacy.cookiesText':
+    'Este sitio no usa cookies en absoluto — ni siquiera de analítica. No hay redes publicitarias, píxeles de seguimiento ni contenidos incrustados de terceros.',
+  'privacy.storageTitle': 'Qué se guarda en tu dispositivo',
+  'privacy.storageIntro':
+    'La aplicación usa el almacenamiento local de tu navegador solo para lo que tú le pides:',
+  'privacy.storageLangTitle': 'Idioma',
+  'privacy.storageLangText':
+    'Recuerda si elegiste inglés o español, para abrir la web en ese idioma la próxima vez. Solo se escribe cuando lo cambias con el botón ES / EN.',
+  'privacy.storageSongsTitle': 'Tus canciones locales',
+  'privacy.storageSongsText':
+    'Canciones que creas en este navegador, guardadas en strings-of-heaven-songs. Nunca salen de tu dispositivo.',
+  'privacy.storageSessionTitle': 'Tu sesión',
+  'privacy.storageSessionText':
+    'Si inicias sesión para enviar o revisar canciones, Supabase guarda el token de sesión en este navegador para mantenerte conectado.',
+  'privacy.storageNoticeTitle': 'Este aviso',
+  'privacy.storageNoticeText':
+    'Guardamos una marca para que el aviso no aparezca en cada visita.',
+  'privacy.storageDelete':
+    'Puedes borrarlo todo desde los ajustes de tu navegador (borrar datos del sitio), o usando una ventana privada/incógnito.',
+  'privacy.serverTitle': 'Qué se envía al iniciar sesión o enviar una canción',
+  'privacy.serverText':
+    'Si creas una cuenta o envías una canción para revisión, tu correo (para la cuenta) y el contenido de la canción (título, artista, letra…) van a nuestro proyecto de Supabase. Un moderador la revisa y, si se aprueba, se publica en el catálogo de la comunidad. No vendemos ni compartimos esos datos, y puedes pedir su borrado en el contacto de abajo.',
+  'privacy.noTrackTitle': 'Sin analítica ni publicidad',
+  'privacy.noTrackText':
+    'No medimos visitas, no usamos cookies de marketing y no te rastreamos entre sitios. Las únicas peticiones de red van a Supabase (catálogo comunitario, inicio de sesión, moderación).',
+  'privacy.contactTitle': 'Contacto',
+  'privacy.contactText':
+    'Preguntas o solicitudes de datos: linuxfrontier@proton.me. El código fuente está en GitHub — GPL-3.0.',
+  'privacy.updated': 'Última actualización: 25 de diciembre de 2026',
   'footer.email': 'Correo electrónico',
 
   // ── Home (songbook) ─────────────────────────────────────────────────────

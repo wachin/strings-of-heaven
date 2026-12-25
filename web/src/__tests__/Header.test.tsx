@@ -100,8 +100,9 @@ describe('Footer credit', () => {
 
     const bar = link.parentElement;
     expect(bar?.textContent?.replace(/\s+/g, ' ').trim()).toBe(
-      '© 2027 Washington Indacochea Delgado · GPL-3.0 · Chord data from chords-db (MIT) · Source code on GitHub',
+      '© 2027 Washington Indacochea Delgado · GPL-3.0 · Chord data from chords-db (MIT) · Source code on GitHub · Privacy & cookies',
     );
+    expect(screen.getByRole('link', { name: 'Privacy & cookies' })).toHaveAttribute('href', '/privacy');
   });
 });
 

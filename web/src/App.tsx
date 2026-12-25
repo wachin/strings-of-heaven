@@ -10,6 +10,7 @@ import { ExplorePage } from './pages/ExplorePage';
 import { ChordPage } from './pages/ChordPage';
 import { ScalesPage } from './pages/ScalesPage';
 import { TheoryPage } from './pages/TheoryPage';
+import { PrivacyPage } from './pages/PrivacyPage';
 import { SongsPage } from './pages/SongsPage';
 import { SongViewPage } from './pages/SongViewPage';
 import { SubmitSongPage } from './pages/SubmitSongPage';
@@ -18,6 +19,7 @@ import { MySubmissionsPage } from './pages/MySubmissionsPage';
 import { ReviewPage } from './pages/ReviewPage';
 import { AuthMenu } from './components/AuthMenu';
 import { SocialLinks } from './components/SocialLinks';
+import { PrivacyNotice } from './components/PrivacyNotice';
 
 const NAV = [
   { to: '/', key: 'nav.home' },
@@ -316,6 +318,7 @@ export default function App() {
           <Route path="/chord/:key/:suffix" element={<ChordPage />} />
           <Route path="/scales" element={<ScalesPage />} />
           <Route path="/theory" element={<TheoryPage />} />
+          <Route path="/privacy" element={<PrivacyPage />} />
           <Route path="/songs" element={<SongsPage />} />
           <Route path="/song/:id" element={<SongViewPage />} />
           <Route path="/submit" element={<SubmitSongPage />} />
@@ -384,10 +387,19 @@ export default function App() {
               className="font-medium text-indigo-700 underline-offset-2 hover:underline dark:text-indigo-300"
             >
               {t('footer.source')}
-            </a>
+            </a>{' '}
+            ·{' '}
+            <Link
+              to="/privacy"
+              className="font-medium text-indigo-700 underline-offset-2 hover:underline dark:text-indigo-300"
+            >
+              {t('footer.privacy')}
+            </Link>
           </div>
         </div>
       </footer>
+
+      <PrivacyNotice />
     </div>
   );
 }

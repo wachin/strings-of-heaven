@@ -2093,4 +2093,41 @@ submódulo, actualizar el README y dar un gran agradecimiento al autor.
 
 ---
 
+## 48. Aviso de cookies/almacenamiento local + página de privacidad (25 dic 2026)
+
+El propietario preguntó si hacía falta un banner de cookies para la UE. Se
+revisó la normativa (Directiva ePrivacy 2002/58/CE art. 5(3), EDPB Guidelines
+2/2023 — localStorage también cuenta —, y la lista de exenciones de la CNIL:
+autenticación e idioma/personalización de la interfaz son «estrictamente
+necesarios»). El sitio no usa cookies ni analítica, así que **no se requiere
+consentimiento**; se añadió un **aviso informativo** (no bloqueante) y una
+**página de privacidad**, tal como pidió.
+
+- **`web/src/components/PrivacyNotice.tsx`** (nuevo): tarjeta fija abajo
+  (`role="region"`), texto según el idioma actual (i18n), enlace «Más
+  información» → `/privacy` y botón «Entendido»/«Got it». Al cerrarlo guarda
+  `soh.notice-accepted = '1'` en localStorage y no vuelve a aparecer. No se
+  muestra estando en `/privacy`. No pide consentimiento (no hay «rechazar»).
+- **`web/src/pages/PrivacyPage.tsx`** (nuevo, ruta `/privacy`): explica ES/EN:
+  no hay cookies; qué se guarda en el navegador (idioma, canciones locales
+  `strings-of-heaven-songs`, sesión de Supabase, marca del aviso); cómo
+  borrarlo; qué se envía a Supabase al iniciar sesión/enviar canción; sin
+  analítica ni publicidad; contacto (linuxfrontier@proton.me) y GitHub.
+- **`App.tsx`**: ruta `/privacy`, `<PrivacyNotice />` al final y enlace
+  «Privacidad y cookies» / «Privacy & cookies» en la barra del pie.
+- **`i18n/index.tsx`**: el idioma **solo se guarda cuando el usuario lo elige**
+  (el `setLang` envuelto escribe `soh.language`); el detectado del sistema se
+  usa para la visita sin escribir nada. (Antes se escribía en cada visita.)
+- **`messages.ts`**: claves `notice.*`, `footer.privacy`, `privacy.*` (ES/EN).
+- **Tests**: `Privacy.test.tsx` (6): aviso en primera visita, «Entendido» lo
+  cierra y persiste, no vuelve a salir, texto en español, no tapa `/privacy`,
+  página en inglés y español. Actualizado el texto del pie en `Header.test.tsx`.
+  **153 jest + 105 vitest**.
+- Verificado en Chrome (locale es): primera visita sin localStorage y aviso en
+  español; clic «Entendido» → `soh.notice-accepted=1` y desaparece; recarga sin
+  aviso; enlace del pie → `/privacy` («Privacidad y cookies») sin aviso; elegir
+  EN → `soh.language=en` y la página pasa a «Privacy and cookies».
+
+---
+
 **Estado: LISTO PARA CONTINUAR** ✅
