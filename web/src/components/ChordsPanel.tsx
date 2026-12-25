@@ -71,7 +71,7 @@ export function ChordsPanel({ body, instrument, onInstrumentChange }: ChordsPane
   return (
     <aside
       aria-label={t('panel.chords')}
-      className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900"
+      className="-mx-4 rounded-none px-1.5 py-2 lg:mx-0 lg:rounded-xl lg:border lg:border-slate-200 lg:bg-white lg:p-4 lg:dark:border-slate-800 lg:dark:bg-slate-900"
     >
       <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
         {t('panel.chords')}

@@ -1765,4 +1765,23 @@ panel de acordes crezca para que los diagramas se vean más grandes.
 
 ---
 
+## 36. Móvil: panel de acordes a todo lo ancho (25 dic 2026)
+
+Con una captura editada por el propietario («panel acordes - OK»), pidió que en
+el móvil el panel de acordes ocupe todo el ancho: **sin tarjeta ni bordes
+laterales**, para que los 4 acordes por fila se vean más grandes.
+
+- **`ChordsPanel.tsx`** (solo la clase del `<aside>`):
+  - móvil: `-mx-4 rounded-none px-1.5 py-2` (sin borde, sin fondo, sin radio,
+    solo 6 px de respiro lateral);
+  - desde `lg`: `lg:mx-0 lg:rounded-xl lg:border lg:border-slate-200
+    lg:bg-white lg:p-4 lg:dark:border-slate-800 lg:dark:bg-slate-900` — la
+    tarjeta de siempre.
+- Medido en Chrome a 390 px: aside `left 0`, `width 390` (= viewport),
+  `border 0`, `bg transparent`, `radius 0`; celda 75 → **89 px**, diagrama
+  57 → **70 px**. A 1280 px sin cambios (panel 461, tarjeta, borde 1 px).
+- Sin tests nuevos (cambio de clases); 150 jest + 91 vitest, tsc y build OK.
+
+---
+
 **Estado: LISTO PARA CONTINUAR** ✅
