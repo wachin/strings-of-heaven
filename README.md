@@ -1145,7 +1145,7 @@ place to use the app and to check changes *before* they are published:
 | `/explore`, `/chord/:key/:suffix` | Browse chords, switch instrument, see every voicing |
 | `/scales`, `/theory` | Scale viewer and music theory reference |
 | `/songs` | Published catalog + the songs **saved in this browser**; search (`?q=` prefilters), edit, delete |
-| `/song/:id` | A single song with clickable chords that open their diagram |
+| `/song/:id` | A single song: clickable chords (hover/tap for the diagram), a **chords panel** with Guitar/Ukulele/Piano tabs (on phones it sits above the lyrics and the body runs edge to edge, like chord sites) |
 | `/submit` | **Add or edit a song**, with live preview and chord detection |
 
 Songs added at `/submit` live in this browser's `localStorage`: they are private

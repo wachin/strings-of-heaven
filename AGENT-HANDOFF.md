@@ -1713,4 +1713,33 @@ están en el pie) y usar iconos de sol/luna para el tema.
 
 ---
 
+## 34. Móvil: panel de acordes arriba y cuerpo a todo lo ancho (25 dic 2026)
+
+Con capturas de la web en el móvil vs Ultimate Guitar, el propietario pidió:
+1. que el panel de acordes vaya **encima** del cuerpo de la canción en el móvil
+   (antes quedaba debajo de la letra);
+2. quitar el marco/márgenes laterales del cuerpo en el móvil, para que la letra
+   use todo el ancho (UG no tiene tarjeta alrededor del texto).
+
+Solo **`web/src/pages/SongViewPage.tsx`**:
+
+- El bloque cuerpo/panel usa `order`:
+  - panel: `order-1 lg:order-2 lg:sticky lg:top-20`
+  - cuerpo: `-mx-4 order-2 min-w-0 overflow-x-auto px-2 py-2 lg:order-1 lg:mx-0
+    lg:rounded-xl lg:border lg:border-slate-200 lg:bg-white lg:p-5
+    lg:dark:border-slate-800 lg:dark:bg-slate-900`
+- En móvil el cuerpo mide el ancho completo (`-mx-4` cancela el `px-4` del
+  `<main>`), sin borde, sin fondo y con `px-2` (8 px) de respiro para el texto.
+  En `lg` recupera la tarjeta de antes (borde, fondo, radio, padding 20 px).
+
+Verificado en Chrome:
+- Móvil 390×844: panel `top` 345 < cuerpo `top` 716; cuerpo `left` 0, `width`
+  390 (viewport 390), `border 0`, `bg transparent`, `radius 0`, texto a 8 px.
+- Escritorio 1280×900: cuerpo a la izquierda (left 137, width 552, borde 1 px,
+  fondo slate-900, radio 12), panel a la derecha (left 709, width 420).
+
+Sin tests nuevos (cambio de clases); 150 jest + 91 vitest, tsc y build OK.
+
+---
+
 **Estado: LISTO PARA CONTINUAR** ✅

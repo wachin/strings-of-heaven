@@ -192,17 +192,21 @@ export function SongViewPage() {
         </div>
       )}
 
-      {/* Body + chords panel */}
+      {/* Body + chords panel.
+          Phones: the chords panel goes first and the song body runs edge to
+          edge (no card frame, no side margins) so the lyrics use the full
+          width, like chord sites. Desktop: body on the left, sticky panel on
+          the right. */}
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_420px] lg:items-start">
-        <div className="min-w-0 overflow-x-auto rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-          <SongBody body={song.body} instrument={chordInstrument} />
-        </div>
-        <div className="lg:sticky lg:top-20">
+        <div className="order-1 min-w-0 lg:order-2 lg:sticky lg:top-20">
           <ChordsPanel
             body={song.body}
             instrument={chordInstrument}
             onInstrumentChange={setChordInstrument}
           />
+        </div>
+        <div className="-mx-4 order-2 min-w-0 overflow-x-auto px-2 py-2 lg:order-1 lg:mx-0 lg:rounded-xl lg:border lg:border-slate-200 lg:bg-white lg:p-5 lg:dark:border-slate-800 lg:dark:bg-slate-900">
+          <SongBody body={song.body} instrument={chordInstrument} />
         </div>
       </div>
 
