@@ -361,6 +361,7 @@ Database: PostgreSQL       → Railway/Supabase
 │   │   ├── i18n/         # English/Spanish dictionary, language detection, useI18n
 │   │   ├── supabase/     # client.ts + moderation.ts (auth, submissions API)
 │   │   └── __tests__/    # vitest tests
+│   ├── public/           # favicon.svg, favicon.ico + PNGs, apple-touch-icon.png
 │   ├── index.html
 │   └── vite.config.ts    # base path, dev server host, 404.html SPA fallback, catalog watch
 ├── shared/               # ✓ platform-agnostic code (web today, app later)

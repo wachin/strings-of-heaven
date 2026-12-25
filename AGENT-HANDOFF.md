@@ -1645,4 +1645,31 @@ mismo que el hover de escritorio — el diagrama encima.
 
 ---
 
+## 32. Favicon (25 dic 2026)
+
+El sitio no tenía favicon. Se añadió uno propio: **nota musical de dos corcheas
+blanca sobre un cuadrado redondeado índigo** (`#6366f1 → #4338ca`, la gama de la
+marca). Se probaron tres variantes (mástil 3x2, mástil 3x3 y nota musical)
+renderizadas a 32 y 16 px: la del mástil se emborronaba en pestaña; la nota se
+lee bien en ambos tamaños.
+
+Archivos en `web/public/` (Vite los copia a la raíz del `dist/`):
+
+- `favicon.svg` — vectorial, el que usan los navegadores modernos.
+- `favicon-16.png`, `favicon-32.png`, `favicon-48.png` — respaldo.
+- `favicon.ico` — 16/32/48 (navegadores viejos; `/favicon.ico` sigue existiendo).
+- `apple-touch-icon.png` — 180×180 para iOS.
+
+`web/index.html` enlaza los iconos con `%BASE_URL%` (Vite lo sustituye):
+`<link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg">` etc., más
+`<meta name="theme-color" content="#4f46e5">`. Comprobado con
+`VITE_BASE_PATH=/strings-of-heaven/`: el build queda en
+`/strings-of-heaven/favicon.svg`.
+
+Verificado en Chrome: los 4 `<link>` resuelven y `fetch` de svg e ico → 200; en
+el dev server `/favicon.ico`, `/favicon.svg`, PNGs y apple-touch → 200.
+Sin tests nuevos (contenido estático); `tsc`, jest y vitest sin cambios.
+
+---
+
 **Estado: LISTO PARA CONTINUAR** ✅
