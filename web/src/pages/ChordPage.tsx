@@ -1,6 +1,6 @@
 import { useEffect, useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { chordDisplayName, canonicalTypeForSuffix } from '@shared/engine/chord_engine';
+import { canonicalTypeForSuffix } from '@shared/engine/chord_engine';
 import { buildChordNotes } from '@shared/engine/music_theory';
 import { nextPosition, openChord, prevPosition, setPositionIndex } from '@shared/store';
 import {
@@ -13,6 +13,8 @@ import {
 import { useAppDispatch, useAppSelector } from '../hooks';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { ChordDiagram } from '../components/ChordDiagram';
+import { useI18n } from '../i18n';
+import type { MessageKey } from '../i18n';
 import { InstrumentToggle } from '../components/InstrumentToggle';
 
 function midiToName(midi: number): string {
@@ -37,8 +39,10 @@ export function ChordPage() {
     }
   }, [urlKey, urlSuffix, selectedKey, selectedSuffix, dispatch]);
 
-  const title = chordDisplayName(selectedKey, selectedSuffix);
-  usePageTitle(`${title} — Strings Of Heaven`);
+  const { t, chordName } = useI18n();
+  const instrumentLabel = t(`instrument.${instrument}` as MessageKey);
+  const title = chordName(selectedKey, selectedSuffix);
+  usePageTitle(t('chord.title', { title }));
 
   const positions = chord?.positions ?? [];
   const notes = useMemo(() => {
@@ -60,7 +64,7 @@ export function ChordPage() {
     <section className="space-y-5">
       <nav aria-label="Breadcrumb" className="text-sm">
         <Link to="/explore" className="text-indigo-600 hover:underline dark:text-indigo-400">
-          Chord library
+          {t('chord.backToLibrary')}
         </Link>
         <span className="mx-2 text-slate-400">/</span>
         <span>{title}</span>
@@ -73,13 +77,13 @@ export function ChordPage() {
 
       {positions.length === 0 ? (
         <p className="py-8 text-center text-slate-500 dark:text-slate-400">
-          {title} is not available for {instrument}. Try switching instrument.
+          {t('chord.notAvailable', { title, instrument: instrumentLabel })}
         </p>
       ) : (
         <>
           {notes.length > 0 && (
             <p className="text-center text-sm text-slate-600 dark:text-slate-300">
-              Notes:{' '}
+              {t('chord.notes')}{' '}
               {notes.map((note, i) => (
                 <span key={`${note}-${i}`}>
                   {i > 0 && ', '}
@@ -94,10 +98,10 @@ export function ChordPage() {
               <button
                 type="button"
                 onClick={() => dispatch(prevPosition())}
-                aria-label="Previous voicing"
+                aria-label={t('chord.previousVoicing')}
                 className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800"
               >
-                Prev
+                {t('chord.prev')}
               </button>
               <span aria-live="polite" className="text-sm font-medium tabular-nums">
                 {positionIndex + 1} / {positions.length}
@@ -105,10 +109,10 @@ export function ChordPage() {
               <button
                 type="button"
                 onClick={() => dispatch(nextPosition())}
-                aria-label="Next voicing"
+                aria-label={t('chord.nextVoicing')}
                 className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800"
               >
-                Next
+                {t('chord.next')}
               </button>
             </div>
           )}
@@ -124,7 +128,7 @@ export function ChordPage() {
                   key={i}
                   type="button"
                   onClick={() => dispatch(setPositionIndex(i))}
-                  aria-label={`Show voicing ${i + 1}`}
+                  aria-label={t('chord.showVoicing', { n: i + 1 })}
                   className={`rounded-xl border p-2 ${
                     i === positionIndex
                       ? 'border-indigo-500 dark:border-indigo-400'

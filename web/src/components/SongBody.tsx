@@ -21,6 +21,7 @@ import type { ParsedSongLine } from '@shared/engine/chord_engine';
 import { selectInstrument } from '@shared/store';
 import type { Instrument } from '@shared/types';
 import { useAppSelector } from '../hooks';
+import { useI18n } from '../i18n';
 import { ChordVoicing } from './ChordVoicing';
 
 interface SongBodyProps {
@@ -139,7 +140,7 @@ function ChordToken({
         ref={anchor}
         to={info.href}
         title={`${chord} chord diagram`}
-        className={CHORD_LINK}
+        className={`chord-token ${CHORD_LINK}`}
         onMouseEnter={show}
         onMouseLeave={hideLater}
         onFocus={show}
@@ -178,6 +179,7 @@ function ChordToken({
 }
 
 export function SongBody({ body, className = '', instrument: forcedInstrument }: SongBodyProps) {
+  const { t } = useI18n();
   const storeInstrument = useAppSelector(selectInstrument);
   const instrument = forcedInstrument ?? storeInstrument;
 
@@ -201,7 +203,7 @@ export function SongBody({ body, className = '', instrument: forcedInstrument }:
   if (!normalized.trim()) {
     return (
       <p className={`text-sm text-slate-500 dark:text-slate-400 ${className}`}>
-        This song has no body yet.
+        {t('songBody.empty')}
       </p>
     );
   }

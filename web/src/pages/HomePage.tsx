@@ -7,6 +7,7 @@
 
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
+import { useI18n } from '../i18n';
 import { usePublishedCatalog } from '../hooks/usePublishedCatalog';
 import { usePageTitle } from '../hooks/usePageTitle';
 
@@ -20,7 +21,8 @@ const MUTED = 'text-sm text-slate-600 dark:text-slate-300';
 const FAINT = 'text-xs text-slate-500 dark:text-slate-400';
 
 export function HomePage() {
-  usePageTitle('Strings Of Heaven — Songs with chords');
+  const { t } = useI18n();
+  usePageTitle(t('home.songsTitle'));
 
   const { songs } = usePublishedCatalog();
 
@@ -28,41 +30,42 @@ export function HomePage() {
   const artists = useMemo(() => {
     const counts = new Map<string, number>();
     for (const song of songs) {
-      const name = song.artist.trim() || 'Unknown artist';
+      const name = song.artist.trim() || t('home.unknownArtist');
       counts.set(name, (counts.get(name) ?? 0) + 1);
     }
     return [...counts.entries()].sort((a, b) =>
       a[0].localeCompare(b[0], undefined, { sensitivity: 'base' }),
     );
-  }, [songs]);
+  }, [songs, t]);
 
   const preview = songs.slice(0, SONG_PREVIEW);
 
   return (
     <section className="space-y-10">
       <div className="text-center">
-        <h1 className="text-4xl font-bold tracking-tight">Songs</h1>
+        <h1 className="text-4xl font-bold tracking-tight">{t('home.title')}</h1>
         <p className="mx-auto mt-3 max-w-xl text-slate-600 dark:text-slate-300">
-          Chord sheets for guitar, piano and ukulele — {songs.length}{' '}
-          {songs.length === 1 ? 'song' : 'songs'} in the published catalog.
+          {t(songs.length === 1 ? 'home.subtitle.one' : 'home.subtitle.other', {
+            count: songs.length,
+          })}
         </p>
       </div>
 
       {/* Songs */}
       <div>
         <div className="flex flex-wrap items-end justify-between gap-2">
-          <h2 className="text-xl font-bold">Songs</h2>
+          <h2 className="text-xl font-bold">{t('home.songs')}</h2>
           <Link
             to="/songs"
             className="text-sm font-medium text-indigo-700 hover:underline dark:text-indigo-300"
           >
-            All {songs.length} songs →
+            {t('home.allSongs', { count: songs.length })}
           </Link>
         </div>
 
         {songs.length === 0 ? (
           <div className="mt-4 rounded-xl border border-dashed border-slate-300 p-10 text-center text-slate-500 dark:border-slate-700 dark:text-slate-400">
-            No songs yet.
+            {t('home.noSongs')}
           </div>
         ) : (
           <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -71,7 +74,7 @@ export function HomePage() {
                 <Link to={`/song/${encodeURIComponent(song.id)}`} className={CARD}>
                   <p className={CARD_TITLE}>{song.title}</p>
                   <p className={`mt-0.5 ${MUTED}`}>{song.artist}</p>
-                  {song.key && <p className={`mt-2 ${FAINT}`}>Key {song.key}</p>}
+                  {song.key && <p className={`mt-2 ${FAINT}`}>{t('home.key', { key: song.key })}</p>}
                 </Link>
               </li>
             ))}
@@ -81,14 +84,16 @@ export function HomePage() {
 
       {/* Artists */}
       <div>
-        <h2 className="text-xl font-bold">Artists</h2>
+        <h2 className="text-xl font-bold">{t('home.artists')}</h2>
         <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
-          {artists.length} {artists.length === 1 ? 'artist' : 'artists'}
+          {t(artists.length === 1 ? 'home.artistCount.one' : 'home.artistCount.other', {
+            count: artists.length,
+          })}
         </p>
 
         {artists.length === 0 ? (
           <div className="mt-4 rounded-xl border border-dashed border-slate-300 p-10 text-center text-slate-500 dark:border-slate-700 dark:text-slate-400">
-            No artists yet.
+            {t('home.noArtists')}
           </div>
         ) : (
           <ul className="mt-4 flex flex-wrap gap-2">

@@ -10,7 +10,8 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import type { SongEntry } from '@shared/types';
-import { DIFFICULTY_LABELS, SONG_TYPE_LABELS } from '@shared/types/song';
+import { useI18n } from '../i18n';
+import type { MessageKey } from '../i18n';
 import { findCatalogSong, type SongSource } from '@shared/song/catalog';
 import { selectInstrument } from '@shared/store';
 import type { Instrument } from '@shared/types';
@@ -32,6 +33,7 @@ function MetaChip({ label, value }: { label: string; value: string }) {
 export function SongViewPage() {
   const { id } = useParams<{ id: string }>();
   const { getSong } = useSongStorage();
+  const { t } = useI18n();
   const { songs: publishedSongs, loading: catalogLoading } = usePublishedCatalog();
   const storeInstrument = useAppSelector(selectInstrument);
   const [chordInstrument, setChordInstrument] = useState<Instrument>(storeInstrument);
@@ -45,7 +47,7 @@ export function SongViewPage() {
   const song = localSong ?? catalogSong ?? null;
   const source: SongSource = localSong ? 'local' : 'catalog';
 
-  usePageTitle(song ? `${song.title} — Strings Of Heaven` : 'Song — Strings Of Heaven');
+  usePageTitle(song ? `${song.title} — Strings Of Heaven` : t('song.title'));
 
   useEffect(() => {
     let active = true;
@@ -63,7 +65,7 @@ export function SongViewPage() {
         if (active) setLocalSong(found);
       })
       .catch((err: unknown) => {
-        if (active) setError(err instanceof Error ? err.message : 'Failed to load song');
+        if (active) setError(err instanceof Error ? err.message : t('song.errorLoading'));
       })
       .finally(() => {
         if (active) setLoadingLocal(false);
@@ -77,7 +79,7 @@ export function SongViewPage() {
   // ── Loading ────────────────────────────────────────────────────────────────
   if (loadingLocal || (song === null && catalogLoading)) {
     return (
-      <div className="flex items-center justify-center py-16" role="status" aria-label="Loading song">
+      <div className="flex items-center justify-center py-16" role="status" aria-label={t('song.loading')}>
         <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-indigo-600" />
       </div>
     );
@@ -103,13 +105,13 @@ export function SongViewPage() {
       <section className="space-y-4">
         <div className="rounded-xl border border-dashed border-slate-300 p-10 text-center dark:border-slate-700">
           <p className="text-slate-500 dark:text-slate-400">
-            This song was not found.
+            {t('song.notFound')}
           </p>
           <Link
             to="/songs"
             className="mt-3 inline-block text-sm font-medium text-indigo-600 hover:underline dark:text-indigo-400"
           >
-            ← Back to my songs
+            {t('song.backToSongs')}
           </Link>
         </div>
       </section>
@@ -121,7 +123,7 @@ export function SongViewPage() {
     <section className="space-y-5">
       <nav aria-label="Breadcrumb" className="text-sm">
         <Link to="/songs" className="text-indigo-600 hover:underline dark:text-indigo-400">
-          Songs
+          {t('song.breadcrumbSongs')}
         </Link>
         <span className="mx-2 text-slate-400">/</span>
         <span>{song.title}</span>
@@ -139,7 +141,7 @@ export function SongViewPage() {
               to={`/submit?id=${encodeURIComponent(song.id)}`}
               className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800"
             >
-              Edit
+              {t('song.edit')}
             </Link>
           )}
           {source === 'catalog' && (
@@ -147,14 +149,14 @@ export function SongViewPage() {
               to={`/submit?suggest=${encodeURIComponent(song.id)}`}
               className="rounded-lg border border-indigo-300 px-3 py-1.5 text-sm font-medium text-indigo-700 hover:bg-indigo-50 dark:border-indigo-800 dark:text-indigo-300 dark:hover:bg-indigo-900/20"
             >
-              Suggest a change
+              {t('song.suggest')}
             </Link>
           )}
           <Link
             to="/songs"
             className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800"
           >
-            All songs
+            {t('song.allSongs')}
           </Link>
         </div>
       </div>
@@ -163,27 +165,27 @@ export function SongViewPage() {
       <div className="flex flex-wrap gap-1.5">
         {source === 'catalog' && (
           <span className="rounded bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">
-            Catalog
+            {t('song.catalogBadge')}
           </span>
         )}
         <span className="rounded bg-indigo-100 px-2 py-0.5 text-xs font-medium text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300">
-          {SONG_TYPE_LABELS[song.type]}
+          {t(`type.${song.type}` as MessageKey)}
         </span>
         <span className="rounded bg-slate-100 px-2 py-0.5 text-xs text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-          {DIFFICULTY_LABELS[song.difficulty]}
+          {t(`difficulty.${song.difficulty}` as MessageKey)}
         </span>
-        {song.key && <MetaChip label="Key" value={song.key} />}
-        <MetaChip label="Capo" value={song.capo > 0 ? String(song.capo) : 'none'} />
-        {song.bpm > 0 && <MetaChip label="Tempo" value={`${song.bpm} BPM`} />}
-        <MetaChip label="Time" value={song.timeSignature} />
-        {song.tuning && <MetaChip label="Tuning" value={song.tuning} />}
-        <MetaChip label="Version" value={String(song.version)} />
+        {song.key && <MetaChip label={t('song.key')} value={song.key} />}
+        <MetaChip label={t('song.capo')} value={song.capo > 0 ? String(song.capo) : t('song.none')} />
+        {song.bpm > 0 && <MetaChip label={t('song.tempo')} value={`${song.bpm} BPM`} />}
+        <MetaChip label={t('song.time')} value={song.timeSignature} />
+        {song.tuning && <MetaChip label={t('song.tuning')} value={song.tuning} />}
+        <MetaChip label={t('song.version')} value={String(song.version)} />
       </div>
 
       {/* Performance notes */}
       {song.description.trim() && (
         <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-          <h2 className="text-sm font-semibold text-slate-700 dark:text-slate-200">Notes</h2>
+          <h2 className="text-sm font-semibold text-slate-700 dark:text-slate-200">{t('song.notes')}</h2>
           <p className="mt-1 whitespace-pre-wrap text-sm text-slate-600 dark:text-slate-300">
             {song.description}
           </p>
@@ -205,7 +207,7 @@ export function SongViewPage() {
       </div>
 
       <p className="text-xs text-slate-400 dark:text-slate-500">
-        Last edited {new Date(song.updatedAt).toLocaleString()}
+        {t('song.lastEdited', { date: new Date(song.updatedAt).toLocaleString() })}
       </p>
     </section>
   );

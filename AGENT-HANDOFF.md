@@ -1565,4 +1565,62 @@ resultado filtrado.
 
 ---
 
+## 30. Bilingüe EN/ES + toque táctil en acordes del cuerpo (24 dic 2026)
+
+### Idioma (inglés / español)
+
+Pedido: «hazlo bilingüe pero que la página web pueda reconocer el idioma del
+sistema operativo y ponerse en español si está en español».
+
+- **`web/src/i18n/messages.ts`** — diccionario plano `en` / `es` (claves tipo
+  `nav.home`, `songs.title`, …; placeholders `{count}`, `{name}`). Tipo
+  `MessageKey = keyof typeof en` para que el `t()` esté tipado.
+- **`web/src/i18n/index.tsx`** — `I18nProvider` + `useI18n()`:
+  - `detectLanguage()` lee `navigator.languages` (o `navigator.language`) y
+    devuelve `es` si la primera entrada empieza con `es`, `en` si empieza con
+    `en`, `en` si ninguna coincide.
+  - La elección manual se guarda en `localStorage['soh.language']`; el `<html
+    lang>` se actualiza.
+  - `chordName()`, `scaleName()`, `chordType()`: nombres traducidos
+    (`C Major` → `Do Mayor`, `E Minor` → `Mi Menor`, escalas: Mayor, Dórico…;
+    los sufijos no estándar quedan en notación internacional).
+  - Contexto por defecto en inglés → los tests (sin provider) siguen en inglés.
+- **`main.tsx`**: `I18nProvider` envuelve `<App />`.
+- **`App.tsx`**: botón **ES / EN** en la cabecera; nav, footer, tema y aria
+  labels traducidos; el pie en español dice «Descubre / Cada acorde. Tres
+  instrumentos. / Explorar / Escalas / Teoría».
+- Traducidas todas las páginas y componentes (Home, Songs, SongView,
+  SubmitSong, Explore, Chord, Chords, Scales, Theory, Login, MySubmissions,
+  Review, AuthMenu, ChordsPanel, ChordVoicing, SongBody, ChordCard,
+  ChordDiagram, InstrumentToggle, ChordTypeSelector, NoteSelector) y las
+  etiquetas compartidas (`DIFFICULTY_LABELS`, `SONG_TYPE_LABELS`,
+  `TIME_SIGNATURE_LABELS`) mapeadas a claves `difficulty.*`, `type.*`, `ts.*`.
+- Tests ajustados: `ExplorePage.test` usa `on Guitar` (el label ahora está
+  capitalizado); `ReviewPage.test` busca el enlace «Sign in» por rol.
+  **150 jest + 84 vitest**.
+
+### Toque táctil en los acordes del cuerpo
+
+En el móvil, tocar un acorde del cuerpo no hacía nada: el enlace mide
+**7,7 × 14 px** y el dedo caía en el espacio en blanco (comprobado con emulación
+táctil: el tap sobre el glifo sí navega a `/chord/…`).
+
+- `SongBody.tsx`: el enlace del acorde lleva la clase `chord-token`.
+- `index.css`: `@media (pointer: coarse) { .chord-token { position: relative }
+  .chord-token::before { content:''; position:absolute; inset:-14px -12px } }`
+  — área táctil ampliada sin afectar el diseño.
+- Verificado con Chrome táctil (390×844, `pointer: coarse`): tocar a +7 px a la
+  derecha o +10 px abajo del acorde ya abre `/chord/E/major`.
+
+### Verificado en Chrome
+
+Con `navigator.languages = ['es-ES','es']`: `<html lang="es">`, nav
+«Inicio/Explorar/Canciones/Enviar/Escalas/Teoría», inicio «Canciones»,
+secciones «Canciones»/«Artistas», pie «Descubre · Cada acorde. Tres
+instrumentos. · Explorar · Escalas · Teoría»; `/explore` → «Biblioteca de
+acordes» y tarjetas «Do Mayor, Do Menor, Do Disminuido…». Clic en **ES** →
+inglés (`C Major`), y tras recargar sigue en inglés.
+
+---
+
 **Estado: LISTO PARA CONTINUAR** ✅

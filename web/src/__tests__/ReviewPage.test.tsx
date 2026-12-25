@@ -94,7 +94,7 @@ describe('ReviewPage', () => {
     state.auth = { user: null, role: null, loading: false, signOut: async () => {} };
     renderPage();
 
-    expect(screen.getByText(/Sign in/i)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Sign in' })).toBeInTheDocument();
     expect(screen.getByText(/moderator account to review/i)).toBeInTheDocument();
   });
 

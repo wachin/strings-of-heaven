@@ -13,11 +13,13 @@
  */
 
 import { useMemo, useState } from 'react';
-import { chordDisplayName, chordShorthand, getChord } from '@shared/engine/chord_engine';
+import { chordShorthand, getChord } from '@shared/engine/chord_engine';
 import { pianoInversionNotes, pianoInversionPitches } from '@shared/engine/piano_voicings';
 import { selectDataEpoch } from '@shared/store';
 import type { Instrument } from '@shared/types';
 import { useAppSelector } from '../hooks';
+import { useI18n } from '../i18n';
+import type { MessageKey } from '../i18n';
 import { ChordDiagram } from './ChordDiagram';
 import { PianoChordDiagram } from './PianoChordDiagram';
 
@@ -73,6 +75,7 @@ function VoicingNav({
 }
 
 export function ChordVoicing({ chordKey, suffix, instrument, label }: ChordVoicingProps) {
+  const { t, chordName } = useI18n();
   const dataEpoch = useAppSelector(selectDataEpoch);
   const base = label ?? chordShorthand(chordKey, suffix);
   const chord = useMemo(
@@ -88,13 +91,13 @@ export function ChordVoicing({ chordKey, suffix, instrument, label }: ChordVoici
       <div className="space-y-1">
         <p className="text-center text-xs font-semibold">{base}</p>
         <p className="py-6 text-center text-xs text-slate-500 dark:text-slate-400">
-          Not available for {instrument}.
+          {t('voicing.notAvailable', { instrument: t(`instrument.${instrument}` as MessageKey) })}
         </p>
       </div>
     );
   }
 
-  const fullName = chordDisplayName(chordKey, chord.suffix);
+  const fullName = chordName(chordKey, chord.suffix);
 
   if (instrument === 'piano') {
     const notes = chord.positions[0].frets as string[];
@@ -102,7 +105,7 @@ export function ChordVoicing({ chordKey, suffix, instrument, label }: ChordVoici
     const index = ((voicing % count) + count) % count;
     const ordered = pianoInversionNotes(notes, index);
     const display = index === 0 ? base : `${base}/${ordered[0]}`;
-    const positionLabel = index === 0 ? 'Root' : `Inversion #${index}`;
+    const positionLabel = index === 0 ? t('voicing.root') : t('voicing.inversion', { n: index });
 
     return (
       <div className="space-y-1">
@@ -117,8 +120,8 @@ export function ChordVoicing({ chordKey, suffix, instrument, label }: ChordVoici
         {count > 1 && (
           <VoicingNav
             label={positionLabel}
-            previousLabel="Previous inversion"
-            nextLabel="Next inversion"
+            previousLabel={t('voicing.previousInversion')}
+            nextLabel={t('voicing.nextInversion')}
             wide
             onPrevious={() => setVoicing((i) => (i - 1 + count) % count)}
             onNext={() => setVoicing((i) => (i + 1) % count)}
@@ -146,9 +149,9 @@ export function ChordVoicing({ chordKey, suffix, instrument, label }: ChordVoici
       />
       {count > 1 && (
         <VoicingNav
-          label={`${index + 1} of ${count}`}
-          previousLabel="Previous position"
-          nextLabel="Next position"
+          label={t('voicing.position', { n: index + 1, total: count })}
+          previousLabel={t('voicing.previousPosition')}
+          nextLabel={t('voicing.nextPosition')}
           onPrevious={() => setVoicing((i) => (i - 1 + count) % count)}
           onNext={() => setVoicing((i) => (i + 1) % count)}
         />

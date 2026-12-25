@@ -28,6 +28,21 @@ Strings Of Heaven lets musicians look up chord diagrams, explore scales, learn m
 - **Dark / light mode**
 - **Offline-first** — all chord data is bundled locally; no external API calls required
 
+### Languages
+
+The interface is **bilingual English / Spanish**. On the first visit the app
+reads the operating system / browser language (`navigator.languages`) and opens
+in Spanish when it starts with `es`; otherwise English. A small **ES / EN**
+button in the header switches it, and the choice is remembered in
+`localStorage` (`soh.language`). Chord display names are localized too
+(`C Major` → `Do Mayor`). The song content itself is whatever the catalog
+contains (today: Spanish songs).
+
+Implementation: [`web/src/i18n/`](./web/src/i18n) — `messages.ts` (the
+dictionary) and `index.tsx` (provider, detection, `useI18n()`, localized chord
+and scale names). Pages/components read text with `t('key')`; tests run in
+English (the default context).
+
 ### Song sheets
 
 - **Songbook first** — the index opens on the songs and their artists; the chord explorer moved to `/chords` and is linked from the footer («Discover»)
@@ -343,6 +358,7 @@ Database: PostgreSQL       → Railway/Supabase
 │   │   ├── components/   # diagrams, selectors, SongBody (clickable chords)
 │   │   ├── hooks/        # usePageTitle, useSongStorage, useAuth, usePublishedCatalog
 │   │   ├── data/         # catalogSongs.ts — bundles shared/data/catalog/*.json
+│   │   ├── i18n/         # English/Spanish dictionary, language detection, useI18n
 │   │   ├── supabase/     # client.ts + moderation.ts (auth, submissions API)
 │   │   └── __tests__/    # vitest tests
 │   ├── index.html

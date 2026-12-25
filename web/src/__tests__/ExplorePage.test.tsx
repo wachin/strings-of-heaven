@@ -16,7 +16,7 @@ function renderExplore() {
   );
 }
 
-/** The "N chords for C on guitar" line. */
+/** The "N chords for C on Guitar" line. */
 function countLine(): string {
   return screen.getByRole('status').textContent ?? '';
 }
@@ -33,7 +33,7 @@ describe('ExplorePage — chord type filter', () => {
     for (const label of ['Major', 'Minor', 'dim', 'dim7']) {
       expect(typeButton(label)).toHaveAttribute('aria-pressed', 'false');
     }
-    expect(countLine()).toMatch(/^\d+ chords for C on guitar$/);
+    expect(countLine()).toMatch(/^\d+ chords for C on Guitar$/);
     expect(screen.getByText('C Major')).toBeInTheDocument();
   });
 
@@ -44,7 +44,7 @@ describe('ExplorePage — chord type filter', () => {
     await user.click(typeButton('Minor'));
 
     expect(typeButton('Minor')).toHaveAttribute('aria-pressed', 'true');
-    expect(countLine()).toContain('1 chord for C on guitar');
+    expect(countLine()).toContain('1 chord for C on Guitar');
     expect(screen.getByText('C Minor')).toBeInTheDocument();
     expect(screen.queryByText('C Major')).not.toBeInTheDocument();
     expect(screen.queryByText('C Diminished')).not.toBeInTheDocument();
@@ -86,7 +86,7 @@ describe('ExplorePage — search', () => {
 
     await user.type(search(), 'Cm');
 
-    expect(countLine()).toContain('1 chord for C on guitar');
+    expect(countLine()).toContain('1 chord for C on Guitar');
     expect(screen.getByText('C Minor')).toBeInTheDocument();
     expect(screen.queryByText('C Major')).not.toBeInTheDocument();
   });
@@ -97,7 +97,7 @@ describe('ExplorePage — search', () => {
 
     await user.type(search(), 'C7/G');
 
-    expect(countLine()).toContain('1 chord for C on guitar');
+    expect(countLine()).toContain('1 chord for C on Guitar');
     expect(screen.getByText('C7/G')).toBeInTheDocument();
   });
 
@@ -141,11 +141,11 @@ describe('ExplorePage — searching another note', () => {
   it('follows the note the query names', async () => {
     const user = userEvent.setup();
     renderExplore();
-    expect(countLine()).toContain('for C on guitar');
+    expect(countLine()).toContain('for C on Guitar');
 
     await user.type(search(), 'Ebm');
 
-    expect(countLine()).toContain('1 chord for Eb on guitar');
+    expect(countLine()).toContain('1 chord for Eb on Guitar');
     expect(screen.getByText('Eb Minor')).toBeInTheDocument();
   });
 
@@ -156,7 +156,7 @@ describe('ExplorePage — searching another note', () => {
     await user.type(search(), 'D#m');
 
     // "D#" is the same pitch as "Eb", which is the spelling the page uses.
-    expect(countLine()).toContain('for Eb on guitar');
+    expect(countLine()).toContain('for Eb on Guitar');
     expect(screen.getByText('Eb Minor')).toBeInTheDocument();
   });
 
@@ -178,7 +178,7 @@ describe('ExplorePage — searching another note', () => {
     // "add9" starts with the letter A but is a suffix, not the note A.
     await user.type(search(), 'add9');
 
-    expect(countLine()).toContain('for C on guitar');
+    expect(countLine()).toContain('for C on Guitar');
     expect(screen.getByText('C Add 9')).toBeInTheDocument();
   });
 
@@ -190,7 +190,7 @@ describe('ExplorePage — searching another note', () => {
     expect(countLine()).toContain('for Eb');
 
     await user.clear(search());
-    expect(countLine()).toContain('for C on guitar');
+    expect(countLine()).toContain('for C on Guitar');
     expect(screen.getByText('C Major')).toBeInTheDocument();
   });
 
@@ -202,7 +202,7 @@ describe('ExplorePage — searching another note', () => {
     await user.click(screen.getByRole('button', { name: 'G' }));
 
     expect(search()).toHaveValue('');
-    expect(countLine()).toContain('for G on guitar');
+    expect(countLine()).toContain('for G on Guitar');
   });
 });
 

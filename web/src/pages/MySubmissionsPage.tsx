@@ -7,12 +7,8 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import {
-  SUBMISSION_KIND_LABELS,
-  SUBMISSION_STATUS_LABELS,
-  type Submission,
-  type SubmissionStatus,
-} from '@shared/song/moderation';
+import type { Submission, SubmissionStatus } from '@shared/song/moderation';
+import { useI18n } from '../i18n';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { useAuth } from '../hooks/useAuth';
 import { fetchMySubmissions } from '../supabase/moderation';
@@ -24,7 +20,8 @@ const STATUS_CLASS: Record<SubmissionStatus, string> = {
 };
 
 export function MySubmissionsPage() {
-  usePageTitle('My submissions — Strings Of Heaven');
+  const { t } = useI18n();
+  usePageTitle(t('submissions.titlePage'));
   const { user, loading: authLoading } = useAuth();
 
   const [submissions, setSubmissions] = useState<Submission[]>([]);
@@ -37,7 +34,7 @@ export function MySubmissionsPage() {
     try {
       setSubmissions(await fetchMySubmissions(userId));
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not load your submissions.');
+      setError(err instanceof Error ? err.message : t('submissions.errorLoad'));
     } finally {
       setLoading(false);
     }
@@ -54,7 +51,7 @@ export function MySubmissionsPage() {
 
   if (authLoading || loading) {
     return (
-      <div className="flex items-center justify-center py-16" role="status" aria-label="Loading submissions">
+      <div className="flex items-center justify-center py-16" role="status" aria-label={t('submissions.loading')}>
         <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-indigo-600" />
       </div>
     );
@@ -63,12 +60,12 @@ export function MySubmissionsPage() {
   if (!user) {
     return (
       <section className="space-y-4">
-        <h1 className="text-2xl font-bold">My submissions</h1>
+        <h1 className="text-2xl font-bold">{t('submissions.heading')}</h1>
         <p className="text-sm text-slate-500 dark:text-slate-400">
           <Link to="/login" className="text-indigo-600 hover:underline dark:text-indigo-400">
-            Sign in
+            {t('submissions.signIn')}
           </Link>{' '}
-          to see the songs and suggestions you have sent.
+          — {t('submissions.signInPrefix')}
         </p>
       </section>
     );
@@ -78,11 +75,11 @@ export function MySubmissionsPage() {
     <section className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold">My submissions</h1>
+          <h1 className="text-2xl font-bold">{t('submissions.heading')}</h1>
           <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
             {submissions.length === 0
-              ? 'You have not sent anything yet.'
-              : `${submissions.length} ${submissions.length === 1 ? 'submission' : 'submissions'}.`}
+              ? t('submissions.empty')
+              : t(submissions.length === 1 ? 'submissions.count.one' : 'submissions.count.other', { count: submissions.length })}
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -90,13 +87,13 @@ export function MySubmissionsPage() {
             to="/submit"
             className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
           >
-            + New song
+            {t('submissions.newSong')}
           </Link>
           <Link
             to="/songs"
             className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800"
           >
-            All songs
+            {t('submissions.allSongs')}
           </Link>
         </div>
       </div>
@@ -109,10 +106,9 @@ export function MySubmissionsPage() {
 
       {!error && submissions.length === 0 && (
         <div className="rounded-xl border border-dashed border-slate-300 p-10 text-center dark:border-slate-700">
-          <p className="text-slate-500 dark:text-slate-400">Nothing sent yet.</p>
+          <p className="text-slate-500 dark:text-slate-400">{t('submissions.nothingSent')}</p>
           <p className="mt-2 text-sm text-slate-400 dark:text-slate-500">
-            Open any song and choose <strong>Suggest a change</strong>, or add a new song and
-            send it for review.
+            {t('submissions.hint')}
           </p>
         </div>
       )}
@@ -134,28 +130,28 @@ export function MySubmissionsPage() {
                 <span
                   className={`rounded px-2 py-0.5 text-xs font-medium ${STATUS_CLASS[submission.status]}`}
                 >
-                  {SUBMISSION_STATUS_LABELS[submission.status]}
+                  {t(`submissions.status.${submission.status}` as const)}
                 </span>
               </div>
 
               <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
                 <span className="rounded bg-slate-100 px-1.5 py-0.5 dark:bg-slate-800">
-                  {SUBMISSION_KIND_LABELS[submission.kind]}
+                  {t(`submissions.kind.${submission.kind}` as const)}
                 </span>
-                <span>Sent {new Date(submission.createdAt).toLocaleDateString()}</span>
+                <span>{t('submissions.sent', { date: new Date(submission.createdAt).toLocaleDateString() })}</span>
                 {submission.kind === 'edit' && submission.targetSongId && (
                   <Link
                     to={`/song/${encodeURIComponent(submission.targetSongId)}`}
                     className="text-indigo-600 hover:underline dark:text-indigo-400"
                   >
-                    Open the published song
+                    {t('submissions.openPublished')}
                   </Link>
                 )}
               </div>
 
               {submission.reviewNote && (
                 <p className="mt-2 rounded-lg bg-slate-50 p-2 text-sm text-slate-600 dark:bg-slate-800/60 dark:text-slate-300">
-                  <span className="font-semibold">Reviewer&apos;s note:</span>{' '}
+                  <span className="font-semibold">{t('submissions.reviewerNote')}</span>{' '}
                   {submission.reviewNote}
                 </p>
               )}

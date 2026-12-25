@@ -2,11 +2,12 @@ import { switchInstrument } from '@shared/store';
 import { selectInstrument } from '@shared/store';
 import type { Instrument } from '@shared/types';
 import { useAppDispatch, useAppSelector } from '../hooks';
+import { useI18n } from '../i18n';
 
-const INSTRUMENTS: { id: Instrument; label: string }[] = [
-  { id: 'guitar', label: 'Guitar' },
-  { id: 'piano', label: 'Piano' },
-  { id: 'ukulele', label: 'Ukulele' },
+const INSTRUMENTS: { id: Instrument; key: 'instrument.guitar' | 'instrument.piano' | 'instrument.ukulele' }[] = [
+  { id: 'guitar', key: 'instrument.guitar' },
+  { id: 'piano', key: 'instrument.piano' },
+  { id: 'ukulele', key: 'instrument.ukulele' },
 ];
 
 const ACTIVE =
@@ -17,11 +18,12 @@ const IDLE =
 export function InstrumentToggle({ className = '' }: { className?: string }) {
   const dispatch = useAppDispatch();
   const active = useAppSelector(selectInstrument);
+  const { t } = useI18n();
 
   return (
     <div
       role="group"
-      aria-label="Instrument"
+      aria-label={t('panel.instrument')}
       className={`inline-flex flex-wrap justify-center gap-1 rounded-lg bg-slate-100 p-1 dark:bg-slate-900 ${className}`}
     >
       {INSTRUMENTS.map((instrument) => (
@@ -32,7 +34,7 @@ export function InstrumentToggle({ className = '' }: { className?: string }) {
           onClick={() => dispatch(switchInstrument(instrument.id))}
           className={active === instrument.id ? ACTIVE : IDLE}
         >
-          {instrument.label}
+          {t(instrument.key)}
         </button>
       ))}
     </div>

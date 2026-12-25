@@ -27,6 +27,8 @@ import { getUniqueChordsFromBody, parseSongBody } from '@shared/engine/chord_eng
 import { validateSongDraft } from '@shared/song/authoring';
 import { draftFromSong } from '@shared/song/moderation';
 import { usePageTitle } from '../hooks/usePageTitle';
+import { useI18n } from '../i18n';
+import type { MessageKey } from '../i18n';
 import { useSongStorage } from '../hooks/useSongStorage';
 import { useAuth } from '../hooks/useAuth';
 import { usePublishedCatalog } from '../hooks/usePublishedCatalog';
@@ -68,10 +70,11 @@ const SELECT = INPUT;
 // ── Live body preview ────────────────────────────────────────────────────────
 
 function BodyPreview({ body }: { body: string }) {
+  const { t } = useI18n();
   if (!body.trim()) {
     return (
       <p className="py-6 text-center text-sm text-slate-400 dark:text-slate-500">
-        The preview will appear here as you type the song body.
+        {t('submit.previewEmpty')}
       </p>
     );
   }
@@ -112,12 +115,13 @@ function BodyPreview({ body }: { body: string }) {
 // ── Chord badges extracted from the body ─────────────────────────────────────
 
 function ChordBadges({ body }: { body: string }) {
+  const { t } = useI18n();
   const chords = getUniqueChordsFromBody(body);
   if (chords.length === 0) return null;
   return (
     <div className="space-y-1">
       <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-        Chords found in this song ({chords.length}):
+        {t('submit.chordsFound', { count: chords.length })}
       </p>
       <div className="flex flex-wrap gap-1.5">
         {chords.map((chord) => (
@@ -142,12 +146,13 @@ export function SubmitSongPage() {
   const isEditing = Boolean(editId);
   const isSuggesting = Boolean(suggestId);
 
+  const { t } = useI18n();
   usePageTitle(
     isSuggesting
-      ? 'Suggest a change — Strings Of Heaven'
+      ? t('submit.titlePageSuggest')
       : isEditing
-        ? 'Edit song — Strings Of Heaven'
-        : 'Submit a song — Strings Of Heaven',
+        ? t('submit.titlePageEdit')
+        : t('submit.titlePageNew'),
   );
 
   const navigate = useNavigate();
@@ -235,7 +240,7 @@ export function SubmitSongPage() {
       // Open the saved song after a short delay so the confirmation is visible.
       setTimeout(() => navigate(`/song/${encodeURIComponent(savedId)}`), 900);
     } catch (err) {
-      console.error('Failed to save song:', err);
+      console.error(t('submit.errorSave'), err);
       // Error is handled by the useSongStorage hook and shown in the UI
     } finally {
       setSaving(false);
@@ -259,7 +264,7 @@ export function SubmitSongPage() {
       setTimeout(() => navigate('/submissions'), 900);
     } catch (err) {
       setReviewError(
-        err instanceof Error ? err.message : 'Could not send it for review.',
+        err instanceof Error ? err.message : t('submit.errorSend'),
       );
     } finally {
       setSending(false);
@@ -274,14 +279,14 @@ export function SubmitSongPage() {
       <div className="flex items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold">
-            {isSuggesting ? 'Suggest a change' : isEditing ? 'Edit song' : 'Submit a song'}
+            {isSuggesting ? t('submit.titleSuggest') : isEditing ? t('submit.titleEdit') : t('submit.titleNew')}
           </h1>
           <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
             {isSuggesting
-              ? 'Edit the fields below and send your suggestion. A moderator will review it before it appears on the site.'
+              ? t('submit.subSuggest')
               : isEditing
-                ? 'Update the song details below and save.'
-                : 'Fill in the details and paste the chords + lyrics in the body field.'}
+                ? t('submit.subEdit')
+                : t('submit.subNew')}
           </p>
         </div>
         <Link
@@ -301,13 +306,13 @@ export function SubmitSongPage() {
           </legend>
 
           <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="Title *" htmlFor="title">
+            <Field label={t('submit.title')} htmlFor="title">
               <input
                 id="title"
                 type="text"
                 value={form.title}
                 onChange={(e) => set('title', e.target.value)}
-                placeholder="e.g. Como el ciervo"
+                placeholder={t('submit.titlePlaceholder')}
                 className={INPUT}
                 aria-required="true"
                 aria-describedby={errors.title ? 'title-error' : undefined}
@@ -319,13 +324,13 @@ export function SubmitSongPage() {
               )}
             </Field>
 
-            <Field label="Artist *" htmlFor="artist">
+            <Field label={t('submit.artist')} htmlFor="artist">
               <input
                 id="artist"
                 type="text"
                 value={form.artist}
                 onChange={(e) => set('artist', e.target.value)}
-                placeholder="e.g. Marcos Witt"
+                placeholder={t('submit.artistPlaceholder')}
                 className={INPUT}
                 aria-required="true"
                 aria-describedby={errors.artist ? 'artist-error' : undefined}
@@ -339,22 +344,22 @@ export function SubmitSongPage() {
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="Content type" htmlFor="type">
+            <Field label={t('submit.contentType')} htmlFor="type">
               <select
                 id="type"
                 value={form.type}
                 onChange={(e) => set('type', e.target.value as SongType)}
                 className={SELECT}
               >
-                {(Object.keys(SONG_TYPE_LABELS) as SongType[]).map((t) => (
-                  <option key={t} value={t}>
-                    {SONG_TYPE_LABELS[t]}
+                {(Object.keys(SONG_TYPE_LABELS) as SongType[]).map((type) => (
+                  <option key={type} value={type}>
+                    {t(`type.${type}` as MessageKey)}
                   </option>
                 ))}
               </select>
             </Field>
 
-            <Field label="Difficulty" htmlFor="difficulty">
+            <Field label={t('submit.difficulty')} htmlFor="difficulty">
               <select
                 id="difficulty"
                 value={form.difficulty}
@@ -363,7 +368,7 @@ export function SubmitSongPage() {
               >
                 {(Object.keys(DIFFICULTY_LABELS) as Difficulty[]).map((d) => (
                   <option key={d} value={d}>
-                    {DIFFICULTY_LABELS[d]}
+                    {t(`difficulty.${d}` as MessageKey)}
                   </option>
                 ))}
               </select>
@@ -379,9 +384,9 @@ export function SubmitSongPage() {
 
           <div className="grid gap-4 sm:grid-cols-3">
             <Field
-              label="Capo"
+              label={t('submit.capo')}
               htmlFor="capo"
-              hint="0 = no capo. Chords in the body are written as if the capo is the nut."
+              hint={t('submit.capoHint')}
             >
               <input
                 id="capo"
@@ -401,21 +406,21 @@ export function SubmitSongPage() {
             </Field>
 
             <Field
-              label="Key (sounding)"
+              label={t('submit.key')}
               htmlFor="key"
-              hint="Key as heard, after applying the capo. Optional."
+              hint={t('submit.keyHint')}
             >
               <input
                 id="key"
                 type="text"
                 value={form.key}
                 onChange={(e) => set('key', e.target.value)}
-                placeholder="e.g. G, Bb, C#m"
+                placeholder={t('submit.keyPlaceholder')}
                 className={INPUT}
               />
             </Field>
 
-            <Field label="Tuning" htmlFor="tuning" hint="Standard, Drop D, Open G…">
+            <Field label={t('submit.tuning')} htmlFor="tuning" hint={t('submit.tuningHint')}>
               <input
                 id="tuning"
                 type="text"
@@ -429,9 +434,9 @@ export function SubmitSongPage() {
 
           <div className="grid gap-4 sm:grid-cols-2">
             <Field
-              label="BPM"
+              label={t('submit.bpm')}
               htmlFor="bpm"
-              hint="Tempo in beats per minute. Leave 0 if unknown."
+              hint={t('submit.bpmHint')}
             >
               <input
                 id="bpm"
@@ -442,7 +447,7 @@ export function SubmitSongPage() {
                 onChange={(e) =>
                   set('bpm', e.target.value === '' ? 0 : Number(e.target.value))
                 }
-                placeholder="e.g. 72"
+                placeholder={t('submit.bpmPlaceholder')}
                 className={INPUT}
                 aria-describedby={errors.bpm ? 'bpm-error' : undefined}
               />
@@ -453,7 +458,7 @@ export function SubmitSongPage() {
               )}
             </Field>
 
-            <Field label="Time signature" htmlFor="timeSignature">
+            <Field label={t('submit.timeSignature')} htmlFor="timeSignature">
               <select
                 id="timeSignature"
                 value={form.timeSignature}
@@ -462,7 +467,7 @@ export function SubmitSongPage() {
               >
                 {(Object.keys(TIME_SIGNATURE_LABELS) as TimeSignature[]).map((ts) => (
                   <option key={ts} value={ts}>
-                    {TIME_SIGNATURE_LABELS[ts]}
+                    {t(`ts.${ts}` as MessageKey)}
                   </option>
                 ))}
               </select>
@@ -473,19 +478,19 @@ export function SubmitSongPage() {
         {/* ── Section 3: Description ──────────────────────────────────────── */}
         <fieldset className="space-y-4 rounded-xl border border-slate-200 p-5 dark:border-slate-800">
           <legend className="px-1 text-sm font-semibold text-slate-700 dark:text-slate-300">
-            Notes (optional)
+            {t('submit.notesOptional')}
           </legend>
           <Field
-            label="Performance notes"
+            label={t('submit.performanceNotes')}
             htmlFor="description"
-            hint="Strumming pattern, tips for beginners, recommended pick style, etc."
+            hint={t('submit.performanceHint')}
           >
             <textarea
               id="description"
               rows={3}
               value={form.description}
               onChange={(e) => set('description', e.target.value)}
-              placeholder="e.g. Use down strokes on the verse, slow strum on the chorus…"
+              placeholder={t('submit.performancePlaceholder')}
               className={`${INPUT} resize-y`}
             />
           </Field>
@@ -499,12 +504,12 @@ export function SubmitSongPage() {
 
           {/* Format reminder */}
           <div className="rounded-lg bg-slate-50 p-3 text-xs text-slate-600 dark:bg-slate-800/60 dark:text-slate-400">
-            <p className="font-semibold">Format guide:</p>
+            <p className="font-semibold">{t('submit.formatGuide')}</p>
             <ul className="mt-1 list-inside list-disc space-y-0.5">
-              <li>Put section headers in square brackets: <code>[Verse 1]</code>, <code>[Chorus]</code></li>
-              <li>Write chord names alone on their own line, above the matching lyric line</li>
-              <li>Align each chord directly above the syllable where it changes</li>
-              <li>Leave a blank line between sections</li>
+              <li>{t('submit.format1')} <code>[Verse 1]</code>, <code>[Chorus]</code></li>
+              <li>{t('submit.format2')}</li>
+              <li>{t('submit.format3')}</li>
+              <li>{t('submit.format4')}</li>
             </ul>
             <pre className="mt-2 overflow-x-auto rounded bg-white p-2 text-xs dark:bg-slate-900">
 {`[Verse 1]
@@ -515,7 +520,7 @@ así clama mi alma por ti Señor.`}
             </pre>
           </div>
 
-          <Field label="Lyrics and chords *" htmlFor="body">
+          <Field label={t('submit.lyricsAndChords')} htmlFor="body">
             <textarea
               id="body"
               rows={20}
@@ -544,13 +549,13 @@ así clama mi alma por ti Señor.`}
               onClick={() => setShowPreview((v) => !v)}
               className="text-sm font-medium text-indigo-600 hover:underline dark:text-indigo-400"
             >
-              {showPreview ? '▲ Hide preview' : '▼ Show live preview'}
+              {showPreview ? t('submit.previewToggleHide') : t('submit.previewToggleShow')}
             </button>
 
             {showPreview && (
               <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900">
                 <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-slate-400">
-                  Preview
+                  {t('submit.preview')}
                 </p>
                 <BodyPreview body={form.body} />
               </div>
@@ -564,23 +569,23 @@ así clama mi alma por ti Señor.`}
             to={isSuggesting && suggestId ? `/song/${encodeURIComponent(suggestId)}` : '/songs'}
             className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800"
           >
-            Cancel
+            {t('submit.cancel')}
           </Link>
 
           <div className="flex flex-wrap items-center gap-3">
             {error && (
               <span className="text-sm text-red-600 dark:text-red-400">
-                Error: {error}
+                {t('submit.error', { message: error })}
               </span>
             )}
             {saved && !error && (
               <span className="text-sm font-medium text-green-600 dark:text-green-400">
-                ✓ Saved!
+                {t('submit.saved')}
               </span>
             )}
             {sent && (
               <span className="text-sm font-medium text-green-600 dark:text-green-400">
-                ✓ Sent for review!
+                {t('submit.sent')}
               </span>
             )}
             {reviewError && (
@@ -595,7 +600,7 @@ así clama mi alma por ti Señor.`}
                 disabled={sending}
                 className="rounded-lg bg-indigo-600 px-5 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
               >
-                {sending ? 'Sending…' : 'Send suggestion'}
+                {sending ? t('submit.sending') : t('submit.sendSuggestion')}
               </button>
             ) : (
               <>
@@ -605,7 +610,7 @@ así clama mi alma por ti Señor.`}
                     disabled={saving || loading}
                     className="rounded-lg bg-indigo-600 px-5 py-2 text-sm font-semibold text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 disabled:opacity-50 dark:focus:ring-offset-slate-950"
                   >
-                    {saving || loading ? 'Saving...' : 'Save in this browser'}
+                    {saving || loading ? t('submit.saving') : t('submit.saveInBrowser')}
                   </button>
                 )}
 
@@ -615,7 +620,7 @@ así clama mi alma por ti Señor.`}
                     disabled={saving || loading}
                     className="rounded-lg bg-indigo-600 px-5 py-2 text-sm font-semibold text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 disabled:opacity-50 dark:focus:ring-offset-slate-950"
                   >
-                    {saving || loading ? 'Saving...' : 'Save changes'}
+                    {saving || loading ? t('submit.saving') : t('submit.saveChanges')}
                   </button>
                 )}
 
@@ -627,14 +632,14 @@ así clama mi alma por ti Señor.`}
                       disabled={sending}
                       className="rounded-lg border border-indigo-300 px-5 py-2 text-sm font-semibold text-indigo-700 hover:bg-indigo-50 disabled:opacity-50 dark:border-indigo-800 dark:text-indigo-300 dark:hover:bg-indigo-900/20"
                     >
-                      {sending ? 'Sending…' : 'Send for review'}
+                      {sending ? t('submit.sending') : t('submit.sendForReview')}
                     </button>
                   ) : (
                     <span className="text-xs text-slate-500 dark:text-slate-400">
                       <Link to="/login" className="text-indigo-600 hover:underline dark:text-indigo-400">
-                        Sign in
+                        {t('submit.signIn')}
                       </Link>{' '}
-                      to send it for review.
+                      {t('submit.signInToSend')}
                     </span>
                   ))}
               </>

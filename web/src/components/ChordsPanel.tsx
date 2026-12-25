@@ -15,12 +15,13 @@ import {
 import { bumpDataEpoch, selectDataEpoch } from '@shared/store';
 import type { Instrument } from '@shared/types';
 import { useAppDispatch, useAppSelector } from '../hooks';
+import { useI18n } from '../i18n';
 import { ChordVoicing } from './ChordVoicing';
 
-const TABS: { id: Instrument; label: string }[] = [
-  { id: 'guitar', label: 'Guitar' },
-  { id: 'ukulele', label: 'Ukulele' },
-  { id: 'piano', label: 'Piano' },
+const TABS: { id: Instrument; key: 'instrument.guitar' | 'instrument.ukulele' | 'instrument.piano' }[] = [
+  { id: 'guitar', key: 'instrument.guitar' },
+  { id: 'ukulele', key: 'instrument.ukulele' },
+  { id: 'piano', key: 'instrument.piano' },
 ];
 
 const TAB_ACTIVE =
@@ -36,6 +37,7 @@ interface ChordsPanelProps {
 }
 
 export function ChordsPanel({ body, instrument, onInstrumentChange }: ChordsPanelProps) {
+  const { t } = useI18n();
   const dispatch = useAppDispatch();
   const dataEpoch = useAppSelector(selectDataEpoch);
   // Which instrument's database has finished loading; avoids flashing
@@ -68,16 +70,16 @@ export function ChordsPanel({ body, instrument, onInstrumentChange }: ChordsPane
 
   return (
     <aside
-      aria-label="Chords"
+      aria-label={t('panel.chords')}
       className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900"
     >
       <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-        Chords
+        {t('panel.chords')}
       </h2>
 
       <div
         role="tablist"
-        aria-label="Instrument"
+        aria-label={t('panel.instrument')}
         className="mt-2 flex gap-1 border-b border-slate-200 dark:border-slate-800"
       >
         {TABS.map((tab) => (
@@ -89,18 +91,18 @@ export function ChordsPanel({ body, instrument, onInstrumentChange }: ChordsPane
             onClick={() => onInstrumentChange(tab.id)}
             className={instrument === tab.id ? TAB_ACTIVE : TAB_IDLE}
           >
-            {tab.label}
+            {t(tab.key)}
           </button>
         ))}
       </div>
 
       {!ready ? (
         <p className="py-6 text-center text-sm text-slate-400 dark:text-slate-500">
-          Loading chord diagrams…
+          {t('panel.loading')}
         </p>
       ) : chords.length === 0 ? (
         <p className="py-6 text-center text-sm text-slate-400 dark:text-slate-500">
-          No chords found in this song.
+          {t('panel.noChords')}
         </p>
       ) : (
         <ul

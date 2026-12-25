@@ -10,16 +10,20 @@ import {
 } from '@shared/store';
 import { useAppDispatch, useAppSelector } from '../hooks';
 import { usePageTitle } from '../hooks/usePageTitle';
+import { useI18n } from '../i18n';
+import type { MessageKey } from '../i18n';
 import { ChordCard } from '../components/ChordCard';
 import { ChordTypeSelector } from '../components/ChordTypeSelector';
 import { NoteSelector } from '../components/NoteSelector';
 
 export function ExplorePage() {
-  usePageTitle('Explore chords — Strings Of Heaven');
+  const { t } = useI18n();
   const dispatch = useAppDispatch();
   const selectedKey = useAppSelector(selectSelectedKey);
   const instrument = useAppSelector(selectInstrument);
+  const instrumentLabel = t(`instrument.${instrument}` as MessageKey);
   const dataEpoch = useAppSelector(selectDataEpoch);
+  usePageTitle(t('explore.titlePage'));
   const [query, setQuery] = useState('');
   /**
    * Chord-type filter, local to this page. It starts as `null` so no chip is
@@ -85,10 +89,10 @@ export function ExplorePage() {
 
   return (
     <section className="space-y-5">
-      <h1 className="text-2xl font-bold">Chord library</h1>
+      <h1 className="text-2xl font-bold">{t('explore.title')}</h1>
 
       <div className="space-y-3">
-        <NoteSelector selected={effectiveKey} onSelect={selectNote} />
+        <NoteSelector selected={effectiveKey} onSelect={selectNote} title={t('explore.rootNote')} />
         <ChordTypeSelector
           suffixes={chords.map((chord) => chord.suffix)}
           selected={activeType ?? undefined}
@@ -100,8 +104,8 @@ export function ExplorePage() {
           type="search"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="Search any chord… (Cm, Cdim7, C7/G, Ebm, F#maj9)"
-          aria-label="Search chords"
+          placeholder={t('explore.searchPlaceholder')}
+          aria-label={t('explore.searchAria')}
           className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900"
         />
       </div>
@@ -111,18 +115,18 @@ export function ExplorePage() {
           role="status"
           className="text-sm text-slate-500 dark:text-slate-400"
         >
-          {filtered.length} {filtered.length === 1 ? 'chord' : 'chords'} for{' '}
-          <span className="font-semibold text-slate-700 dark:text-slate-200">
-            {effectiveKey}
-          </span>{' '}
-          on {instrument}
+          {t(filtered.length === 1 ? 'explore.count.one' : 'explore.count.other', {
+            count: filtered.length,
+            key: effectiveKey,
+            instrument: instrumentLabel,
+          })}
           {activeType && (
             <>
               {' · '}
               <span className="font-semibold text-slate-700 dark:text-slate-200">
                 {chordShorthand(effectiveKey, activeType)}
               </span>{' '}
-              only
+              {t('explore.only')}
             </>
           )}
         </p>
@@ -132,7 +136,7 @@ export function ExplorePage() {
             onClick={clearFilters}
             className="text-sm font-medium text-indigo-600 hover:underline dark:text-indigo-400"
           >
-            Clear filters
+            {t('explore.clearFilters')}
           </button>
         )}
       </div>
@@ -140,22 +144,20 @@ export function ExplorePage() {
       {filtered.length === 0 ? (
         <div className="rounded-xl border border-dashed border-slate-300 p-10 text-center dark:border-slate-700">
           <p className="text-slate-500 dark:text-slate-400">
-            No chords match “{query.trim()}” for {instrument}.
+            {t('explore.noMatch', { query: query.trim(), instrument: instrumentLabel })}
           </p>
           <p className="mt-2 text-sm text-slate-400 dark:text-slate-500">
-            Try a chord-site name such as <code>Cm</code>, <code>Cdim7</code>,{' '}
-            <code>C7/G</code> or <code>Csus4</code>, or the long name{' '}
-            <code>C Minor</code>.
+            {t('explore.tryExamples')}
           </p>
           <p className="mt-1 text-sm text-slate-400 dark:text-slate-500">
-            Not every chord exists for every instrument — {instrument} has fewer than guitar.
+            {t('explore.notEveryChord', { instrument: instrumentLabel })}
           </p>
           <button
             type="button"
             onClick={clearFilters}
             className="mt-3 inline-block text-sm font-medium text-indigo-600 hover:underline dark:text-indigo-400"
           >
-            Clear filters
+            {t('explore.clearFilters')}
           </button>
         </div>
       ) : (
@@ -169,9 +171,7 @@ export function ExplorePage() {
           {/* Clicking a card opens the chord page with every voicing, which is
               not obvious from the card alone. */}
           <p className="rounded-lg border border-indigo-200 bg-indigo-50 px-4 py-3 text-center text-sm text-indigo-700 dark:border-indigo-900 dark:bg-indigo-950/40 dark:text-indigo-300">
-            {filtered.length === 1
-              ? 'Click on the found chord to view the variations.'
-              : 'Click on any chord to view its variations.'}
+            {filtered.length === 1 ? t('explore.hintOne') : t('explore.hintMany')}
           </p>
         </>
       )}

@@ -1,9 +1,10 @@
 import { useMemo } from 'react';
 import { getChord } from '@shared/engine/chord_engine';
-import { chordDisplayName } from '@shared/engine/chord_engine';
 import { selectDataEpoch, selectInstrument } from '@shared/store';
 import type { Instrument, ProcessedChord } from '@shared/types';
 import { useAppSelector } from '../hooks';
+import { useI18n } from '../i18n';
+import type { MessageKey } from '../i18n';
 import { GuitarChordDiagram } from './GuitarChordDiagram';
 import { PianoChordDiagram } from './PianoChordDiagram';
 import { UkuleleChordDiagram } from './UkuleleChordDiagram';
@@ -33,6 +34,7 @@ export function ChordDiagram({
 }: ChordDiagramProps) {
   const storeInstrument = useAppSelector(selectInstrument);
   const dataEpoch = useAppSelector(selectDataEpoch);
+  const { t, chordName } = useI18n();
   const instrument = forcedInstrument ?? storeInstrument;
   const chord: ProcessedChord | undefined = useMemo(
     () => getChord(chordKey, suffix, instrument),
@@ -42,14 +44,14 @@ export function ChordDiagram({
   if (!chord || chord.positions.length === 0) {
     return (
       <p className="py-8 text-center text-sm text-slate-500 dark:text-slate-400">
-        {chordDisplayName(chordKey, suffix)} is not available for {instrument}.
+        {t('chordDiagram.notAvailable', { name: chordName(chordKey, suffix), instrument: t(`instrument.${instrument}` as MessageKey) })}
       </p>
     );
   }
 
   const safeIndex = Math.min(positionIndex, chord.positions.length - 1);
   const position = chord.positions[safeIndex];
-  const label = chordDisplayName(chordKey, chord.suffix);
+  const label = chordName(chordKey, chord.suffix);
 
   if (instrument === 'piano') {
     return <PianoChordDiagram position={position} label={label} />;

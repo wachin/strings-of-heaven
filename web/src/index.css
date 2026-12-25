@@ -10,3 +10,19 @@
     transform: translateX(400%);
   }
 }
+
+/*
+ * Chord tokens in the song body are tiny (one character, ~8px wide). A finger
+ * on a touch screen cannot hit that, so a pseudo-element expands the hit area
+ * without changing the layout at all.
+ */
+@media (pointer: coarse) {
+  .chord-token {
+    position: relative;
+  }
+  .chord-token::before {
+    content: '';
+    position: absolute;
+    inset: -14px -12px;
+  }
+}
