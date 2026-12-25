@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, Navigate, NavLink, Route, Routes } from 'react-router-dom';
+import { Link, Navigate, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { loadChordDatabases } from '@shared/engine/chord_engine';
 import { bumpDataEpoch, selectInstrument, selectTheme, toggleTheme } from '@shared/store';
 import { useAppDispatch, useAppSelector } from './hooks';
@@ -27,12 +27,99 @@ const NAV = [
   { to: '/theory', key: 'nav.theory' },
 ] as const;
 
+/** Desktop header: Explore, Scales and Theory live in the footer and the phone menu. */
+const DESKTOP_NAV = [
+  { to: '/', key: 'nav.home' },
+  { to: '/songs', key: 'nav.songs' },
+  { to: '/submit', key: 'nav.submit' },
+] as const;
+
 const NAV_ACTIVE =
   'rounded-md bg-slate-200 px-3 py-1.5 text-sm font-semibold text-slate-900 dark:bg-slate-800 dark:text-white';
 const NAV_IDLE =
   'rounded-md px-3 py-1.5 text-sm font-medium text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800';
 
+const MENU_ACTIVE =
+  'rounded-md bg-slate-200 px-3 py-2 text-sm font-semibold text-slate-900 dark:bg-slate-800 dark:text-white';
+const MENU_IDLE =
+  'rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800';
+
+const ICON_BUTTON =
+  'rounded-md border border-slate-300 p-1.5 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800';
+
 const FOOTER_LINK = 'text-indigo-700 hover:underline dark:text-indigo-300';
+
+function SunIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="18"
+      height="18"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+    </svg>
+  );
+}
+
+function MoonIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="18"
+      height="18"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+    </svg>
+  );
+}
+
+function MenuIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="20"
+      height="20"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      aria-hidden="true"
+    >
+      <path d="M4 7h16M4 12h16M4 17h16" />
+    </svg>
+  );
+}
+
+function SearchIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="18"
+      height="18"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      aria-hidden="true"
+    >
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-3.5-3.5" />
+    </svg>
+  );
+}
 
 export default function App() {
   const theme = useAppSelector(selectTheme);
@@ -40,6 +127,13 @@ export default function App() {
   const dispatch = useAppDispatch();
   const [loadingInstrument, setLoadingInstrument] = useState(true);
   const { lang, setLang, t } = useI18n();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [search, setSearch] = useState('');
+
+  const appBase = import.meta.env.BASE_URL;
+  const themeLabel = theme === 'dark' ? t('nav.switchToLight') : t('nav.switchToDark');
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark');
@@ -58,6 +152,18 @@ export default function App() {
     };
   }, [instrument, dispatch]);
 
+  // Close the phone menu whenever the route changes.
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [location.pathname, location.search]);
+
+  function handleSearch(event: React.FormEvent) {
+    event.preventDefault();
+    const q = search.trim();
+    navigate(q ? `/songs?q=${encodeURIComponent(q)}` : '/songs');
+    setMenuOpen(false);
+  }
+
   return (
     <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
       <div
@@ -71,12 +177,55 @@ export default function App() {
         <div className="h-full w-1/3 animate-[loading-bar_1.1s_ease-in-out_infinite] bg-indigo-500 dark:bg-indigo-400" />
       </div>
       <header className="sticky top-0 z-10 border-b border-slate-200 bg-slate-50/90 backdrop-blur dark:border-slate-800 dark:bg-slate-950/90">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-4 py-3">
-          <NavLink to="/" className="text-lg font-bold tracking-tight">
-            Strings of Heaven
+        <div className="mx-auto flex max-w-5xl items-center gap-2 px-4 py-2.5">
+          {/* Brand: favicon on phones, icon + name on desktop */}
+          <NavLink to="/" className="flex shrink-0 items-center gap-2" aria-label="Strings of Heaven">
+            <img
+              src={`${appBase}favicon.svg`}
+              alt=""
+              width={28}
+              height={28}
+              className="h-7 w-7 rounded-md"
+            />
+            <span className="hidden text-lg font-bold tracking-tight md:inline">
+              Strings of Heaven
+            </span>
           </NavLink>
-          <nav aria-label={t('nav.main')} className="flex flex-wrap items-center gap-1">
-            {NAV.map((item) => (
+
+          {/* Phone search box, like the one on chord sites */}
+          <form onSubmit={handleSearch} role="search" className="flex min-w-0 flex-1 md:hidden">
+            <input
+              type="search"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder={t('nav.searchPlaceholder')}
+              aria-label={t('nav.searchAria')}
+              className="min-w-0 flex-1 rounded-l-lg border border-r-0 border-slate-300 bg-white px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-slate-700 dark:bg-slate-900"
+            />
+            <button
+              type="submit"
+              aria-label={t('nav.searchButton')}
+              className="rounded-r-lg border border-slate-300 bg-slate-100 px-2.5 text-slate-600 hover:bg-slate-200 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+            >
+              <SearchIcon />
+            </button>
+          </form>
+
+          {/* Phone menu button */}
+          <button
+            type="button"
+            onClick={() => setMenuOpen((open) => !open)}
+            aria-label={t('nav.menu')}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            className={`ml-auto md:hidden ${ICON_BUTTON}`}
+          >
+            <MenuIcon />
+          </button>
+
+          {/* Desktop navigation: only the sections that are not in the footer */}
+          <nav aria-label={t('nav.main')} className="ml-auto hidden flex-wrap items-center gap-1 md:flex">
+            {DESKTOP_NAV.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
@@ -86,7 +235,9 @@ export default function App() {
                 {t(item.key)}
               </NavLink>
             ))}
-            <AuthMenu />
+            <span className="flex items-center gap-1">
+              <AuthMenu />
+            </span>
             <button
               type="button"
               onClick={() => setLang(lang === 'es' ? 'en' : 'es')}
@@ -99,13 +250,57 @@ export default function App() {
             <button
               type="button"
               onClick={() => dispatch(toggleTheme())}
-              aria-label={t('nav.toggleTheme')}
-              className="ml-1 rounded-md border border-slate-300 px-2.5 py-1.5 text-sm font-medium hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800"
+              aria-label={themeLabel}
+              title={themeLabel}
+              className={`ml-1 ${ICON_BUTTON}`}
             >
-              {theme === 'dark' ? t('nav.themeLight') : t('nav.themeDark')}
+              {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
             </button>
           </nav>
         </div>
+
+        {/* Phone menu: every section, the account, the language and the theme */}
+        {menuOpen && (
+          <div
+            id="mobile-menu"
+            className="border-t border-slate-200 bg-slate-50 px-4 pb-4 pt-2 md:hidden dark:border-slate-800 dark:bg-slate-950"
+          >
+            <nav aria-label={t('nav.menu')} className="flex flex-col gap-1">
+              {NAV.map((item) => (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={item.to === '/'}
+                  className={({ isActive }) => (isActive ? MENU_ACTIVE : MENU_IDLE)}
+                >
+                  {t(item.key)}
+                </NavLink>
+              ))}
+            </nav>
+
+            <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-slate-200 pt-3 dark:border-slate-800">
+              <AuthMenu />
+              <button
+                type="button"
+                onClick={() => setLang(lang === 'es' ? 'en' : 'es')}
+                aria-label={t('nav.language')}
+                title={t('nav.language')}
+                className="rounded-md border border-slate-300 px-2.5 py-1.5 text-sm font-medium hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800"
+              >
+                {lang === 'es' ? 'ES' : 'EN'}
+              </button>
+              <button
+                type="button"
+                onClick={() => dispatch(toggleTheme())}
+                aria-label={themeLabel}
+                title={themeLabel}
+                className={ICON_BUTTON}
+              >
+                {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
+              </button>
+            </div>
+          </div>
+        )}
       </header>
 
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6">

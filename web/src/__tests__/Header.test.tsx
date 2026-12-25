@@ -1,0 +1,85 @@
+import { describe, expect, it, vi } from 'vitest';
+import { render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { MemoryRouter } from 'react-router-dom';
+import { Provider } from 'react-redux';
+import { createAppStore } from '@shared/store';
+import App from '../App';
+
+// Keep tests offline (the published-catalog hook queries Supabase).
+vi.mock('../supabase/moderation', () => ({
+  fetchApprovedSubmissions: async () => [],
+  fetchMyRole: async () => 'contributor',
+  signInWithEmail: async () => {},
+  signOutNow: async () => {},
+}));
+
+function renderApp(path = '/') {
+  return render(
+    <Provider store={createAppStore()}>
+      <MemoryRouter initialEntries={[path]}>
+        <App />
+      </MemoryRouter>
+    </Provider>,
+  );
+}
+
+describe('Header', () => {
+  it('keeps only Home, Songs and Submit in the desktop navigation', () => {
+    renderApp();
+    const nav = screen.getByRole('navigation', { name: 'Main' });
+
+    expect(within(nav).getByRole('link', { name: 'Home' })).toBeInTheDocument();
+    expect(within(nav).getByRole('link', { name: 'Songs' })).toBeInTheDocument();
+    expect(within(nav).getByRole('link', { name: 'Submit' })).toBeInTheDocument();
+    // Explore, Scales and Theory moved to the footer and the phone menu.
+    expect(within(nav).queryByRole('link', { name: 'Explore' })).not.toBeInTheDocument();
+    expect(within(nav).queryByRole('link', { name: 'Scales' })).not.toBeInTheDocument();
+    expect(within(nav).queryByRole('link', { name: 'Theory' })).not.toBeInTheDocument();
+  });
+
+  it('shows the brand favicon in the header', () => {
+    renderApp();
+    const icon = document.querySelector('header img');
+    expect(icon?.getAttribute('src')).toMatch(/favicon\.svg$/);
+  });
+
+  it('opens the phone menu with every section, the account, the language and the theme', async () => {
+    const user = userEvent.setup();
+    renderApp();
+
+    await user.click(screen.getByRole('button', { name: 'Menu' }));
+
+    const menu = document.getElementById('mobile-menu') as HTMLElement;
+    for (const label of ['Home', 'Explore', 'Songs', 'Submit', 'Scales', 'Theory']) {
+      expect(within(menu).getByRole('link', { name: label })).toBeInTheDocument();
+    }
+    expect(within(menu).getByRole('link', { name: 'Sign in' })).toBeInTheDocument();
+    expect(within(menu).getByRole('button', { name: 'Change language' })).toBeInTheDocument();
+    expect(within(menu).getByRole('button', { name: 'Switch to light mode' })).toBeInTheDocument();
+  });
+
+  it('switches the theme between the sun and the moon icons', async () => {
+    const user = userEvent.setup();
+    renderApp();
+
+    // The store starts in dark mode, so the button offers to switch to light.
+    const sun = screen.getByRole('button', { name: 'Switch to light mode' });
+    await user.click(sun);
+
+    expect(screen.getByRole('button', { name: 'Switch to dark mode' })).toBeInTheDocument();
+  });
+
+  it('searches songs from the header box', async () => {
+    const user = userEvent.setup();
+    renderApp();
+
+    const box = screen.getByRole('searchbox', { name: 'Search songs' });
+    await user.type(box, 'zombie');
+    await user.click(screen.getByRole('button', { name: 'Search' }));
+
+    const boxes = screen.getAllByRole('searchbox', { name: 'Search songs' });
+    expect(boxes.some((el) => (el as HTMLInputElement).value === 'zombie')).toBe(true);
+    expect(screen.getByRole('heading', { level: 1, name: 'Songs' })).toBeInTheDocument();
+  });
+});

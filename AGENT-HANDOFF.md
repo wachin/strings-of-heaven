@@ -1672,4 +1672,45 @@ Sin tests nuevos (contenido estático); `tsc`, jest y vitest sin cambios.
 
 ---
 
+## 33. Cabecera tipo Ultimate Guitar + iconos sol/luna (25 dic 2026)
+
+El propietario pasó una captura del móvil de UG (favicon · buscador · «≡») y
+pidió replicar la cabecera, quitar Explorar/Escalas/Teoría del escritorio (ya
+están en el pie) y usar iconos de sol/luna para el tema.
+
+### Cabecera (`web/src/App.tsx`)
+
+- **Marca**: `<img src={BASE_URL}favicon.svg>` + «Strings of Heaven» (el texto
+  oculto en móvil, `hidden md:inline`).
+- **Escritorio (`md+`)**: `DESKTOP_NAV` = **Home, Songs, Submit** (sin Explore,
+  Scales, Theory — están en el pie y el menú móvil), `AuthMenu`, botón **ES/EN**
+  y botón de tema con **icono sol o luna** (`SunIcon`/`MoonIcon` SVG inline;
+  sol cuando está en oscuro = «Cambiar a modo claro», luna en claro =
+  «Cambiar a modo oscuro»).
+- **Móvil (< md)**: favicon + **buscador** (`<form role="search">` → al enviar
+  navega a `/songs?q=<texto>`) + botón **≡** (`aria-label` Menú,
+  `aria-expanded`, `aria-controls="mobile-menu"`).
+- **Menú móvil** (`#mobile-menu`, solo cuando está abierto, `md:hidden`):
+  Home, Explore, Songs, Submit, Scales, Theory (NavLink), luego `AuthMenu`
+  (Sign in / My submissions / Review / Sign out), botón ES/EN y botón de tema
+  con sol/luna. Se cierra al cambiar de ruta y al buscar.
+- Claves nuevas en `messages.ts`: `nav.searchPlaceholder`, `nav.searchAria`,
+  `nav.searchButton`, `nav.menu`, `nav.switchToLight`, `nav.switchToDark`.
+- Tests: `web/src/__tests__/Header.test.tsx` (5): la nav de escritorio solo
+  tiene Home/Songs/Submit, el favicon está en la cabecera, el menú móvil abre
+  con las 6 secciones + cuenta + idioma + tema, el botón de tema cambia de
+  etiqueta/icono, el buscador navega a `/songs?q=zombie`. **150 jest + 91 vitest**.
+
+### Verificado en Chrome
+
+- Móvil 390×844: `brandImg=/favicon.svg`, texto de marca oculto, buscador
+  visible, botón ≡ visible, nav de escritorio oculta; menú abierto →
+  Inicio/Explorar/Canciones/Enviar/Escalas/Teoría/Iniciar sesión +
+  Cambiar idioma + Cambiar a modo claro. Buscar «zombie» → `/songs?q=zombie`.
+- Escritorio 1280×900: texto de marca visible, buscador y ≡ ocultos, nav solo
+  con Inicio/Canciones/Enviar; botón de tema con sol; clic → tema claro y el
+  icono pasa a luna con etiqueta «Cambiar a modo oscuro».
+
+---
+
 **Estado: LISTO PARA CONTINUAR** ✅

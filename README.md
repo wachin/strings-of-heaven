@@ -28,6 +28,17 @@ Strings Of Heaven lets musicians look up chord diagrams, explore scales, learn m
 - **Dark / light mode**
 - **Offline-first** — all chord data is bundled locally; no external API calls required
 
+### Header
+
+- **Desktop:** the site name + favicon, the sections **Home / Songs / Submit**,
+  the account links, the **ES / EN** language button and a **sun / moon** button
+  that switches light ↔ dark mode. *Explore, Scales* and *Theory* are no longer
+  in the top bar — they live in the footer ("Discover") and in the phone menu.
+- **Phone:** the favicon, a **song search box** (goes to `/songs?q=…`) and a
+  **≡ menu** that opens the full list — Home, Explore, Songs, Submit, Scales,
+  Theory, the account options (Sign in / My submissions / Review / Sign out),
+  ES / EN and the sun/moon theme toggle.
+
 ### Languages
 
 The interface is **bilingual English / Spanish**. On the first visit the app
