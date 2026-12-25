@@ -1,6 +1,3 @@
-[submodule "third-party/chords-db"]
-	path = third-party/chords-db
-	url = https://github.com/tombatossals/chords-db.git
 [submodule "third-party/guitar-chords-db-json"]
 	path = third-party/guitar-chords-db-json
 	url = https://github.com/szaza/guitar-chords-db-json.git

@@ -51,6 +51,8 @@ mkdir -p third-party
 # --- Guitar chord databases (fingerings) ---
 
 # 1. Most complete and best structured (frets, fingers, barres, MIDI)
+#    NOTE: imported into shared/data/ and removed from third-party/ — do NOT
+#    re-add it unless you need to regenerate the datasets (see README).
 git submodule add https://github.com/tombatossals/chords-db.git third-party/chords-db
 
 # 2. Alternative with ~99,230 chord variants in JSON (more coverage, less structure)

@@ -1,10 +1,31 @@
 /**
- * Phase 1: Process raw chord data from third-party/chords-db
+ * Phase 1: Process raw chord data from chords-db
  * Generate cleaned, optimized JSON files for shared/data/
+ *
+ * The chords-db repository is no longer vendored in this repo: its datasets
+ * were imported once and now live in shared/data/*_chords.json. To regenerate
+ * them (e.g. after a chords-db update), clone the source first:
+ *
+ *   git clone https://github.com/tombatossals/chords-db.git third-party/chords-db
+ *   npm run process:chords
  */
 
 const fs = require('fs');
 const path = require('path');
+
+const CHORDS_DB_LIB = 'third-party/chords-db/lib';
+const missingSources = ['guitar', 'piano', 'ukulele']
+  .map((instrument) => `${CHORDS_DB_LIB}/${instrument}.json`)
+  .filter((file) => !fs.existsSync(file));
+if (missingSources.length > 0) {
+  console.error('chords-db source files not found:');
+  for (const file of missingSources) console.error(`  - ${file}`);
+  console.error('');
+  console.error('Clone the source first, then run this script again:');
+  console.error('  git clone https://github.com/tombatossals/chords-db.git third-party/chords-db');
+  console.error('  npm run process:chords');
+  process.exit(1);
+}
 
 // Normalize chords-db key names to the app's canonical spelling ("Csharp" -> "C#").
 const KEY_NORMALIZE = { Csharp: 'C#', Fsharp: 'F#' };
@@ -37,9 +58,9 @@ function normalizeKeys(result) {
 }
 
 // Read raw data
-const guitarRaw = JSON.parse(fs.readFileSync('third-party/chords-db/lib/guitar.json', 'utf8'));
-const pianoRaw = JSON.parse(fs.readFileSync('third-party/chords-db/lib/piano.json', 'utf8'));
-const ukuleleRaw = JSON.parse(fs.readFileSync('third-party/chords-db/lib/ukulele.json', 'utf8'));
+const guitarRaw = JSON.parse(fs.readFileSync(`${CHORDS_DB_LIB}/guitar.json`, 'utf8'));
+const pianoRaw = JSON.parse(fs.readFileSync(`${CHORDS_DB_LIB}/piano.json`, 'utf8'));
+const ukuleleRaw = JSON.parse(fs.readFileSync(`${CHORDS_DB_LIB}/ukulele.json`, 'utf8'));
 
 function processGuitarChords(raw) {
   const result = {};

@@ -395,7 +395,7 @@ Database: PostgreSQL       → Railway/Supabase
 ├── tools/
 │   └── song-editor/      # ✓ PyQt6 desktop editor → writes shared/data/catalog/*.json
 ├── scripts/
-│   ├── process_chords.js # regenerates shared/data/*.json from chords-db
+│   ├── process_chords.js # regenerates shared/data/*.json (needs a chords-db clone)
 │   ├── import_catalogo.*  # bulk import Catalogo/*.txt → shared/data/catalog/*.json
 │   └── export_approved.*  # copies approved Supabase submissions into the catalogue
 ├── supabase/schema.sql   # ✓ moderation tables + RLS policies
@@ -447,7 +447,7 @@ The search itself is guaranteed complete by
 
 | Submodule | Content | Used for | Source files |
 |---|---|---|---|
-| [`tombatossals/chords-db`](https://github.com/tombatossals/chords-db) | Guitar, piano, ukulele JSON — primary database | Chord diagrams (all instruments) | `third-party/chords-db/lib/{guitar,piano,ukulele}.json` → processed by `scripts/process_chords.js` into `shared/data/{guitar,piano,ukulele}_chords.json` |
+| [`tombatossals/chords-db`](https://github.com/tombatossals/chords-db) | Guitar, piano, ukulele JSON — primary database | Chord diagrams (all instruments) | imported (once) with `scripts/process_chords.js` into `shared/data/{guitar,piano,ukulele}_chords.json` — the source repo is **no longer vendored** |
 | [`szaza/guitar-chords-db-json`](https://github.com/szaza/guitar-chords-db-json) | ~99,230 guitar chord variants | Fallback for rare guitar voicings | `third-party/guitar-chords-db-json/` |
 | [`seancolsen/music-theory-data`](https://github.com/seancolsen/music-theory-data) | Chords, scales, intervals in YAML with bitmasks | Theory reference & chord naming | — |
 | [`gciruelos/musthe`](https://github.com/gciruelos/musthe) | Python music theory library | Algorithm reference for `music_theory.ts` | — |
@@ -482,7 +482,7 @@ The processed datasets are sourced verbatim from `chords-db`. Some instruments
 spell certain keys with flats instead of sharps, so a few sharp keys are simply
 **absent** from the data:
 
-- **Ukulele** (`third-party/chords-db/lib/ukulele.json` → `shared/data/ukulele_chords.json`) does **not** include `C#` or `F#`. It spells them as `Db` and `Gb` instead.
+- **Ukulele** (`shared/data/ukulele_chords.json`, imported from chords-db) does **not** include `C#` or `F#`. It spells them as `Db` and `Gb` instead.
 - This also affects other sharp spellings when the source omits them.
 
 To keep the UI consistent (a user can still pick `C#`), the engine resolves a
@@ -492,7 +492,9 @@ used by `getChord`, `getChordsForKey`, `getChordPositions`, and `getSuffixes`.
 The displayed name still uses the user's chosen spelling (e.g. "C# Major"), while
 the underlying diagram is the `Db` chord.
 
-To regenerate the datasets after a `chords-db` update, run `scripts/process_chords.js`.
+The `chords-db` repository is no longer vendored: its datasets were imported once
+and live in `shared/data/`. To regenerate them after a chords-db update, clone the
+source into `third-party/chords-db` and run `npm run process:chords`.
 
 ---
 
@@ -503,6 +505,21 @@ This section gives **proper credit** to each one, lists the **exact files that
 were consulted**, shows a **small excerpt** of their content, and explains **how
 each was adapted** into this codebase. Every submodule lives under
 `third-party/` (see `git submodule status`).
+
+### 🙏 A huge thank-you to David Rubert
+
+**Strings of Heaven would not exist without [`chords-db`](https://github.com/tombatossals/chords-db).**
+Every chord diagram on this site — the chord library, the Explore page, the
+chords panel and the popover in every song — is drawn from the guitar, piano and
+ukulele datasets that **David Rubert**
+([@tombatossals](https://github.com/tombatossals)) built and released as open
+source under the MIT licence: **828 guitar chords (3,283 fingerings), 528 piano
+chords and 552 ukulele chords (2,114 fingerings) — 5,925 positions in total**.
+
+Thank you, David, for the care you put into that data and for sharing it with
+everyone. Whatever is good about this app's chord diagrams began with your work.
+
+*Gracias, David — sin tu trabajo, Strings of Heaven no habría sido posible.*
 
 ### License summary
 
@@ -526,15 +543,16 @@ each was adapted** into this codebase. Every submodule lives under
 
 ### 1. `tombatossals/chords-db` — MIT — David Rubert
 
-**Files consulted**
-- `third-party/chords-db/lib/guitar.json` — raw guitar dataset
-- `third-party/chords-db/lib/piano.json` — raw piano dataset
-- `third-party/chords-db/lib/ukulele.json` — raw ukulele dataset
-- `third-party/chords-db/lib/instruments.json` — instrument/tuning metadata
-- `third-party/chords-db/src/db/` — TypeScript schema used to generate the JSON
-- `third-party/chords-db/readme.md` — format documentation
+**Files consulted** — from the chords-db repository, imported once; the source
+is no longer vendored here (it is still upstream at the link above):
+- `lib/guitar.json` — raw guitar dataset
+- `lib/piano.json` — raw piano dataset
+- `lib/ukulele.json` — raw ukulele dataset
+- `lib/instruments.json` — instrument/tuning metadata
+- `src/db/` — TypeScript schema used to generate the JSON
+- `lib/readme.md` — format documentation
 
-**Excerpt** (`third-party/chords-db/lib/guitar.json`, schema):
+**Excerpt** (chords-db `lib/guitar.json`, schema):
 ```json
 {"main":{"strings":6,"fretsOnChord":4,"name":"guitar"},
  "tunings":{"standard":["E2","A2","D3","G3","B3","E4"]},
@@ -547,16 +565,18 @@ each was adapted** into this codebase. Every submodule lives under
 ```
 
 **How it was adapted**
-- `scripts/process_chords.js` reads these three JSON files and writes the flat,
-  app-ready `shared/data/{guitar,piano,ukulele}_chords.json` consumed by
-  `shared/engine/chord_engine.ts`.
+- `scripts/process_chords.js` imported these three JSON files and wrote the
+  flat, app-ready `shared/data/{guitar,piano,ukulele}_chords.json` consumed by
+  `shared/engine/chord_engine.ts`. The source repository was then removed from
+  `third-party/`; the bundled datasets are the complete processed copy
+  (828/3,283 guitar, 528/528 piano, 552/2,114 ukulele chords/positions).
 - The position shape (`frets` / `fingers` / `baseFret` / `barres` / `midi`) maps
   directly onto the `ChordPosition` type in `shared/types.ts`.
 - Keys are normalized (e.g. `"Csharp"` → `"C#"`) and enharmonic fallback
   (`C#` ↔ `Db`, `F#` ↔ `Gb`) is applied — see `resolveKey()` in
   `shared/engine/chord_engine.ts`. (The ukulele set omits `C#`/`F#`; it uses
   `Db`/`Gb`.)
-- This is the **only** submodule whose data is redistributed in the app.
+- This is the **only** third-party project whose data is redistributed in the app.
 
 ---
 
@@ -1227,7 +1247,11 @@ npx react-native run-android
 ```bash
 mkdir -p third-party
 
-git submodule add https://github.com/tombatossals/chords-db.git third-party/chords-db
+# chords-db is no longer a submodule — its datasets already live in shared/data/.
+# Only if you ever need to regenerate them:
+#   git clone https://github.com/tombatossals/chords-db.git third-party/chords-db
+#   npm run process:chords
+
 git submodule add https://github.com/szaza/guitar-chords-db-json.git third-party/guitar-chords-db-json
 git submodule add https://github.com/gciruelos/musthe.git third-party/musthe
 git submodule add https://github.com/openmusictheory/openmusictheory.github.io.git third-party/openmusictheory

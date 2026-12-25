@@ -2051,4 +2051,46 @@ LICENSE, package*.json.
 
 ---
 
+## 47. Eliminado el submódulo chords-db + gran agradecimiento a David Rubert (25 dic 2026)
+
+Tras la auditoría (§46), el propietario pidió eliminar el repo, quitar el
+submódulo, actualizar el README y dar un gran agradecimiento al autor.
+
+- **Submódulo**: `git submodule deinit -f third-party/chords-db` →
+  `git rm -f third-party/chords-db` → `rm -rf .git/modules/third-party/chords-db`.
+  `.gitmodules` ya no lo incluye; quedan los otros 6 submódulos. La carpeta
+  `third-party/chords-db/` ya no existe.
+- **README**:
+  - Tabla de fuentes: chords-db dice ahora «imported (once) … the source repo
+    is **no longer vendored**».
+  - Caveat de enarmónicos: `shared/data/ukulele_chords.json` (importado de
+    chords-db), sin rutas a `third-party/`.
+  - Regeneración: «The `chords-db` repository is no longer vendored… clone the
+    source into `third-party/chords-db` and run `npm run process:chords`».
+  - Sección «🙏 A huge thank-you to David Rubert» (al principio de Third-party
+    attributions): destaca que todo diagrama sale de sus datasets (828/3,283
+    guitarra, 528/528 piano, 552/2,114 ukelele = 5,925 posiciones) y agradece en
+    inglés y español («Gracias, David — sin tu trabajo, Strings of Heaven no
+    habría sido posible.»).
+  - «Files consulted» ya no apunta a rutas locales del repo; «How it was
+    adapted» indica que el repo se quitó tras importar los datos.
+  - Instrucciones de setup: se quita el `git submodule add` de chords-db y se
+    deja un comentario con el clone manual para regenerar.
+- **`scripts/process_chords.js`**: si falta `third-party/chords-db/lib/*.json`
+  imprime los archivos que faltan y el comando exacto
+  (`git clone https://github.com/tombatossals/chords-db.git third-party/chords-db`)
+  y sale con código 1.
+- **`shared/engine/chord_engine.ts`**: comentario actualizado (importado de
+  chords-db con `scripts/process_chords.js`).
+- **`ROADMAP.md`**: nota en la línea del submódulo (importado y eliminado; no
+  re-añadir salvo para regenerar).
+- **`AGENT-HANDOFF.md`** §46 queda como historial de la auditoría.
+- Datos: no cambia ningún `shared/data/*` (la auditoría ya los dejó completos:
+  guitar 828/3283, piano 528/528, ukelele 552/2114).
+- Pendiente: el pie de la web sigue con «Datos de acordes de chords-db (MIT)» y
+  el enlace a GitHub (texto pedido expresamente por el dueño). Si quiere una
+  línea de agradecimiento también en la web, se añade.
+
+---
+
 **Estado: LISTO PARA CONTINUAR** ✅

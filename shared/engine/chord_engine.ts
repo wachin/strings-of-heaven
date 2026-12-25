@@ -2,7 +2,8 @@
  * Chord engine — lookup and diagram positions from the processed JSON data.
  *
  * Implements ROADMAP task T1.3. All data comes from shared/data/
- * (generated from third-party/chords-db by scripts/process_chords.js).
+ * (imported from chords-db — https://github.com/tombatossals/chords-db —
+ * with scripts/process_chords.js).
  * No external API is used (ROADMAP section 8, note 4).
  */
 
