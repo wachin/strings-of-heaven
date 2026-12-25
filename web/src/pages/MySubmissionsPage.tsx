@@ -107,7 +107,7 @@ export function MySubmissionsPage() {
       {!error && submissions.length === 0 && (
         <div className="rounded-xl border border-dashed border-slate-300 p-10 text-center dark:border-slate-700">
           <p className="text-slate-500 dark:text-slate-400">{t('submissions.nothingSent')}</p>
-          <p className="mt-2 text-sm text-slate-400 dark:text-slate-500">
+          <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
             {t('submissions.hint')}
           </p>
         </div>

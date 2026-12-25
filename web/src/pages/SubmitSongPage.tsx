@@ -73,7 +73,7 @@ function BodyPreview({ body }: { body: string }) {
   const { t } = useI18n();
   if (!body.trim()) {
     return (
-      <p className="py-6 text-center text-sm text-slate-400 dark:text-slate-500">
+      <p className="py-6 text-center text-sm text-slate-500 dark:text-slate-400">
         {t('submit.previewEmpty')}
       </p>
     );

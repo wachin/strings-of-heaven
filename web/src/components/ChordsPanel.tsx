@@ -97,11 +97,11 @@ export function ChordsPanel({ body, instrument, onInstrumentChange }: ChordsPane
       </div>
 
       {!ready ? (
-        <p className="py-6 text-center text-sm text-slate-400 dark:text-slate-500">
+        <p className="py-6 text-center text-sm text-slate-500 dark:text-slate-400">
           {t('panel.loading')}
         </p>
       ) : chords.length === 0 ? (
-        <p className="py-6 text-center text-sm text-slate-400 dark:text-slate-500">
+        <p className="py-6 text-center text-sm text-slate-500 dark:text-slate-400">
           {t('panel.noChords')}
         </p>
       ) : (

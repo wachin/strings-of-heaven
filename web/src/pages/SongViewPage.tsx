@@ -24,8 +24,9 @@ import { ChordsPanel } from '../components/ChordsPanel';
 
 function MetaChip({ label, value }: { label: string; value: string }) {
   return (
-    <span className="rounded bg-slate-100 px-2 py-0.5 text-xs text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-      <span className="text-slate-400 dark:text-slate-500">{label}:</span> {value}
+    <span className="inline-flex items-baseline gap-1 rounded bg-slate-100 px-2 py-0.5 text-xs dark:bg-slate-800">
+      <span className="text-slate-600 dark:text-slate-300">{label}:</span>
+      <span className="font-medium text-slate-900 dark:text-slate-50">{value}</span>
     </span>
   );
 }
@@ -171,7 +172,7 @@ export function SongViewPage() {
         <span className="rounded bg-indigo-100 px-2 py-0.5 text-xs font-medium text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300">
           {t(`type.${song.type}` as MessageKey)}
         </span>
-        <span className="rounded bg-slate-100 px-2 py-0.5 text-xs text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+        <span className="rounded bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-200">
           {t(`difficulty.${song.difficulty}` as MessageKey)}
         </span>
         {song.key && <MetaChip label={t('song.key')} value={song.key} />}
@@ -210,7 +211,7 @@ export function SongViewPage() {
         </div>
       </div>
 
-      <p className="text-xs text-slate-400 dark:text-slate-500">
+      <p className="text-xs text-slate-500 dark:text-slate-400">
         {t('song.lastEdited', { date: new Date(song.updatedAt).toLocaleString() })}
       </p>
     </section>

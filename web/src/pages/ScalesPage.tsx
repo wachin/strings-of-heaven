@@ -30,7 +30,7 @@ export function ScalesPage() {
   const chordLink = (chord: HarmonizedChord) => {
     const suffix = CANONICAL_TO_SUFFIX[chord.chordType];
     if (!suffix || !chordExists(chord.root, suffix, instrument)) {
-      return <span className="text-slate-400 dark:text-slate-500">{chord.displayName}</span>;
+      return <span className="text-slate-500 dark:text-slate-400">{chord.displayName}</span>;
     }
     return (
       <Link

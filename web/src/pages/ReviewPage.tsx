@@ -191,7 +191,7 @@ export function ReviewPage() {
                   <p className="text-sm text-slate-600 dark:text-slate-300">
                     {submission.payload.artist}
                   </p>
-                  <p className="mt-1 text-xs text-slate-400 dark:text-slate-500">
+                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
                     {t('review.sentAt', { date: new Date(submission.createdAt).toLocaleString() })}
                   </p>
                 </div>
@@ -273,7 +273,7 @@ export function ReviewPage() {
                   <span className="text-slate-500 dark:text-slate-400">
                     — {submission.payload.artist}
                   </span>
-                  <span className="text-xs text-slate-400 dark:text-slate-500">
+                  <span className="text-xs text-slate-500 dark:text-slate-400">
                     {t(`submissions.kind.${submission.kind}` as const)}
                   </span>
                 </div>

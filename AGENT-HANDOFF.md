@@ -1784,4 +1784,26 @@ laterales**, para que los 4 acordes por fila se vean más grandes.
 
 ---
 
+## 37. Contraste de las etiquetas de metadatos (25 dic 2026)
+
+El propietario reportó que «Tono:», «Cejilla:», «Compás:», «Afinación:» y
+«Versión:» casi no se veían (en oscuro sobre fondo `slate-800`). Causa:
+`MetaChip` usaba `text-slate-400 dark:text-slate-500` para la etiqueta → ratio
+~2:1.
+
+- **`SongViewPage.MetaChip`**: ahora la etiqueta es `text-slate-600
+  dark:text-slate-300` y el valor `font-medium text-slate-900
+  dark:text-slate-50`, con `inline-flex items-baseline gap-1`. En claro queda
+  casi negro (como UG).
+- El chip de dificultad sube a `text-slate-700 dark:text-slate-200 font-medium`.
+- Se reemplazó en toda la web el par flojo `text-slate-400 dark:text-slate-500`
+  por `text-slate-500 dark:text-slate-400` (10 usos: ChordsPanel, SubmitSong,
+  MySubmissions, Scales, Explore, Review, SongView).
+- Contraste medido en Chrome (chip «Tono: E»):
+  - oscuro: etiqueta **9,85:1**, valor **13,98:1** (antes ~2:1);
+  - claro: etiqueta **6,92:1**, valor **16,3:1**.
+- Sin tests nuevos (colores); 150 jest + 91 vitest, tsc y build OK.
+
+---
+
 **Estado: LISTO PARA CONTINUAR** ✅

@@ -146,10 +146,10 @@ export function ExplorePage() {
           <p className="text-slate-500 dark:text-slate-400">
             {t('explore.noMatch', { query: query.trim(), instrument: instrumentLabel })}
           </p>
-          <p className="mt-2 text-sm text-slate-400 dark:text-slate-500">
+          <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
             {t('explore.tryExamples')}
           </p>
-          <p className="mt-1 text-sm text-slate-400 dark:text-slate-500">
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
             {t('explore.notEveryChord', { instrument: instrumentLabel })}
           </p>
           <button
