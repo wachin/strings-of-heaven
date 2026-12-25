@@ -1966,4 +1966,21 @@ en ambos idiomas y como en Ultimate Guitar.
 
 ---
 
+## 44. Números de dedos más grandes en los diagramas (25 dic 2026)
+
+Comparando con Ultimate Guitar, el propietario señaló que las cifras de los
+dedos dentro de los puntos del diagrama se veían pequeñas y no aprovechaban el
+círculo.
+
+- **`GuitarChordDiagram.tsx`**: la cifra del dedo pasa de `fontSize={10}` con
+  `font-medium` a **`fontSize={14}` con `font-semibold`** (el círculo sigue en
+  `r={9}`). La altura de la cifra queda ~9,8 sobre un diámetro de 18 (~54 %),
+  como en UG. Aplica al panel, popover, página del acorde, miniaturas y
+  ukelele (mismo componente).
+- Verificado en Chrome con captura de Explore (guitarra, tema claro): las
+  cifras 1–4 llenan los círculos. Sin tests nuevos (solo fuente);
+  **153 jest + 99 vitest**, tsc y build OK.
+
+---
+
 **Estado: LISTO PARA CONTINUAR** ✅

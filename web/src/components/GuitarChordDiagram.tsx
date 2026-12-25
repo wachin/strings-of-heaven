@@ -156,10 +156,10 @@ export function GuitarChordDiagram({
             <text
               x={layout.stringX(d.s)}
               y={layout.dotY(d.rel)}
-              fontSize={10}
+              fontSize={14}
               textAnchor="middle"
               dominantBaseline="central"
-              className="fill-white font-medium"
+              className="fill-white font-semibold"
             >
               {fingers[d.s]}
             </text>
