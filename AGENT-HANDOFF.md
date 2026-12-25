@@ -1742,4 +1742,27 @@ Sin tests nuevos (cambio de clases); 150 jest + 91 vitest, tsc y build OK.
 
 ---
 
+## 35. Escritorio: canción a todo el ancho y panel más grande (25 dic 2026)
+
+El propietario pidió que en escritorio la página de la canción aproveche todo el
+ancho (desperdiciaba ~140 px a cada lado por el `max-w-5xl` centrado) y que el
+panel de acordes crezca para que los diagramas se vean más grandes.
+
+- **`App.tsx`**: si la ruta empieza por `/song/`, el contenedor de `<main>`, del
+  encabezado y del pie usa `max-w-none` (todo el ancho, con `px-4`); el resto de
+  páginas siguen centradas en `max-w-5xl`. Se calcula una vez:
+  `isSongView` → `containerWidth = isSongView ? 'max-w-none' : 'max-w-5xl'`.
+- **`SongViewPage.tsx`**: la columna del panel pasa de `420px` fijos a
+  `clamp(460px, 36vw, 600px)`.
+- Medido en Chrome:
+  - 1280 px: panel 420 → **461**; celda 91 → 101; diagrama 72 → 83; panel pegado
+    al borde (right 1249 de 1265 útiles).
+  - 1440 px: panel 518; 1920 px: panel 600.
+  - Móvil 390: sin cambios (panel 358, celda 75).
+  - Otras páginas (`/songs` a 1280): siguen centradas (`mainLeft 121`,
+    `mainWidth 1024`).
+- Sin tests nuevos (clases); 150 jest + 91 vitest, tsc y build OK.
+
+---
+
 **Estado: LISTO PARA CONTINUAR** ✅

@@ -134,6 +134,10 @@ export default function App() {
 
   const appBase = import.meta.env.BASE_URL;
   const themeLabel = theme === 'dark' ? t('nav.switchToLight') : t('nav.switchToDark');
+  // The song view stretches to the window edges so the chords panel gets all
+  // the room it can; every other page keeps the centred max-w-5xl width.
+  const isSongView = location.pathname.startsWith('/song/');
+  const containerWidth = isSongView ? 'max-w-none' : 'max-w-5xl';
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark');
@@ -177,7 +181,7 @@ export default function App() {
         <div className="h-full w-1/3 animate-[loading-bar_1.1s_ease-in-out_infinite] bg-indigo-500 dark:bg-indigo-400" />
       </div>
       <header className="sticky top-0 z-10 border-b border-slate-200 bg-slate-50/90 backdrop-blur dark:border-slate-800 dark:bg-slate-950/90">
-        <div className="mx-auto flex max-w-5xl items-center gap-2 px-4 py-2.5">
+        <div className={`mx-auto flex items-center gap-2 px-4 py-2.5 ${containerWidth}`}>
           {/* Brand: favicon on phones, icon + name on desktop */}
           <NavLink to="/" className="flex shrink-0 items-center gap-2" aria-label="Strings of Heaven">
             <img
@@ -303,7 +307,7 @@ export default function App() {
         )}
       </header>
 
-      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6">
+      <main className={`mx-auto w-full flex-1 px-4 py-6 ${containerWidth}`}>
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/chords" element={<ChordsPage />} />
@@ -322,7 +326,7 @@ export default function App() {
       </main>
 
       <footer className="border-t border-slate-200 bg-white/60 dark:border-slate-800 dark:bg-slate-950">
-        <div className="mx-auto grid max-w-5xl gap-8 px-4 py-8 sm:grid-cols-2">
+        <div className={`mx-auto grid gap-8 px-4 py-8 sm:grid-cols-2 ${containerWidth}`}>
           <div>
             <p className="text-lg font-bold">Strings of Heaven</p>
             <p className="mt-2 max-w-xs text-sm text-slate-600 dark:text-slate-400">
@@ -360,7 +364,7 @@ export default function App() {
         </div>
 
         <div className="border-t border-slate-200 dark:border-slate-800">
-          <div className="mx-auto max-w-5xl px-4 py-4 text-sm text-slate-500 dark:text-slate-400">
+          <div className={`mx-auto px-4 py-4 text-sm text-slate-500 dark:text-slate-400 ${containerWidth}`}>
             {t('footer.license')}
           </div>
         </div>

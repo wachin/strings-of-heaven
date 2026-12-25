@@ -197,7 +197,7 @@ export function SongViewPage() {
           edge (no card frame, no side margins) so the lyrics use the full
           width, like chord sites. Desktop: body on the left, sticky panel on
           the right. */}
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_420px] lg:items-start">
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_clamp(460px,36vw,600px)] lg:items-start">
         <div className="order-1 min-w-0 lg:order-2 lg:sticky lg:top-20">
           <ChordsPanel
             body={song.body}
