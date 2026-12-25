@@ -24,8 +24,8 @@ import { ChordsPanel } from '../components/ChordsPanel';
 
 function MetaChip({ label, value }: { label: string; value: string }) {
   return (
-    <span className="inline-flex items-baseline gap-1 rounded bg-slate-100 px-2 py-0.5 text-xs dark:bg-slate-800">
-      <span className="text-slate-600 dark:text-slate-300">{label}:</span>
+    <span className="rounded bg-slate-100 px-2 py-0.5 text-xs dark:bg-slate-800">
+      <span className="text-slate-600 dark:text-slate-300">{label}:</span>{' '}
       <span className="font-medium text-slate-900 dark:text-slate-50">{value}</span>
     </span>
   );
