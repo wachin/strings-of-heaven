@@ -166,7 +166,7 @@ describe('ExplorePage — searching another note', () => {
 
     await user.type(search(), 'F#maj7');
 
-    expect(screen.getByRole('button', { name: 'F#' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', { name: 'F# / Gb' })).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByRole('button', { name: 'C' })).toHaveAttribute('aria-pressed', 'false');
     expect(screen.getByText('F# Major 7th')).toBeInTheDocument();
   });

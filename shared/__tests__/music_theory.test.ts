@@ -5,6 +5,7 @@ import {
   harmonizeScale,
   intervalComplement,
   getInterval,
+  parseSongBody,
 } from '../engine/music_theory';
 
 describe('Note', () => {
@@ -174,5 +175,24 @@ describe('harmonizeScale', () => {
     expect(result[0][0].degree).toBe(1);
     expect(result[0][0].displayName).toBe('C Major');
     expect(result[6][0].displayName).toBe('B Diminished');
+  });
+});
+
+describe('chord tokens ending in a sharp', () => {
+  // Regression: the trailing \b never matched after "#" (not a word character),
+  // so "A#" was tokenized as "A" and the panel showed the wrong chord.
+  it('keeps the sharp on A# and the other sharps', () => {
+    const line = parseSongBody('     Am         A#      G')[0];
+    expect(line.tokens.map((t) => t.chord)).toEqual(['Am', 'A#', 'G']);
+  });
+
+  it('handles sharps with suffixes and slash chords', () => {
+    const line = parseSongBody('A#m  C#7  D#sus4  F#m7b5  G#/B#')[0];
+    expect(line.tokens.map((t) => t.chord)).toEqual(['A#m', 'C#7', 'D#sus4', 'F#m7b5', 'G#/B#']);
+  });
+
+  it('still ignores lyrics that are not chords', () => {
+    const line = parseSongBody('Asi clama mi alma')[0];
+    expect(line.type).toBe('lyric');
   });
 });

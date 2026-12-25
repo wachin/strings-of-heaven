@@ -8,6 +8,19 @@ interface NoteSelectorProps {
   title?: string;
 }
 
+/**
+ * The enharmonic pairs — A# and Bb are the same key on a piano, and the same
+ * chord in the databases. The button value stays the database key (e.g. "Bb");
+ * only the label shows both spellings.
+ */
+const KEY_LABELS: Record<string, string> = {
+  'C#': 'C# / Db',
+  Eb: 'D# / Eb',
+  'F#': 'F# / Gb',
+  Ab: 'G# / Ab',
+  Bb: 'A# / Bb',
+};
+
 const ACTIVE =
   'rounded-md bg-indigo-600 px-2.5 py-1 text-sm font-semibold text-white dark:bg-indigo-500';
 const IDLE =
@@ -25,7 +38,7 @@ export function NoteSelector({ selected, onSelect, title }: NoteSelectorProps) {
           onClick={() => onSelect(key)}
           className={key === selected ? ACTIVE : IDLE}
         >
-          {key}
+          {KEY_LABELS[key] ?? key}
         </button>
       ))}
     </div>

@@ -348,10 +348,15 @@ export function transposeChordName(
  *   - Slash chords (e.g. G/B, Am/E)
  *   - Compound suffixes (e.g. 7b5, 7#9, add9, m7b5)
  *
+ * The end is a negative lookahead instead of `\b` on purpose: `#` is not a word
+ * character, so a trailing `\b` never matched after it and the regex silently
+ * fell back to the bare letter — "A#" was tokenized as "A". The lookahead says
+ * the token must not be followed by a letter, digit or sharp either.
+ *
  * Exported so callers (chord_engine, tests) can reuse it.
  */
 export const CHORD_TOKEN_REGEX =
-  /\b([A-G][#b]?(?:maj|min|m|dim|aug|sus|add)?[0-9]?(?:b[0-9]|#[0-9])?(?:\/[A-G][#b]?)?)\b/g;
+  /\b([A-G][#b]?(?:maj|min|m|dim|aug|sus|add)?[0-9]?(?:b[0-9]|#[0-9])?(?:\/[A-G][#b]?)?)(?![A-Za-z0-9#])/g;
 
 /**
  * Simpler single-match version (no global flag) used internally for

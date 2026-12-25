@@ -8,7 +8,7 @@ describe('NoteSelector', () => {
   it('renders 12 root note buttons', () => {
     render(<NoteSelector selected="C" onSelect={() => {}} />);
     expect(screen.getAllByRole('button')).toHaveLength(12);
-    expect(screen.getByRole('button', { name: 'C#' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'C# / Db' })).toBeInTheDocument();
   });
 
   it('marks the selected note and dispatches clicks', async () => {
@@ -35,5 +35,21 @@ describe('ChordTypeSelector', () => {
     render(<ChordTypeSelector suffixes={['major', '7']} selected="major" onSelect={onSelect} />);
     await user.click(screen.getByRole('button', { name: '7' }));
     expect(onSelect).toHaveBeenCalledWith('7');
+  });
+});
+describe('NoteSelector — enharmonic spellings', () => {
+  it('shows both spellings on the five black-key roots', () => {
+    render(<NoteSelector selected="C" onSelect={() => {}} />);
+    for (const label of ['C# / Db', 'D# / Eb', 'F# / Gb', 'G# / Ab', 'A# / Bb']) {
+      expect(screen.getByRole('button', { name: label })).toBeInTheDocument();
+    }
+  });
+
+  it('still selects the database key when clicking an enharmonic label', async () => {
+    const user = userEvent.setup();
+    const onSelect = vi.fn();
+    render(<NoteSelector selected="C" onSelect={onSelect} />);
+    await user.click(screen.getByRole('button', { name: 'A# / Bb' }));
+    expect(onSelect).toHaveBeenCalledWith('Bb');
   });
 });

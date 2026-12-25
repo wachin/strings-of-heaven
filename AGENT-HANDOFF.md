@@ -1806,4 +1806,40 @@ El propietario reportó que «Tono:», «Cejilla:», «Compás:», «Afinación:
 
 ---
 
+## 38. Enarmónicos: A# = Bb en las canciones y en Explore (25 dic 2026)
+
+Pedido: la canción `/song/canta-al-senor-c-con-arreglos-vertical` usa «A#» pero
+ese acorde no aparecía. A# y Bb son el mismo acorde (también C#/Db, D#/Eb,
+F#/Gb, G#/Ab). Los botones de nota de Explore deberían mostrar los dos nombres.
+
+**Causa raíz** (el motor ya tenía la tabla `ENHARMONIC: A# → Bb`, por eso
+«Bb» funcionaba y «A#» no): `CHORD_TOKEN_REGEX` en
+`shared/engine/music_theory.ts` terminaba en `\b` y `#` no es un carácter de
+palabra, así que el límite no existía y la regex retrocedía a la letra sola →
+«A#» se tokenizaba como «A». Probado: `resolveChordsFromBody('Am  A#  Bb')`
+devolvía `Am, A (mayor), Bb`; la canción mostraba Am G F C A (en vez de A#).
+
+**Arreglo**:
+
+- `music_theory.ts`: el final de `CHORD_TOKEN_REGEX` ahora es
+  `(?![A-Za-z0-9#])` (negative lookahead) en vez de `\b`. Acepta A#, C#, D#,
+  F#, G# y con sufijos (`A#m`, `C#7`, `D#sus4`, `F#m7b5`, `G#/B#`). Probado en
+  guitar/ukelele/piano: todos `getChord(...)` ✓; la canción muestra `Am G F C A#`.
+  El diagrama se resuelve por `resolveKey` (A# → Bb); el panel conserva la
+  grafía de la canción.
+- `NoteSelector.tsx`: `KEY_LABELS` muestra el par en los cinco pares:
+  `C# / Db`, `D# / Eb`, `F# / Gb`, `G# / Ab`, `A# / Bb` (el valor interno sigue
+  siendo la clave de la base: `C#`, `Eb`, `F#`, `Ab`, `Bb`). Probado en Chrome:
+  clic en «A# / Bb» → `onSelect('Bb')`.
+- Tests: 3 nuevos en `shared/__tests__/music_theory.test.ts` (tokenizado de
+  A#, sufijos y slash, y que una letra no se tome por acorde); 2 nuevos en
+  `selectors.test.tsx`; actualizados dos selectores por nombre de botón
+  (`C# / Db`, `F# / Gb`). **153 jest + 93 vitest**.
+- Verificado en Chrome: Explore muestra los 12 botones con los pares; buscar
+  «A#» → «1 acorde para Bb» (/chord/Bb/major), «A#m» → Bb menor, «Db» → C#;
+  la canción ya lista A# (hover → diagrama «La# Mayor … frets x13331»);
+  `/chord/A%23/major` y `/chord/Bb/major` muestran el mismo diagrama.
+
+---
+
 **Estado: LISTO PARA CONTINUAR** ✅
