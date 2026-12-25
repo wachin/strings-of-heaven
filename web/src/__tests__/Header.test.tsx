@@ -93,9 +93,14 @@ describe('Footer credit', () => {
     expect(link).toHaveAttribute('target', '_blank');
     expect(link).toHaveAttribute('rel', 'noopener noreferrer');
 
+    const repo = screen.getByRole('link', { name: 'Source code on GitHub' });
+    expect(repo).toHaveAttribute('href', 'https://github.com/wachin/strings-of-heaven');
+    expect(repo).toHaveAttribute('target', '_blank');
+    expect(repo).toHaveAttribute('rel', 'noopener noreferrer');
+
     const bar = link.parentElement;
     expect(bar?.textContent?.replace(/\s+/g, ' ').trim()).toBe(
-      '© 2027 Washington Indacochea Delgado · GPL-3.0 · Chord data from chords-db (MIT)',
+      '© 2027 Washington Indacochea Delgado · GPL-3.0 · Chord data from chords-db (MIT) · Source code on GitHub',
     );
   });
 });

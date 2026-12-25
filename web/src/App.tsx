@@ -376,7 +376,15 @@ export default function App() {
             >
               chords-db
             </a>{' '}
-            (MIT)
+            (MIT) ·{' '}
+            <a
+              href="https://github.com/wachin/strings-of-heaven"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-indigo-700 underline-offset-2 hover:underline dark:text-indigo-300"
+            >
+              {t('footer.source')}
+            </a>
           </div>
         </div>
       </footer>

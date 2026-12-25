@@ -48,6 +48,7 @@ export const en = {
   'footer.theory': 'Theory',
   'footer.copyright': '© 2027 Washington Indacochea Delgado · GPL-3.0 ·',
   'footer.chordData': 'Chord data from',
+  'footer.source': 'Source code on GitHub',
   'footer.social': 'Follow me',
   'footer.email': 'Email',
 
@@ -403,6 +404,7 @@ export const es: Record<MessageKey, string> = {
   'footer.theory': 'Teoría',
   'footer.copyright': '© 2027 Washington Indacochea Delgado · GPL-3.0 ·',
   'footer.chordData': 'Acordes de',
+  'footer.source': 'Código en GitHub',
   'footer.social': 'Sígueme',
   'footer.email': 'Correo electrónico',
 

@@ -1983,4 +1983,27 @@ círculo.
 
 ---
 
+## 45. Enlace al repositorio de GitHub (25 dic 2026)
+
+Pedido: poner el enlace `https://github.com/wachin/strings-of-heaven` en algún
+sitio. Se decidió la **barra inferior del pie**, a continuación del crédito
+(junto a la licencia, que es donde suele ir el código fuente de un proyecto
+GPL; visible en todas las páginas y sin tocar la fila de redes, limitada a X,
+Facebook, Instagram, YouTube y correo).
+
+- **`messages.ts`**: clave `footer.source` («Source code on GitHub» /
+  «Código en GitHub»).
+- **`App.tsx`** (barra inferior): tras «(MIT)» → `· ` + enlace con
+  `target="_blank" rel="noopener noreferrer"`, mismo estilo indigo que
+  chords-db. Resultado ES:
+  «© 2027 Washington Indacochea Delgado · GPL-3.0 · Acordes de chords-db (MIT)
+  · Código en GitHub»; EN: «… · Chord data from chords-db (MIT) · Source code
+  on GitHub».
+- **Test**: actualizado el de Footer credit en `Header.test.tsx` (texto nuevo +
+  href/target/rel del enlace al repo). **153 jest + 99 vitest**.
+- Verificado en Chrome ES y EN: texto exacto y
+  `href=https://github.com/wachin/strings-of-heaven`.
+
+---
+
 **Estado: LISTO PARA CONTINUAR** ✅
