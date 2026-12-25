@@ -1,9 +1,13 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { render, screen, waitFor, within } from '@testing-library/react';
+import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { Provider } from 'react-redux';
-import { createAppStore } from '@shared/store';
+import { bumpDataEpoch, createAppStore } from '@shared/store';
+import { setChordDatabases } from '@shared/engine/chord_engine';
+import guitarChords from '@shared/data/guitar_chords.json';
+import pianoChords from '@shared/data/piano_chords.json';
+import ukuleleChords from '@shared/data/ukulele_chords.json';
 import { SongBody } from '../components/SongBody';
 
 const BODY = `[Verse 1]
@@ -148,5 +152,48 @@ describe('SongBody — tapping a chord on a touch screen', () => {
     await user.click(screen.getByRole('link', { name: 'Em' }));
 
     expect(await screen.findByText('chord page')).toBeInTheDocument();
+  });
+});
+
+describe('SongBody — chord databases still loading', () => {
+  it('re-resolves the suffixes when the databases finish loading', () => {
+    // App boot: the chord databases are not loaded when the body first renders.
+    setChordDatabases({
+      guitar: {} as never,
+      piano: {} as never,
+      ukulele: {} as never,
+    });
+    const store = createAppStore();
+    try {
+      render(
+        <Provider store={store}>
+          <MemoryRouter>
+            <SongBody body={'Am   G\nletra'} />
+          </MemoryRouter>
+        </Provider>,
+      );
+      // With no database every suffix falls back to "major" — which is what
+      // left "Am" opening the A major diagram in the body popover.
+      expect(screen.getByRole('link', { name: 'Am' })).toHaveAttribute('href', '/chord/A/major');
+
+      // loadChordDatabases() finishes and dispatches bumpDataEpoch().
+      setChordDatabases({
+        guitar: guitarChords as never,
+        piano: pianoChords as never,
+        ukulele: ukuleleChords as never,
+      });
+      act(() => {
+        store.dispatch(bumpDataEpoch());
+      });
+
+      expect(screen.getByRole('link', { name: 'Am' })).toHaveAttribute('href', '/chord/A/minor');
+      expect(screen.getByRole('link', { name: 'G' })).toHaveAttribute('href', '/chord/G/major');
+    } finally {
+      setChordDatabases({
+        guitar: guitarChords as never,
+        piano: pianoChords as never,
+        ukulele: ukuleleChords as never,
+      });
+    }
   });
 });

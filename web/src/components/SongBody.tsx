@@ -18,7 +18,7 @@ import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { parseSongBody, resolveChordsFromBody } from '@shared/engine/chord_engine';
 import type { ParsedSongLine } from '@shared/engine/chord_engine';
-import { selectInstrument } from '@shared/store';
+import { selectDataEpoch, selectInstrument } from '@shared/store';
 import type { Instrument } from '@shared/types';
 import { useAppSelector } from '../hooks';
 import { useI18n } from '../i18n';
@@ -206,10 +206,18 @@ export function SongBody({ body, className = '', instrument: forcedInstrument }:
   const instrument = forcedInstrument ?? storeInstrument;
 
   // Normalise CRLF so column positions match what the user sees.
+  const dataEpoch = useAppSelector(selectDataEpoch);
   const normalized = useMemo(() => body.replace(/\r\n?/g, '\n'), [body]);
   const lines = useMemo(() => parseSongBody(normalized), [normalized]);
 
-  /** Chord as written ("Em", "G/B") → its diagram URL and resolution. */
+  /**
+   * Chord as written ("Em", "G/B") → its diagram URL and resolution.
+   *
+   * `dataEpoch` is in the dependencies on purpose: the suffix resolution needs
+   * the chord databases, and before they finish loading `findEquivalentSuffix`
+   * falls back to "major" — which would leave every "m"/"7"/"6" pointing at
+   * its major chord for good (the memo never recomputed).
+   */
   const infos = useMemo(() => {
     const map = new Map<string, ChordInfo>();
     for (const { raw, note, suffix } of resolveChordsFromBody(normalized, instrument)) {
@@ -220,7 +228,7 @@ export function SongBody({ body, className = '', instrument: forcedInstrument }:
       });
     }
     return map;
-  }, [normalized, instrument]);
+  }, [normalized, instrument, dataEpoch]);
 
   if (!normalized.trim()) {
     return (

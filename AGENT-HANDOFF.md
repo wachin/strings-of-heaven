@@ -1842,4 +1842,27 @@ devolvía `Am, A (mayor), Bb`; la canción mostraba Am G F C A (en vez de A#).
 
 ---
 
+## 39. El popover del cuerpo abría el acorde en «major» (25 dic 2026)
+
+Reporte: en `/song/grande-y-fuerte-am-omar-oropesa` el panel muestra «Am» bien,
+pero al pasar el cursor por el «Am» del cuerpo aparece el diagrama de **A**.
+
+**Causa**: `findEquivalentSuffix()` cae a `'major'` cuando la base de datos aún
+no está cargada (`getSuffixes` vacío). `SongBody` construía su mapa de acordes
+(`infos`) con un `useMemo` que dependía solo de `[normalized, instrument]`, no
+de `dataEpoch` → se quedaba con la primera resolución (todo en major) para
+siempre. `ChordsPanel` sí incluía `dataEpoch`, por eso el panel estaba bien.
+Comprobado en Chrome antes del arreglo: todos los enlaces del cuerpo
+(`Am → /chord/A/major`, `Em → E/major`, `G6 → G/major`, `E7 → E/major`).
+
+**Arreglo**: `SongBody` lee `selectDataEpoch()` y lo añade a las dependencias
+del `useMemo`. Ahora `Am → /chord/A/minor`, `Em → E/minor`, `G6 → G/6`,
+`E7 → E/7`; hover: «La Menor … frets x02210».
+
+**Test**: nuevo en `SongBody.test.tsx` que vacía las bases, renderiza (enlace
+`/chord/A/major`), vuelve a cargarlas y despacha `bumpDataEpoch()` (el setup de
+vitest las precarga, por eso el bug no se veía). **153 jest + 94 vitest**.
+
+---
+
 **Estado: LISTO PARA CONTINUAR** ✅
