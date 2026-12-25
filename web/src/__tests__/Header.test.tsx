@@ -99,3 +99,26 @@ describe('Footer credit', () => {
     );
   });
 });
+
+describe('Footer social links', () => {
+  it('links to the four profiles and the email address', () => {
+    renderApp();
+
+    const profiles: Record<string, string> = {
+      X: 'https://x.com/wachin_id',
+      Facebook: 'https://www.facebook.com/wachin.id',
+      Instagram: 'https://www.instagram.com/washington_indacochea/',
+      YouTube: 'https://www.youtube.com/@WashingtonIndacocheaDeldago',
+    };
+    for (const [name, href] of Object.entries(profiles)) {
+      const link = screen.getByRole('link', { name });
+      expect(link).toHaveAttribute('href', href);
+      expect(link).toHaveAttribute('target', '_blank');
+      expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+    }
+
+    const email = screen.getByRole('link', { name: 'Email' });
+    expect(email).toHaveAttribute('href', 'mailto:linuxfrontier@proton.me');
+    expect(screen.getByRole('navigation', { name: 'Follow me' })).toBeInTheDocument();
+  });
+});

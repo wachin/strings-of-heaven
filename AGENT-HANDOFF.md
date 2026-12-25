@@ -1909,4 +1909,29 @@ Pedido: que el sitio abra por defecto en **tema claro**.
 
 ---
 
+## 42. Iconos de redes sociales en el pie (25 dic 2026)
+
+Pedido: una fila de iconos como la de la captura de ejemplo (iconos de redes en
+el pie), solo con sus perfiles.
+
+- **`web/src/components/SocialLinks.tsx`** (nuevo): SVG inline rellenos
+  (20×20, `fill=currentColor`) para X, Facebook, Instagram, YouTube y sobre
+  (correo), con `aria-label`/`title` en cada enlace. Los sociales abren en
+  pestaña nueva (`target="_blank" rel="noopener noreferrer"`); el correo es
+  `mailto:linuxfrontier@proton.me`. Color `text-slate-500` con hover
+  `indigo` (oscuro: `slate-400` / `indigo-300`).
+- **`App.tsx`**: `<SocialLinks />` en la columna de la marca del pie, debajo de
+  la frase.
+- **`messages.ts`**: claves nuevas `footer.social` («Follow me» /
+  «Sígueme», aria-label del nav) y `footer.email` («Email» /
+  «Correo electrónico»).
+- Perfiles enlazados: x.com/wachin_id · facebook.com/wachin.id ·
+  instagram.com/washington_indacochea/ ·
+  youtube.com/@WashingtonIndacocheaDeldago · linuxfrontier@proton.me.
+- **Test**: nuevo en `Header.test.tsx` (Footer social links) con los 5 hrefs,
+  target/rel y el nav «Follow me». **153 jest + 96 vitest**.
+- Verificado en Chrome: 5 enlaces, SVG 20×20, capturas en claro y oscuro.
+
+---
+
 **Estado: LISTO PARA CONTINUAR** ✅

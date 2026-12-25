@@ -17,6 +17,7 @@ import { LoginPage } from './pages/LoginPage';
 import { MySubmissionsPage } from './pages/MySubmissionsPage';
 import { ReviewPage } from './pages/ReviewPage';
 import { AuthMenu } from './components/AuthMenu';
+import { SocialLinks } from './components/SocialLinks';
 
 const NAV = [
   { to: '/', key: 'nav.home' },
@@ -332,6 +333,7 @@ export default function App() {
             <p className="mt-2 max-w-xs text-sm text-slate-600 dark:text-slate-400">
               {t('footer.tagline')}
             </p>
+            <SocialLinks />
           </div>
 
           <nav aria-label={t('footer.discover')}>
