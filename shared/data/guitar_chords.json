@@ -1860,7 +1860,7 @@
     {
       "key": "C",
       "suffix": "7/G",
-      "displayName": "C 7/G",
+      "displayName": "C7/G",
       "positions": [
         {
           "frets": [
@@ -5501,7 +5501,7 @@
     {
       "key": "C",
       "suffix": "m9/Bb",
-      "displayName": "C m9/Bb",
+      "displayName": "Cm9/Bb",
       "positions": [
         {
           "frets": [
@@ -5630,7 +5630,7 @@
     {
       "key": "C",
       "suffix": "m9/Eb",
-      "displayName": "C m9/Eb",
+      "displayName": "Cm9/Eb",
       "positions": [
         {
           "frets": [
@@ -5698,7 +5698,7 @@
     {
       "key": "C",
       "suffix": "m/A",
-      "displayName": "C m/A",
+      "displayName": "Cm/A",
       "positions": [
         {
           "frets": [
@@ -5819,7 +5819,7 @@
     {
       "key": "C",
       "suffix": "m/Ab",
-      "displayName": "C m/Ab",
+      "displayName": "Cm/Ab",
       "positions": [
         {
           "frets": [
@@ -5940,7 +5940,7 @@
     {
       "key": "C",
       "suffix": "m/B",
-      "displayName": "C m/B",
+      "displayName": "Cm/B",
       "positions": [
         {
           "frets": [
@@ -6064,7 +6064,7 @@
     {
       "key": "C",
       "suffix": "m/Bb",
-      "displayName": "C m/Bb",
+      "displayName": "Cm/Bb",
       "positions": [
         {
           "frets": [
@@ -6184,7 +6184,7 @@
     {
       "key": "C",
       "suffix": "m/C#",
-      "displayName": "C m/C#",
+      "displayName": "Cm/C#",
       "positions": [
         {
           "frets": [
@@ -6306,7 +6306,7 @@
     {
       "key": "C",
       "suffix": "m/D",
-      "displayName": "C m/D",
+      "displayName": "Cm/D",
       "positions": [
         {
           "frets": [
@@ -6428,7 +6428,7 @@
     {
       "key": "C",
       "suffix": "m/E",
-      "displayName": "C m/E",
+      "displayName": "Cm/E",
       "positions": [
         {
           "frets": [
@@ -6551,7 +6551,7 @@
     {
       "key": "C",
       "suffix": "m/Eb",
-      "displayName": "C m/Eb",
+      "displayName": "Cm/Eb",
       "positions": [
         {
           "frets": [
@@ -6674,7 +6674,7 @@
     {
       "key": "C",
       "suffix": "m/F",
-      "displayName": "C m/F",
+      "displayName": "Cm/F",
       "positions": [
         {
           "frets": [
@@ -6799,7 +6799,7 @@
     {
       "key": "C",
       "suffix": "m/F#",
-      "displayName": "C m/F#",
+      "displayName": "Cm/F#",
       "positions": [
         {
           "frets": [
@@ -6919,7 +6919,7 @@
     {
       "key": "C",
       "suffix": "m/G",
-      "displayName": "C m/G",
+      "displayName": "Cm/G",
       "positions": [
         {
           "frets": [
@@ -7041,7 +7041,7 @@
     {
       "key": "C",
       "suffix": "/A",
-      "displayName": "C /A",
+      "displayName": "C/A",
       "positions": [
         {
           "frets": [
@@ -7158,7 +7158,7 @@
     {
       "key": "C",
       "suffix": "/Ab",
-      "displayName": "C /Ab",
+      "displayName": "C/Ab",
       "positions": [
         {
           "frets": [
@@ -7275,7 +7275,7 @@
     {
       "key": "C",
       "suffix": "/B",
-      "displayName": "C /B",
+      "displayName": "C/B",
       "positions": [
         {
           "frets": [
@@ -7398,7 +7398,7 @@
     {
       "key": "C",
       "suffix": "/Bb",
-      "displayName": "C /Bb",
+      "displayName": "C/Bb",
       "positions": [
         {
           "frets": [
@@ -7521,7 +7521,7 @@
     {
       "key": "C",
       "suffix": "/C#",
-      "displayName": "C /C#",
+      "displayName": "C/C#",
       "positions": [
         {
           "frets": [
@@ -7637,7 +7637,7 @@
     {
       "key": "C",
       "suffix": "/D",
-      "displayName": "C /D",
+      "displayName": "C/D",
       "positions": [
         {
           "frets": [
@@ -7754,7 +7754,7 @@
     {
       "key": "C",
       "suffix": "/E",
-      "displayName": "C /E",
+      "displayName": "C/E",
       "positions": [
         {
           "frets": [
@@ -7869,7 +7869,7 @@
     {
       "key": "C",
       "suffix": "/Eb",
-      "displayName": "C /Eb",
+      "displayName": "C/Eb",
       "positions": [
         {
           "frets": [
@@ -7987,7 +7987,7 @@
     {
       "key": "C",
       "suffix": "/F",
-      "displayName": "C /F",
+      "displayName": "C/F",
       "positions": [
         {
           "frets": [
@@ -8108,7 +8108,7 @@
     {
       "key": "C",
       "suffix": "/F#",
-      "displayName": "C /F#",
+      "displayName": "C/F#",
       "positions": [
         {
           "frets": [
@@ -8225,7 +8225,7 @@
     {
       "key": "C",
       "suffix": "/G",
-      "displayName": "C /G",
+      "displayName": "C/G",
       "positions": [
         {
           "frets": [
@@ -13701,7 +13701,7 @@
     {
       "key": "C#",
       "suffix": "m9/B",
-      "displayName": "Csharp m9/B",
+      "displayName": "Csharpm9/B",
       "positions": [
         {
           "frets": [
@@ -13830,7 +13830,7 @@
     {
       "key": "C#",
       "suffix": "m9/E",
-      "displayName": "Csharp m9/E",
+      "displayName": "Csharpm9/E",
       "positions": [
         {
           "frets": [
@@ -13898,7 +13898,7 @@
     {
       "key": "C#",
       "suffix": "m/A",
-      "displayName": "Csharp m/A",
+      "displayName": "Csharpm/A",
       "positions": [
         {
           "frets": [
@@ -14014,7 +14014,7 @@
     {
       "key": "C#",
       "suffix": "m/Ab",
-      "displayName": "Csharp m/Ab",
+      "displayName": "Csharpm/Ab",
       "positions": [
         {
           "frets": [
@@ -14136,7 +14136,7 @@
     {
       "key": "C#",
       "suffix": "m/B",
-      "displayName": "Csharp m/B",
+      "displayName": "Csharpm/B",
       "positions": [
         {
           "frets": [
@@ -14254,7 +14254,7 @@
     {
       "key": "C#",
       "suffix": "m/Bb",
-      "displayName": "Csharp m/Bb",
+      "displayName": "Csharpm/Bb",
       "positions": [
         {
           "frets": [
@@ -14378,7 +14378,7 @@
     {
       "key": "C#",
       "suffix": "m/C",
-      "displayName": "Csharp m/C",
+      "displayName": "Csharpm/C",
       "positions": [
         {
           "frets": [
@@ -14502,7 +14502,7 @@
     {
       "key": "C#",
       "suffix": "m/D",
-      "displayName": "Csharp m/D",
+      "displayName": "Csharpm/D",
       "positions": [
         {
           "frets": [
@@ -14620,7 +14620,7 @@
     {
       "key": "C#",
       "suffix": "m/E",
-      "displayName": "Csharp m/E",
+      "displayName": "Csharpm/E",
       "positions": [
         {
           "frets": [
@@ -14743,7 +14743,7 @@
     {
       "key": "C#",
       "suffix": "m/Eb",
-      "displayName": "Csharp m/Eb",
+      "displayName": "Csharpm/Eb",
       "positions": [
         {
           "frets": [
@@ -14868,7 +14868,7 @@
     {
       "key": "C#",
       "suffix": "m/F",
-      "displayName": "Csharp m/F",
+      "displayName": "Csharpm/F",
       "positions": [
         {
           "frets": [
@@ -14985,7 +14985,7 @@
     {
       "key": "C#",
       "suffix": "m/F#",
-      "displayName": "Csharp m/F#",
+      "displayName": "Csharpm/F#",
       "positions": [
         {
           "frets": [
@@ -15107,7 +15107,7 @@
     {
       "key": "C#",
       "suffix": "m/G",
-      "displayName": "Csharp m/G",
+      "displayName": "Csharpm/G",
       "positions": [
         {
           "frets": [
@@ -15229,7 +15229,7 @@
     {
       "key": "C#",
       "suffix": "/A",
-      "displayName": "Csharp /A",
+      "displayName": "Csharp/A",
       "positions": [
         {
           "frets": [
@@ -15345,7 +15345,7 @@
     {
       "key": "C#",
       "suffix": "/Ab",
-      "displayName": "Csharp /Ab",
+      "displayName": "Csharp/Ab",
       "positions": [
         {
           "frets": [
@@ -15468,7 +15468,7 @@
     {
       "key": "C#",
       "suffix": "/B",
-      "displayName": "Csharp /B",
+      "displayName": "Csharp/B",
       "positions": [
         {
           "frets": [
@@ -15596,7 +15596,7 @@
     {
       "key": "C#",
       "suffix": "/Bb",
-      "displayName": "Csharp /Bb",
+      "displayName": "Csharp/Bb",
       "positions": [
         {
           "frets": [
@@ -15725,7 +15725,7 @@
     {
       "key": "C#",
       "suffix": "/C",
-      "displayName": "Csharp /C",
+      "displayName": "Csharp/C",
       "positions": [
         {
           "frets": [
@@ -15853,7 +15853,7 @@
     {
       "key": "C#",
       "suffix": "/D",
-      "displayName": "Csharp /D",
+      "displayName": "Csharp/D",
       "positions": [
         {
           "frets": [
@@ -15971,7 +15971,7 @@
     {
       "key": "C#",
       "suffix": "/E",
-      "displayName": "Csharp /E",
+      "displayName": "Csharp/E",
       "positions": [
         {
           "frets": [
@@ -16097,7 +16097,7 @@
     {
       "key": "C#",
       "suffix": "/Eb",
-      "displayName": "Csharp /Eb",
+      "displayName": "Csharp/Eb",
       "positions": [
         {
           "frets": [
@@ -16223,7 +16223,7 @@
     {
       "key": "C#",
       "suffix": "/F",
-      "displayName": "Csharp /F",
+      "displayName": "Csharp/F",
       "positions": [
         {
           "frets": [
@@ -16345,7 +16345,7 @@
     {
       "key": "C#",
       "suffix": "/F#",
-      "displayName": "Csharp /F#",
+      "displayName": "Csharp/F#",
       "positions": [
         {
           "frets": [
@@ -16469,7 +16469,7 @@
     {
       "key": "C#",
       "suffix": "/G",
-      "displayName": "Csharp /G",
+      "displayName": "Csharp/G",
       "positions": [
         {
           "frets": [
@@ -21956,7 +21956,7 @@
     {
       "key": "D",
       "suffix": "m9/C",
-      "displayName": "D m9/C",
+      "displayName": "Dm9/C",
       "positions": [
         {
           "frets": [
@@ -22079,7 +22079,7 @@
     {
       "key": "D",
       "suffix": "m9/F",
-      "displayName": "D m9/F",
+      "displayName": "Dm9/F",
       "positions": [
         {
           "frets": [
@@ -22169,7 +22169,7 @@
     {
       "key": "D",
       "suffix": "m/A",
-      "displayName": "D m/A",
+      "displayName": "Dm/A",
       "positions": [
         {
           "frets": [
@@ -22288,7 +22288,7 @@
     {
       "key": "D",
       "suffix": "m/Ab",
-      "displayName": "D m/Ab",
+      "displayName": "Dm/Ab",
       "positions": [
         {
           "frets": [
@@ -22409,7 +22409,7 @@
     {
       "key": "D",
       "suffix": "m/B",
-      "displayName": "D m/B",
+      "displayName": "Dm/B",
       "positions": [
         {
           "frets": [
@@ -22533,7 +22533,7 @@
     {
       "key": "D",
       "suffix": "m/Bb",
-      "displayName": "D m/Bb",
+      "displayName": "Dm/Bb",
       "positions": [
         {
           "frets": [
@@ -22654,7 +22654,7 @@
     {
       "key": "D",
       "suffix": "m/C",
-      "displayName": "D m/C",
+      "displayName": "Dm/C",
       "positions": [
         {
           "frets": [
@@ -22772,7 +22772,7 @@
     {
       "key": "D",
       "suffix": "m/C#",
-      "displayName": "D m/C#",
+      "displayName": "Dm/C#",
       "positions": [
         {
           "frets": [
@@ -22896,7 +22896,7 @@
     {
       "key": "D",
       "suffix": "m/E",
-      "displayName": "D m/E",
+      "displayName": "Dm/E",
       "positions": [
         {
           "frets": [
@@ -23015,7 +23015,7 @@
     {
       "key": "D",
       "suffix": "m/Eb",
-      "displayName": "D m/Eb",
+      "displayName": "Dm/Eb",
       "positions": [
         {
           "frets": [
@@ -23140,7 +23140,7 @@
     {
       "key": "D",
       "suffix": "m/F",
-      "displayName": "D m/F",
+      "displayName": "Dm/F",
       "positions": [
         {
           "frets": [
@@ -23263,7 +23263,7 @@
     {
       "key": "D",
       "suffix": "m/F#",
-      "displayName": "D m/F#",
+      "displayName": "Dm/F#",
       "positions": [
         {
           "frets": [
@@ -23379,7 +23379,7 @@
     {
       "key": "D",
       "suffix": "m/G",
-      "displayName": "D m/G",
+      "displayName": "Dm/G",
       "positions": [
         {
           "frets": [
@@ -23503,7 +23503,7 @@
     {
       "key": "D",
       "suffix": "/A",
-      "displayName": "D /A",
+      "displayName": "D/A",
       "positions": [
         {
           "frets": [
@@ -23622,7 +23622,7 @@
     {
       "key": "D",
       "suffix": "/Ab",
-      "displayName": "D /Ab",
+      "displayName": "D/Ab",
       "positions": [
         {
           "frets": [
@@ -23745,7 +23745,7 @@
     {
       "key": "D",
       "suffix": "/B",
-      "displayName": "D /B",
+      "displayName": "D/B",
       "positions": [
         {
           "frets": [
@@ -23874,7 +23874,7 @@
     {
       "key": "D",
       "suffix": "/Bb",
-      "displayName": "D /Bb",
+      "displayName": "D/Bb",
       "positions": [
         {
           "frets": [
@@ -23990,7 +23990,7 @@
     {
       "key": "D",
       "suffix": "/C",
-      "displayName": "D /C",
+      "displayName": "D/C",
       "positions": [
         {
           "frets": [
@@ -24118,7 +24118,7 @@
     {
       "key": "D",
       "suffix": "/C#",
-      "displayName": "D /C#",
+      "displayName": "D/C#",
       "positions": [
         {
           "frets": [
@@ -24246,7 +24246,7 @@
     {
       "key": "D",
       "suffix": "/E",
-      "displayName": "D /E",
+      "displayName": "D/E",
       "positions": [
         {
           "frets": [
@@ -24372,7 +24372,7 @@
     {
       "key": "D",
       "suffix": "/Eb",
-      "displayName": "D /Eb",
+      "displayName": "D/Eb",
       "positions": [
         {
           "frets": [
@@ -24491,7 +24491,7 @@
     {
       "key": "D",
       "suffix": "/F",
-      "displayName": "D /F",
+      "displayName": "D/F",
       "positions": [
         {
           "frets": [
@@ -24612,7 +24612,7 @@
     {
       "key": "D",
       "suffix": "/F#",
-      "displayName": "D /F#",
+      "displayName": "D/F#",
       "positions": [
         {
           "frets": [
@@ -24734,7 +24734,7 @@
     {
       "key": "D",
       "suffix": "/G",
-      "displayName": "D /G",
+      "displayName": "D/G",
       "positions": [
         {
           "frets": [
@@ -30278,7 +30278,7 @@
     {
       "key": "Eb",
       "suffix": "m9/C#",
-      "displayName": "Eb m9/C#",
+      "displayName": "Ebm9/C#",
       "positions": [
         {
           "frets": [
@@ -30407,7 +30407,7 @@
     {
       "key": "Eb",
       "suffix": "m9/F#",
-      "displayName": "Eb m9/F#",
+      "displayName": "Ebm9/F#",
       "positions": [
         {
           "frets": [
@@ -30475,7 +30475,7 @@
     {
       "key": "Eb",
       "suffix": "m/A",
-      "displayName": "Eb m/A",
+      "displayName": "Ebm/A",
       "positions": [
         {
           "frets": [
@@ -30589,7 +30589,7 @@
     {
       "key": "Eb",
       "suffix": "m/Ab",
-      "displayName": "Eb m/Ab",
+      "displayName": "Ebm/Ab",
       "positions": [
         {
           "frets": [
@@ -30714,7 +30714,7 @@
     {
       "key": "Eb",
       "suffix": "m/B",
-      "displayName": "Eb m/B",
+      "displayName": "Ebm/B",
       "positions": [
         {
           "frets": [
@@ -30835,7 +30835,7 @@
     {
       "key": "Eb",
       "suffix": "m/Bb",
-      "displayName": "Eb m/Bb",
+      "displayName": "Ebm/Bb",
       "positions": [
         {
           "frets": [
@@ -30957,7 +30957,7 @@
     {
       "key": "Eb",
       "suffix": "m/C",
-      "displayName": "Eb m/C",
+      "displayName": "Ebm/C",
       "positions": [
         {
           "frets": [
@@ -31083,7 +31083,7 @@
     {
       "key": "Eb",
       "suffix": "m/C#",
-      "displayName": "Eb m/C#",
+      "displayName": "Ebm/C#",
       "positions": [
         {
           "frets": [
@@ -31200,7 +31200,7 @@
     {
       "key": "Eb",
       "suffix": "m/D",
-      "displayName": "Eb m/D",
+      "displayName": "Ebm/D",
       "positions": [
         {
           "frets": [
@@ -31320,7 +31320,7 @@
     {
       "key": "Eb",
       "suffix": "m/E",
-      "displayName": "Eb m/E",
+      "displayName": "Ebm/E",
       "positions": [
         {
           "frets": [
@@ -31446,7 +31446,7 @@
     {
       "key": "Eb",
       "suffix": "m/F",
-      "displayName": "Eb m/F",
+      "displayName": "Ebm/F",
       "positions": [
         {
           "frets": [
@@ -31571,7 +31571,7 @@
     {
       "key": "Eb",
       "suffix": "m/F#",
-      "displayName": "Eb m/F#",
+      "displayName": "Ebm/F#",
       "positions": [
         {
           "frets": [
@@ -31694,7 +31694,7 @@
     {
       "key": "Eb",
       "suffix": "m/G",
-      "displayName": "Eb m/G",
+      "displayName": "Ebm/G",
       "positions": [
         {
           "frets": [
@@ -31811,7 +31811,7 @@
     {
       "key": "Eb",
       "suffix": "/A",
-      "displayName": "Eb /A",
+      "displayName": "Eb/A",
       "positions": [
         {
           "frets": [
@@ -31928,7 +31928,7 @@
     {
       "key": "Eb",
       "suffix": "/Ab",
-      "displayName": "Eb /Ab",
+      "displayName": "Eb/Ab",
       "positions": [
         {
           "frets": [
@@ -32052,7 +32052,7 @@
     {
       "key": "Eb",
       "suffix": "/B",
-      "displayName": "Eb /B",
+      "displayName": "Eb/B",
       "positions": [
         {
           "frets": [
@@ -32167,7 +32167,7 @@
     {
       "key": "Eb",
       "suffix": "/Bb",
-      "displayName": "Eb /Bb",
+      "displayName": "Eb/Bb",
       "positions": [
         {
           "frets": [
@@ -32290,7 +32290,7 @@
     {
       "key": "Eb",
       "suffix": "/C",
-      "displayName": "Eb /C",
+      "displayName": "Eb/C",
       "positions": [
         {
           "frets": [
@@ -32419,7 +32419,7 @@
     {
       "key": "Eb",
       "suffix": "/C#",
-      "displayName": "Eb /C#",
+      "displayName": "Eb/C#",
       "positions": [
         {
           "frets": [
@@ -32547,7 +32547,7 @@
     {
       "key": "Eb",
       "suffix": "/D",
-      "displayName": "Eb /D",
+      "displayName": "Eb/D",
       "positions": [
         {
           "frets": [
@@ -32669,7 +32669,7 @@
     {
       "key": "Eb",
       "suffix": "/E",
-      "displayName": "Eb /E",
+      "displayName": "Eb/E",
       "positions": [
         {
           "frets": [
@@ -32792,7 +32792,7 @@
     {
       "key": "Eb",
       "suffix": "/F",
-      "displayName": "Eb /F",
+      "displayName": "Eb/F",
       "positions": [
         {
           "frets": [
@@ -32918,7 +32918,7 @@
     {
       "key": "Eb",
       "suffix": "/F#",
-      "displayName": "Eb /F#",
+      "displayName": "Eb/F#",
       "positions": [
         {
           "frets": [
@@ -33039,7 +33039,7 @@
     {
       "key": "Eb",
       "suffix": "/G",
-      "displayName": "Eb /G",
+      "displayName": "Eb/G",
       "positions": [
         {
           "frets": [
@@ -38695,7 +38695,7 @@
     {
       "key": "E",
       "suffix": "m9/D",
-      "displayName": "E m9/D",
+      "displayName": "Em9/D",
       "positions": [
         {
           "frets": [
@@ -38824,7 +38824,7 @@
     {
       "key": "E",
       "suffix": "m9/G",
-      "displayName": "E m9/G",
+      "displayName": "Em9/G",
       "positions": [
         {
           "frets": [
@@ -38919,7 +38919,7 @@
     {
       "key": "E",
       "suffix": "m/A",
-      "displayName": "E m/A",
+      "displayName": "Em/A",
       "positions": [
         {
           "frets": [
@@ -39034,7 +39034,7 @@
     {
       "key": "E",
       "suffix": "m/Ab",
-      "displayName": "E m/Ab",
+      "displayName": "Em/Ab",
       "positions": [
         {
           "frets": [
@@ -39149,7 +39149,7 @@
     {
       "key": "E",
       "suffix": "m/B",
-      "displayName": "E m/B",
+      "displayName": "Em/B",
       "positions": [
         {
           "frets": [
@@ -39267,7 +39267,7 @@
     {
       "key": "E",
       "suffix": "m/Bb",
-      "displayName": "E m/Bb",
+      "displayName": "Em/Bb",
       "positions": [
         {
           "frets": [
@@ -39381,7 +39381,7 @@
     {
       "key": "E",
       "suffix": "m/C",
-      "displayName": "E m/C",
+      "displayName": "Em/C",
       "positions": [
         {
           "frets": [
@@ -39499,7 +39499,7 @@
     {
       "key": "E",
       "suffix": "m/C#",
-      "displayName": "E m/C#",
+      "displayName": "Em/C#",
       "positions": [
         {
           "frets": [
@@ -39618,7 +39618,7 @@
     {
       "key": "E",
       "suffix": "m/D",
-      "displayName": "E m/D",
+      "displayName": "Em/D",
       "positions": [
         {
           "frets": [
@@ -39729,7 +39729,7 @@
     {
       "key": "E",
       "suffix": "m/Eb",
-      "displayName": "E m/Eb",
+      "displayName": "Em/Eb",
       "positions": [
         {
           "frets": [
@@ -39849,7 +39849,7 @@
     {
       "key": "E",
       "suffix": "m/F",
-      "displayName": "E m/F",
+      "displayName": "Em/F",
       "positions": [
         {
           "frets": [
@@ -39967,7 +39967,7 @@
     {
       "key": "E",
       "suffix": "m/F#",
-      "displayName": "E m/F#",
+      "displayName": "Em/F#",
       "positions": [
         {
           "frets": [
@@ -40087,7 +40087,7 @@
     {
       "key": "E",
       "suffix": "m/G",
-      "displayName": "E m/G",
+      "displayName": "Em/G",
       "positions": [
         {
           "frets": [
@@ -40204,7 +40204,7 @@
     {
       "key": "E",
       "suffix": "/A",
-      "displayName": "E /A",
+      "displayName": "E/A",
       "positions": [
         {
           "frets": [
@@ -40319,7 +40319,7 @@
     {
       "key": "E",
       "suffix": "/Ab",
-      "displayName": "E /Ab",
+      "displayName": "E/Ab",
       "positions": [
         {
           "frets": [
@@ -40441,7 +40441,7 @@
     {
       "key": "E",
       "suffix": "/B",
-      "displayName": "E /B",
+      "displayName": "E/B",
       "positions": [
         {
           "frets": [
@@ -40562,7 +40562,7 @@
     {
       "key": "E",
       "suffix": "/Bb",
-      "displayName": "E /Bb",
+      "displayName": "E/Bb",
       "positions": [
         {
           "frets": [
@@ -40677,7 +40677,7 @@
     {
       "key": "E",
       "suffix": "/C",
-      "displayName": "E /C",
+      "displayName": "E/C",
       "positions": [
         {
           "frets": [
@@ -40791,7 +40791,7 @@
     {
       "key": "E",
       "suffix": "/C#",
-      "displayName": "E /C#",
+      "displayName": "E/C#",
       "positions": [
         {
           "frets": [
@@ -40916,7 +40916,7 @@
     {
       "key": "E",
       "suffix": "/D",
-      "displayName": "E /D",
+      "displayName": "E/D",
       "positions": [
         {
           "frets": [
@@ -41033,7 +41033,7 @@
     {
       "key": "E",
       "suffix": "/Eb",
-      "displayName": "E /Eb",
+      "displayName": "E/Eb",
       "positions": [
         {
           "frets": [
@@ -41158,7 +41158,7 @@
     {
       "key": "E",
       "suffix": "/F",
-      "displayName": "E /F",
+      "displayName": "E/F",
       "positions": [
         {
           "frets": [
@@ -41272,7 +41272,7 @@
     {
       "key": "E",
       "suffix": "/F#",
-      "displayName": "E /F#",
+      "displayName": "E/F#",
       "positions": [
         {
           "frets": [
@@ -41393,7 +41393,7 @@
     {
       "key": "E",
       "suffix": "/G",
-      "displayName": "E /G",
+      "displayName": "E/G",
       "positions": [
         {
           "frets": [
@@ -46941,7 +46941,7 @@
     {
       "key": "F",
       "suffix": "m9/Eb",
-      "displayName": "F m9/Eb",
+      "displayName": "Fm9/Eb",
       "positions": [
         {
           "frets": [
@@ -47070,7 +47070,7 @@
     {
       "key": "F",
       "suffix": "m9/Ab",
-      "displayName": "F m9/Ab",
+      "displayName": "Fm9/Ab",
       "positions": [
         {
           "frets": [
@@ -47138,7 +47138,7 @@
     {
       "key": "F",
       "suffix": "m/A",
-      "displayName": "F m/A",
+      "displayName": "Fm/A",
       "positions": [
         {
           "frets": [
@@ -47257,7 +47257,7 @@
     {
       "key": "F",
       "suffix": "m/Ab",
-      "displayName": "F m/Ab",
+      "displayName": "Fm/Ab",
       "positions": [
         {
           "frets": [
@@ -47380,7 +47380,7 @@
     {
       "key": "F",
       "suffix": "m/B",
-      "displayName": "F m/B",
+      "displayName": "Fm/B",
       "positions": [
         {
           "frets": [
@@ -47502,7 +47502,7 @@
     {
       "key": "F",
       "suffix": "m/Bb",
-      "displayName": "F m/Bb",
+      "displayName": "Fm/Bb",
       "positions": [
         {
           "frets": [
@@ -47627,7 +47627,7 @@
     {
       "key": "F",
       "suffix": "m/C",
-      "displayName": "F m/C",
+      "displayName": "Fm/C",
       "positions": [
         {
           "frets": [
@@ -47755,7 +47755,7 @@
     {
       "key": "F",
       "suffix": "m/C#",
-      "displayName": "F m/C#",
+      "displayName": "Fm/C#",
       "positions": [
         {
           "frets": [
@@ -47876,7 +47876,7 @@
     {
       "key": "F",
       "suffix": "m/D",
-      "displayName": "F m/D",
+      "displayName": "Fm/D",
       "positions": [
         {
           "frets": [
@@ -47994,7 +47994,7 @@
     {
       "key": "F",
       "suffix": "m/E",
-      "displayName": "F m/E",
+      "displayName": "Fm/E",
       "positions": [
         {
           "frets": [
@@ -48120,7 +48120,7 @@
     {
       "key": "F",
       "suffix": "m/Eb",
-      "displayName": "F m/Eb",
+      "displayName": "Fm/Eb",
       "positions": [
         {
           "frets": [
@@ -48237,7 +48237,7 @@
     {
       "key": "F",
       "suffix": "m/F#",
-      "displayName": "F m/F#",
+      "displayName": "Fm/F#",
       "positions": [
         {
           "frets": [
@@ -48363,7 +48363,7 @@
     {
       "key": "F",
       "suffix": "m/G",
-      "displayName": "F m/G",
+      "displayName": "Fm/G",
       "positions": [
         {
           "frets": [
@@ -48488,7 +48488,7 @@
     {
       "key": "F",
       "suffix": "/A",
-      "displayName": "F /A",
+      "displayName": "F/A",
       "positions": [
         {
           "frets": [
@@ -48607,7 +48607,7 @@
     {
       "key": "F",
       "suffix": "/Ab",
-      "displayName": "F /Ab",
+      "displayName": "F/Ab",
       "positions": [
         {
           "frets": [
@@ -48730,7 +48730,7 @@
     {
       "key": "F",
       "suffix": "/B",
-      "displayName": "F /B",
+      "displayName": "F/B",
       "positions": [
         {
           "frets": [
@@ -48848,7 +48848,7 @@
     {
       "key": "F",
       "suffix": "/Bb",
-      "displayName": "F /Bb",
+      "displayName": "F/Bb",
       "positions": [
         {
           "frets": [
@@ -48972,7 +48972,7 @@
     {
       "key": "F",
       "suffix": "/C",
-      "displayName": "F /C",
+      "displayName": "F/C",
       "positions": [
         {
           "frets": [
@@ -49096,7 +49096,7 @@
     {
       "key": "F",
       "suffix": "/C#",
-      "displayName": "F /C#",
+      "displayName": "F/C#",
       "positions": [
         {
           "frets": [
@@ -49211,7 +49211,7 @@
     {
       "key": "F",
       "suffix": "/D",
-      "displayName": "F /D",
+      "displayName": "F/D",
       "positions": [
         {
           "frets": [
@@ -49334,7 +49334,7 @@
     {
       "key": "F",
       "suffix": "/E",
-      "displayName": "F /E",
+      "displayName": "F/E",
       "positions": [
         {
           "frets": [
@@ -49460,7 +49460,7 @@
     {
       "key": "F",
       "suffix": "/Eb",
-      "displayName": "F /Eb",
+      "displayName": "F/Eb",
       "positions": [
         {
           "frets": [
@@ -49588,7 +49588,7 @@
     {
       "key": "F",
       "suffix": "/F#",
-      "displayName": "F /F#",
+      "displayName": "F/F#",
       "positions": [
         {
           "frets": [
@@ -49707,7 +49707,7 @@
     {
       "key": "F",
       "suffix": "/G",
-      "displayName": "F /G",
+      "displayName": "F/G",
       "positions": [
         {
           "frets": [
@@ -55338,7 +55338,7 @@
     {
       "key": "F#",
       "suffix": "m9/E",
-      "displayName": "Fsharp m9/E",
+      "displayName": "Fsharpm9/E",
       "positions": [
         {
           "frets": [
@@ -55466,7 +55466,7 @@
     {
       "key": "F#",
       "suffix": "m9/A",
-      "displayName": "Fsharp m9/A",
+      "displayName": "Fsharpm9/A",
       "positions": [
         {
           "frets": [
@@ -55534,7 +55534,7 @@
     {
       "key": "F#",
       "suffix": "m/A",
-      "displayName": "Fsharp m/A",
+      "displayName": "Fsharpm/A",
       "positions": [
         {
           "frets": [
@@ -55657,7 +55657,7 @@
     {
       "key": "F#",
       "suffix": "m/Ab",
-      "displayName": "Fsharp m/Ab",
+      "displayName": "Fsharpm/Ab",
       "positions": [
         {
           "frets": [
@@ -55782,7 +55782,7 @@
     {
       "key": "F#",
       "suffix": "m/B",
-      "displayName": "Fsharp m/B",
+      "displayName": "Fsharpm/B",
       "positions": [
         {
           "frets": [
@@ -55907,7 +55907,7 @@
     {
       "key": "F#",
       "suffix": "m/Bb",
-      "displayName": "Fsharp m/Bb",
+      "displayName": "Fsharpm/Bb",
       "positions": [
         {
           "frets": [
@@ -56024,7 +56024,7 @@
     {
       "key": "F#",
       "suffix": "m/C",
-      "displayName": "Fsharp m/C",
+      "displayName": "Fsharpm/C",
       "positions": [
         {
           "frets": [
@@ -56146,7 +56146,7 @@
     {
       "key": "F#",
       "suffix": "m/C#",
-      "displayName": "Fsharp m/C#",
+      "displayName": "Fsharpm/C#",
       "positions": [
         {
           "frets": [
@@ -56274,7 +56274,7 @@
     {
       "key": "F#",
       "suffix": "m/D",
-      "displayName": "Fsharp m/D",
+      "displayName": "Fsharpm/D",
       "positions": [
         {
           "frets": [
@@ -56395,7 +56395,7 @@
     {
       "key": "F#",
       "suffix": "m/E",
-      "displayName": "Fsharp m/E",
+      "displayName": "Fsharpm/E",
       "positions": [
         {
           "frets": [
@@ -56521,7 +56521,7 @@
     {
       "key": "F#",
       "suffix": "m/Eb",
-      "displayName": "Fsharp m/Eb",
+      "displayName": "Fsharpm/Eb",
       "positions": [
         {
           "frets": [
@@ -56647,7 +56647,7 @@
     {
       "key": "F#",
       "suffix": "m/F",
-      "displayName": "Fsharp m/F",
+      "displayName": "Fsharpm/F",
       "positions": [
         {
           "frets": [
@@ -56770,7 +56770,7 @@
     {
       "key": "F#",
       "suffix": "m/G",
-      "displayName": "Fsharp m/G",
+      "displayName": "Fsharpm/G",
       "positions": [
         {
           "frets": [
@@ -56896,7 +56896,7 @@
     {
       "key": "F#",
       "suffix": "/A",
-      "displayName": "Fsharp /A",
+      "displayName": "Fsharp/A",
       "positions": [
         {
           "frets": [
@@ -57015,7 +57015,7 @@
     {
       "key": "F#",
       "suffix": "/Ab",
-      "displayName": "Fsharp /Ab",
+      "displayName": "Fsharp/Ab",
       "positions": [
         {
           "frets": [
@@ -57141,7 +57141,7 @@
     {
       "key": "F#",
       "suffix": "/B",
-      "displayName": "Fsharp /B",
+      "displayName": "Fsharp/B",
       "positions": [
         {
           "frets": [
@@ -57265,7 +57265,7 @@
     {
       "key": "F#",
       "suffix": "/Bb",
-      "displayName": "Fsharp /Bb",
+      "displayName": "Fsharp/Bb",
       "positions": [
         {
           "frets": [
@@ -57387,7 +57387,7 @@
     {
       "key": "F#",
       "suffix": "/C",
-      "displayName": "Fsharp /C",
+      "displayName": "Fsharp/C",
       "positions": [
         {
           "frets": [
@@ -57505,7 +57505,7 @@
     {
       "key": "F#",
       "suffix": "/C#",
-      "displayName": "Fsharp /C#",
+      "displayName": "Fsharp/C#",
       "positions": [
         {
           "frets": [
@@ -57629,7 +57629,7 @@
     {
       "key": "F#",
       "suffix": "/D",
-      "displayName": "Fsharp /D",
+      "displayName": "Fsharp/D",
       "positions": [
         {
           "frets": [
@@ -57748,7 +57748,7 @@
     {
       "key": "F#",
       "suffix": "/E",
-      "displayName": "Fsharp /E",
+      "displayName": "Fsharp/E",
       "positions": [
         {
           "frets": [
@@ -57874,7 +57874,7 @@
     {
       "key": "F#",
       "suffix": "/Eb",
-      "displayName": "Fsharp /Eb",
+      "displayName": "Fsharp/Eb",
       "positions": [
         {
           "frets": [
@@ -57998,7 +57998,7 @@
     {
       "key": "F#",
       "suffix": "/F",
-      "displayName": "Fsharp /F",
+      "displayName": "Fsharp/F",
       "positions": [
         {
           "frets": [
@@ -58126,7 +58126,7 @@
     {
       "key": "F#",
       "suffix": "/G",
-      "displayName": "Fsharp /G",
+      "displayName": "Fsharp/G",
       "positions": [
         {
           "frets": [
@@ -63779,7 +63779,7 @@
     {
       "key": "G",
       "suffix": "m9/F",
-      "displayName": "G m9/F",
+      "displayName": "Gm9/F",
       "positions": [
         {
           "frets": [
@@ -63908,7 +63908,7 @@
     {
       "key": "G",
       "suffix": "m9/Bb",
-      "displayName": "G m9/Bb",
+      "displayName": "Gm9/Bb",
       "positions": [
         {
           "frets": [
@@ -63976,7 +63976,7 @@
     {
       "key": "G",
       "suffix": "m/A",
-      "displayName": "G m/A",
+      "displayName": "Gm/A",
       "positions": [
         {
           "frets": [
@@ -64101,7 +64101,7 @@
     {
       "key": "G",
       "suffix": "m/Ab",
-      "displayName": "G m/Ab",
+      "displayName": "Gm/Ab",
       "positions": [
         {
           "frets": [
@@ -64224,7 +64224,7 @@
     {
       "key": "G",
       "suffix": "m/B",
-      "displayName": "G m/B",
+      "displayName": "Gm/B",
       "positions": [
         {
           "frets": [
@@ -64341,7 +64341,7 @@
     {
       "key": "G",
       "suffix": "m/Bb",
-      "displayName": "G m/Bb",
+      "displayName": "Gm/Bb",
       "positions": [
         {
           "frets": [
@@ -64461,7 +64461,7 @@
     {
       "key": "G",
       "suffix": "m/C",
-      "displayName": "G m/C",
+      "displayName": "Gm/C",
       "positions": [
         {
           "frets": [
@@ -64586,7 +64586,7 @@
     {
       "key": "G",
       "suffix": "m/C#",
-      "displayName": "G m/C#",
+      "displayName": "Gm/C#",
       "positions": [
         {
           "frets": [
@@ -64708,7 +64708,7 @@
     {
       "key": "G",
       "suffix": "m/D",
-      "displayName": "G m/D",
+      "displayName": "Gm/D",
       "positions": [
         {
           "frets": [
@@ -64833,7 +64833,7 @@
     {
       "key": "G",
       "suffix": "m/E",
-      "displayName": "G m/E",
+      "displayName": "Gm/E",
       "positions": [
         {
           "frets": [
@@ -64958,7 +64958,7 @@
     {
       "key": "G",
       "suffix": "m/Eb",
-      "displayName": "G m/Eb",
+      "displayName": "Gm/Eb",
       "positions": [
         {
           "frets": [
@@ -65079,7 +65079,7 @@
     {
       "key": "G",
       "suffix": "m/F",
-      "displayName": "G m/F",
+      "displayName": "Gm/F",
       "positions": [
         {
           "frets": [
@@ -65202,7 +65202,7 @@
     {
       "key": "G",
       "suffix": "m/F#",
-      "displayName": "G m/F#",
+      "displayName": "Gm/F#",
       "positions": [
         {
           "frets": [
@@ -65317,7 +65317,7 @@
     {
       "key": "G",
       "suffix": "/A",
-      "displayName": "G /A",
+      "displayName": "G/A",
       "positions": [
         {
           "frets": [
@@ -65436,7 +65436,7 @@
     {
       "key": "G",
       "suffix": "/Ab",
-      "displayName": "G /Ab",
+      "displayName": "G/Ab",
       "positions": [
         {
           "frets": [
@@ -65556,7 +65556,7 @@
     {
       "key": "G",
       "suffix": "/B",
-      "displayName": "G /B",
+      "displayName": "G/B",
       "positions": [
         {
           "frets": [
@@ -65673,7 +65673,7 @@
     {
       "key": "G",
       "suffix": "/Bb",
-      "displayName": "G /Bb",
+      "displayName": "G/Bb",
       "positions": [
         {
           "frets": [
@@ -65789,7 +65789,7 @@
     {
       "key": "G",
       "suffix": "/C",
-      "displayName": "G /C",
+      "displayName": "G/C",
       "positions": [
         {
           "frets": [
@@ -65909,7 +65909,7 @@
     {
       "key": "G",
       "suffix": "/C#",
-      "displayName": "G /C#",
+      "displayName": "G/C#",
       "positions": [
         {
           "frets": [
@@ -66029,7 +66029,7 @@
     {
       "key": "G",
       "suffix": "/D",
-      "displayName": "G /D",
+      "displayName": "G/D",
       "positions": [
         {
           "frets": [
@@ -66146,7 +66146,7 @@
     {
       "key": "G",
       "suffix": "/E",
-      "displayName": "G /E",
+      "displayName": "G/E",
       "positions": [
         {
           "frets": [
@@ -66267,7 +66267,7 @@
     {
       "key": "G",
       "suffix": "/Eb",
-      "displayName": "G /Eb",
+      "displayName": "G/Eb",
       "positions": [
         {
           "frets": [
@@ -66382,7 +66382,7 @@
     {
       "key": "G",
       "suffix": "/F",
-      "displayName": "G /F",
+      "displayName": "G/F",
       "positions": [
         {
           "frets": [
@@ -66504,7 +66504,7 @@
     {
       "key": "G",
       "suffix": "/F#",
-      "displayName": "G /F#",
+      "displayName": "G/F#",
       "positions": [
         {
           "frets": [
@@ -72004,7 +72004,7 @@
     {
       "key": "Ab",
       "suffix": "m9/F#",
-      "displayName": "Ab m9/F#",
+      "displayName": "Abm9/F#",
       "positions": [
         {
           "frets": [
@@ -72133,7 +72133,7 @@
     {
       "key": "Ab",
       "suffix": "m9/B",
-      "displayName": "Ab m9/B",
+      "displayName": "Abm9/B",
       "positions": [
         {
           "frets": [
@@ -72201,7 +72201,7 @@
     {
       "key": "Ab",
       "suffix": "m/A",
-      "displayName": "Ab m/A",
+      "displayName": "Abm/A",
       "positions": [
         {
           "frets": [
@@ -72322,7 +72322,7 @@
     {
       "key": "Ab",
       "suffix": "m/B",
-      "displayName": "Ab m/B",
+      "displayName": "Abm/B",
       "positions": [
         {
           "frets": [
@@ -72445,7 +72445,7 @@
     {
       "key": "Ab",
       "suffix": "m/Bb",
-      "displayName": "Ab m/Bb",
+      "displayName": "Abm/Bb",
       "positions": [
         {
           "frets": [
@@ -72570,7 +72570,7 @@
     {
       "key": "Ab",
       "suffix": "m/C",
-      "displayName": "Ab m/C",
+      "displayName": "Abm/C",
       "positions": [
         {
           "frets": [
@@ -72684,7 +72684,7 @@
     {
       "key": "Ab",
       "suffix": "m/C#",
-      "displayName": "Ab m/C#",
+      "displayName": "Abm/C#",
       "positions": [
         {
           "frets": [
@@ -72806,7 +72806,7 @@
     {
       "key": "Ab",
       "suffix": "m/D",
-      "displayName": "Ab m/D",
+      "displayName": "Abm/D",
       "positions": [
         {
           "frets": [
@@ -72927,7 +72927,7 @@
     {
       "key": "Ab",
       "suffix": "m/E",
-      "displayName": "Ab m/E",
+      "displayName": "Abm/E",
       "positions": [
         {
           "frets": [
@@ -73052,7 +73052,7 @@
     {
       "key": "Ab",
       "suffix": "m/Eb",
-      "displayName": "Ab m/Eb",
+      "displayName": "Abm/Eb",
       "positions": [
         {
           "frets": [
@@ -73173,7 +73173,7 @@
     {
       "key": "Ab",
       "suffix": "m/F",
-      "displayName": "Ab m/F",
+      "displayName": "Abm/F",
       "positions": [
         {
           "frets": [
@@ -73297,7 +73297,7 @@
     {
       "key": "Ab",
       "suffix": "m/F#",
-      "displayName": "Ab m/F#",
+      "displayName": "Abm/F#",
       "positions": [
         {
           "frets": [
@@ -73415,7 +73415,7 @@
     {
       "key": "Ab",
       "suffix": "m/G",
-      "displayName": "Ab m/G",
+      "displayName": "Abm/G",
       "positions": [
         {
           "frets": [
@@ -73539,7 +73539,7 @@
     {
       "key": "Ab",
       "suffix": "/A",
-      "displayName": "Ab /A",
+      "displayName": "Ab/A",
       "positions": [
         {
           "frets": [
@@ -73660,7 +73660,7 @@
     {
       "key": "Ab",
       "suffix": "/B",
-      "displayName": "Ab /B",
+      "displayName": "Ab/B",
       "positions": [
         {
           "frets": [
@@ -73781,7 +73781,7 @@
     {
       "key": "Ab",
       "suffix": "/Bb",
-      "displayName": "Ab /Bb",
+      "displayName": "Ab/Bb",
       "positions": [
         {
           "frets": [
@@ -73907,7 +73907,7 @@
     {
       "key": "Ab",
       "suffix": "/C",
-      "displayName": "Ab /C",
+      "displayName": "Ab/C",
       "positions": [
         {
           "frets": [
@@ -74034,7 +74034,7 @@
     {
       "key": "Ab",
       "suffix": "/C#",
-      "displayName": "Ab /C#",
+      "displayName": "Ab/C#",
       "positions": [
         {
           "frets": [
@@ -74158,7 +74158,7 @@
     {
       "key": "Ab",
       "suffix": "/D",
-      "displayName": "Ab /D",
+      "displayName": "Ab/D",
       "positions": [
         {
           "frets": [
@@ -74277,7 +74277,7 @@
     {
       "key": "Ab",
       "suffix": "/E",
-      "displayName": "Ab /E",
+      "displayName": "Ab/E",
       "positions": [
         {
           "frets": [
@@ -74400,7 +74400,7 @@
     {
       "key": "Ab",
       "suffix": "/Eb",
-      "displayName": "Ab /Eb",
+      "displayName": "Ab/Eb",
       "positions": [
         {
           "frets": [
@@ -74527,7 +74527,7 @@
     {
       "key": "Ab",
       "suffix": "/F",
-      "displayName": "Ab /F",
+      "displayName": "Ab/F",
       "positions": [
         {
           "frets": [
@@ -74652,7 +74652,7 @@
     {
       "key": "Ab",
       "suffix": "/F#",
-      "displayName": "Ab /F#",
+      "displayName": "Ab/F#",
       "positions": [
         {
           "frets": [
@@ -74780,7 +74780,7 @@
     {
       "key": "Ab",
       "suffix": "/G",
-      "displayName": "Ab /G",
+      "displayName": "Ab/G",
       "positions": [
         {
           "frets": [
@@ -80340,7 +80340,7 @@
     {
       "key": "A",
       "suffix": "m9/G",
-      "displayName": "A m9/G",
+      "displayName": "Am9/G",
       "positions": [
         {
           "frets": [
@@ -80459,7 +80459,7 @@
     {
       "key": "A",
       "suffix": "m9/C",
-      "displayName": "A m9/C",
+      "displayName": "Am9/C",
       "positions": [
         {
           "frets": [
@@ -80527,7 +80527,7 @@
     {
       "key": "A",
       "suffix": "m/Ab",
-      "displayName": "A m/Ab",
+      "displayName": "Am/Ab",
       "positions": [
         {
           "frets": [
@@ -80654,7 +80654,7 @@
     {
       "key": "A",
       "suffix": "m/B",
-      "displayName": "A m/B",
+      "displayName": "Am/B",
       "positions": [
         {
           "frets": [
@@ -80780,7 +80780,7 @@
     {
       "key": "A",
       "suffix": "m/Bb",
-      "displayName": "A m/Bb",
+      "displayName": "Am/Bb",
       "positions": [
         {
           "frets": [
@@ -80903,7 +80903,7 @@
     {
       "key": "A",
       "suffix": "m/C",
-      "displayName": "A m/C",
+      "displayName": "Am/C",
       "positions": [
         {
           "frets": [
@@ -81027,7 +81027,7 @@
     {
       "key": "A",
       "suffix": "m/C#",
-      "displayName": "A m/C#",
+      "displayName": "Am/C#",
       "positions": [
         {
           "frets": [
@@ -81144,7 +81144,7 @@
     {
       "key": "A",
       "suffix": "m/D",
-      "displayName": "A m/D",
+      "displayName": "Am/D",
       "positions": [
         {
           "frets": [
@@ -81265,7 +81265,7 @@
     {
       "key": "A",
       "suffix": "m/E",
-      "displayName": "A m/E",
+      "displayName": "Am/E",
       "positions": [
         {
           "frets": [
@@ -81388,7 +81388,7 @@
     {
       "key": "A",
       "suffix": "m/Eb",
-      "displayName": "A m/Eb",
+      "displayName": "Am/Eb",
       "positions": [
         {
           "frets": [
@@ -81510,7 +81510,7 @@
     {
       "key": "A",
       "suffix": "m/F",
-      "displayName": "A m/F",
+      "displayName": "Am/F",
       "positions": [
         {
           "frets": [
@@ -81631,7 +81631,7 @@
     {
       "key": "A",
       "suffix": "m/F#",
-      "displayName": "A m/F#",
+      "displayName": "Am/F#",
       "positions": [
         {
           "frets": [
@@ -81754,7 +81754,7 @@
     {
       "key": "A",
       "suffix": "m/G",
-      "displayName": "A m/G",
+      "displayName": "Am/G",
       "positions": [
         {
           "frets": [
@@ -81871,7 +81871,7 @@
     {
       "key": "A",
       "suffix": "/Ab",
-      "displayName": "A /Ab",
+      "displayName": "A/Ab",
       "positions": [
         {
           "frets": [
@@ -81999,7 +81999,7 @@
     {
       "key": "A",
       "suffix": "/B",
-      "displayName": "A /B",
+      "displayName": "A/B",
       "positions": [
         {
           "frets": [
@@ -82123,7 +82123,7 @@
     {
       "key": "A",
       "suffix": "/Bb",
-      "displayName": "A /Bb",
+      "displayName": "A/Bb",
       "positions": [
         {
           "frets": [
@@ -82240,7 +82240,7 @@
     {
       "key": "A",
       "suffix": "/C",
-      "displayName": "A /C",
+      "displayName": "A/C",
       "positions": [
         {
           "frets": [
@@ -82362,7 +82362,7 @@
     {
       "key": "A",
       "suffix": "/C#",
-      "displayName": "A /C#",
+      "displayName": "A/C#",
       "positions": [
         {
           "frets": [
@@ -82489,7 +82489,7 @@
     {
       "key": "A",
       "suffix": "/D",
-      "displayName": "A /D",
+      "displayName": "A/D",
       "positions": [
         {
           "frets": [
@@ -82608,7 +82608,7 @@
     {
       "key": "A",
       "suffix": "/E",
-      "displayName": "A /E",
+      "displayName": "A/E",
       "positions": [
         {
           "frets": [
@@ -82729,7 +82729,7 @@
     {
       "key": "A",
       "suffix": "/Eb",
-      "displayName": "A /Eb",
+      "displayName": "A/Eb",
       "positions": [
         {
           "frets": [
@@ -82847,7 +82847,7 @@
     {
       "key": "A",
       "suffix": "/F",
-      "displayName": "A /F",
+      "displayName": "A/F",
       "positions": [
         {
           "frets": [
@@ -82964,7 +82964,7 @@
     {
       "key": "A",
       "suffix": "/F#",
-      "displayName": "A /F#",
+      "displayName": "A/F#",
       "positions": [
         {
           "frets": [
@@ -83087,7 +83087,7 @@
     {
       "key": "A",
       "suffix": "/G",
-      "displayName": "A /G",
+      "displayName": "A/G",
       "positions": [
         {
           "frets": [
@@ -88661,7 +88661,7 @@
     {
       "key": "Bb",
       "suffix": "m9/Ab",
-      "displayName": "Bb m9/Ab",
+      "displayName": "Bbm9/Ab",
       "positions": [
         {
           "frets": [
@@ -88790,7 +88790,7 @@
     {
       "key": "Bb",
       "suffix": "m9/C#",
-      "displayName": "Bb m9/C#",
+      "displayName": "Bbm9/C#",
       "positions": [
         {
           "frets": [
@@ -88858,7 +88858,7 @@
     {
       "key": "Bb",
       "suffix": "m/A",
-      "displayName": "Bb m/A",
+      "displayName": "Bbm/A",
       "positions": [
         {
           "frets": [
@@ -88982,7 +88982,7 @@
     {
       "key": "Bb",
       "suffix": "m/Ab",
-      "displayName": "Bb m/Ab",
+      "displayName": "Bbm/Ab",
       "positions": [
         {
           "frets": [
@@ -89102,7 +89102,7 @@
     {
       "key": "Bb",
       "suffix": "m/B",
-      "displayName": "Bb m/B",
+      "displayName": "Bbm/B",
       "positions": [
         {
           "frets": [
@@ -89227,7 +89227,7 @@
     {
       "key": "Bb",
       "suffix": "m/C",
-      "displayName": "Bb m/C",
+      "displayName": "Bbm/C",
       "positions": [
         {
           "frets": [
@@ -89352,7 +89352,7 @@
     {
       "key": "Bb",
       "suffix": "m/C#",
-      "displayName": "Bb m/C#",
+      "displayName": "Bbm/C#",
       "positions": [
         {
           "frets": [
@@ -89475,7 +89475,7 @@
     {
       "key": "Bb",
       "suffix": "m/D",
-      "displayName": "Bb m/D",
+      "displayName": "Bbm/D",
       "positions": [
         {
           "frets": [
@@ -89591,7 +89591,7 @@
     {
       "key": "Bb",
       "suffix": "m/E",
-      "displayName": "Bb m/E",
+      "displayName": "Bbm/E",
       "positions": [
         {
           "frets": [
@@ -89714,7 +89714,7 @@
     {
       "key": "Bb",
       "suffix": "m/Eb",
-      "displayName": "Bb m/Eb",
+      "displayName": "Bbm/Eb",
       "positions": [
         {
           "frets": [
@@ -89839,7 +89839,7 @@
     {
       "key": "Bb",
       "suffix": "m/F",
-      "displayName": "Bb m/F",
+      "displayName": "Bbm/F",
       "positions": [
         {
           "frets": [
@@ -89961,7 +89961,7 @@
     {
       "key": "Bb",
       "suffix": "m/F#",
-      "displayName": "Bb m/F#",
+      "displayName": "Bbm/F#",
       "positions": [
         {
           "frets": [
@@ -90082,7 +90082,7 @@
     {
       "key": "Bb",
       "suffix": "m/G",
-      "displayName": "Bb m/G",
+      "displayName": "Bbm/G",
       "positions": [
         {
           "frets": [
@@ -90209,7 +90209,7 @@
     {
       "key": "Bb",
       "suffix": "/A",
-      "displayName": "Bb /A",
+      "displayName": "Bb/A",
       "positions": [
         {
           "frets": [
@@ -90330,7 +90330,7 @@
     {
       "key": "Bb",
       "suffix": "/Ab",
-      "displayName": "Bb /Ab",
+      "displayName": "Bb/Ab",
       "positions": [
         {
           "frets": [
@@ -90458,7 +90458,7 @@
     {
       "key": "Bb",
       "suffix": "/B",
-      "displayName": "Bb /B",
+      "displayName": "Bb/B",
       "positions": [
         {
           "frets": [
@@ -90575,7 +90575,7 @@
     {
       "key": "Bb",
       "suffix": "/C",
-      "displayName": "Bb /C",
+      "displayName": "Bb/C",
       "positions": [
         {
           "frets": [
@@ -90699,7 +90699,7 @@
     {
       "key": "Bb",
       "suffix": "/C#",
-      "displayName": "Bb /C#",
+      "displayName": "Bb/C#",
       "positions": [
         {
           "frets": [
@@ -90821,7 +90821,7 @@
     {
       "key": "Bb",
       "suffix": "/D",
-      "displayName": "Bb /D",
+      "displayName": "Bb/D",
       "positions": [
         {
           "frets": [
@@ -90942,7 +90942,7 @@
     {
       "key": "Bb",
       "suffix": "/E",
-      "displayName": "Bb /E",
+      "displayName": "Bb/E",
       "positions": [
         {
           "frets": [
@@ -91065,7 +91065,7 @@
     {
       "key": "Bb",
       "suffix": "/Eb",
-      "displayName": "Bb /Eb",
+      "displayName": "Bb/Eb",
       "positions": [
         {
           "frets": [
@@ -91189,7 +91189,7 @@
     {
       "key": "Bb",
       "suffix": "/F",
-      "displayName": "Bb /F",
+      "displayName": "Bb/F",
       "positions": [
         {
           "frets": [
@@ -91312,7 +91312,7 @@
     {
       "key": "Bb",
       "suffix": "/F#",
-      "displayName": "Bb /F#",
+      "displayName": "Bb/F#",
       "positions": [
         {
           "frets": [
@@ -91430,7 +91430,7 @@
     {
       "key": "Bb",
       "suffix": "/G",
-      "displayName": "Bb /G",
+      "displayName": "Bb/G",
       "positions": [
         {
           "frets": [
@@ -97004,7 +97004,7 @@
     {
       "key": "B",
       "suffix": "m9/A",
-      "displayName": "B m9/A",
+      "displayName": "Bm9/A",
       "positions": [
         {
           "frets": [
@@ -97133,7 +97133,7 @@
     {
       "key": "B",
       "suffix": "m9/D",
-      "displayName": "B m9/D",
+      "displayName": "Bm9/D",
       "positions": [
         {
           "frets": [
@@ -97201,7 +97201,7 @@
     {
       "key": "B",
       "suffix": "m/A",
-      "displayName": "B m/A",
+      "displayName": "Bm/A",
       "positions": [
         {
           "frets": [
@@ -97318,7 +97318,7 @@
     {
       "key": "B",
       "suffix": "m/Ab",
-      "displayName": "B m/Ab",
+      "displayName": "Bm/Ab",
       "positions": [
         {
           "frets": [
@@ -97441,7 +97441,7 @@
     {
       "key": "B",
       "suffix": "m/Bb",
-      "displayName": "B m/Bb",
+      "displayName": "Bm/Bb",
       "positions": [
         {
           "frets": [
@@ -97565,7 +97565,7 @@
     {
       "key": "B",
       "suffix": "m/C",
-      "displayName": "B m/C",
+      "displayName": "Bm/C",
       "positions": [
         {
           "frets": [
@@ -97686,7 +97686,7 @@
     {
       "key": "B",
       "suffix": "m/C#",
-      "displayName": "B m/C#",
+      "displayName": "Bm/C#",
       "positions": [
         {
           "frets": [
@@ -97808,7 +97808,7 @@
     {
       "key": "B",
       "suffix": "m/D",
-      "displayName": "B m/D",
+      "displayName": "Bm/D",
       "positions": [
         {
           "frets": [
@@ -97925,7 +97925,7 @@
     {
       "key": "B",
       "suffix": "m/E",
-      "displayName": "B m/E",
+      "displayName": "Bm/E",
       "positions": [
         {
           "frets": [
@@ -98049,7 +98049,7 @@
     {
       "key": "B",
       "suffix": "m/Eb",
-      "displayName": "B m/Eb",
+      "displayName": "Bm/Eb",
       "positions": [
         {
           "frets": [
@@ -98166,7 +98166,7 @@
     {
       "key": "B",
       "suffix": "m/F",
-      "displayName": "B m/F",
+      "displayName": "Bm/F",
       "positions": [
         {
           "frets": [
@@ -98288,7 +98288,7 @@
     {
       "key": "B",
       "suffix": "m/F#",
-      "displayName": "B m/F#",
+      "displayName": "Bm/F#",
       "positions": [
         {
           "frets": [
@@ -98410,7 +98410,7 @@
     {
       "key": "B",
       "suffix": "m/G",
-      "displayName": "B m/G",
+      "displayName": "Bm/G",
       "positions": [
         {
           "frets": [
@@ -98531,7 +98531,7 @@
     {
       "key": "B",
       "suffix": "/A",
-      "displayName": "B /A",
+      "displayName": "B/A",
       "positions": [
         {
           "frets": [
@@ -98652,7 +98652,7 @@
     {
       "key": "B",
       "suffix": "/Ab",
-      "displayName": "B /Ab",
+      "displayName": "B/Ab",
       "positions": [
         {
           "frets": [
@@ -98777,7 +98777,7 @@
     {
       "key": "B",
       "suffix": "/Bb",
-      "displayName": "B /Bb",
+      "displayName": "B/Bb",
       "positions": [
         {
           "frets": [
@@ -98905,7 +98905,7 @@
     {
       "key": "B",
       "suffix": "/C",
-      "displayName": "B /C",
+      "displayName": "B/C",
       "positions": [
         {
           "frets": [
@@ -99022,7 +99022,7 @@
     {
       "key": "B",
       "suffix": "/C#",
-      "displayName": "B /C#",
+      "displayName": "B/C#",
       "positions": [
         {
           "frets": [
@@ -99148,7 +99148,7 @@
     {
       "key": "B",
       "suffix": "/D",
-      "displayName": "B /D",
+      "displayName": "B/D",
       "positions": [
         {
           "frets": [
@@ -99267,7 +99267,7 @@
     {
       "key": "B",
       "suffix": "/E",
-      "displayName": "B /E",
+      "displayName": "B/E",
       "positions": [
         {
           "frets": [
@@ -99393,7 +99393,7 @@
     {
       "key": "B",
       "suffix": "/Eb",
-      "displayName": "B /Eb",
+      "displayName": "B/Eb",
       "positions": [
         {
           "frets": [
@@ -99517,7 +99517,7 @@
     {
       "key": "B",
       "suffix": "/F",
-      "displayName": "B /F",
+      "displayName": "B/F",
       "positions": [
         {
           "frets": [
@@ -99635,7 +99635,7 @@
     {
       "key": "B",
       "suffix": "/F#",
-      "displayName": "B /F#",
+      "displayName": "B/F#",
       "positions": [
         {
           "frets": [
@@ -99758,7 +99758,7 @@
     {
       "key": "B",
       "suffix": "/G",
-      "displayName": "B /G",
+      "displayName": "B/G",
       "positions": [
         {
           "frets": [

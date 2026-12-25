@@ -53,14 +53,12 @@ function processGuitarChords(raw) {
     for (const chord of chordList) {
       const { key, suffix, positions } = chord;
       
-      // Optimize positions - keep only unique ones, remove duplicates
-      const uniquePositions = positions.filter((pos, index, self) => 
-        index === self.findIndex(p => 
-          p.frets.join(',') === pos.frets.join(',') &&
-          p.fingers.join(',') === pos.fingers.join(',') &&
-          p.baseFret === pos.baseFret &&
-          JSON.stringify(p.barres) === JSON.stringify(pos.barres)
-        )
+      // Optimize positions - keep only unique ones, remove duplicates.
+      // Compare the whole position: same frets/fingers at a different baseFret
+      // (or with different barres/capo/midi) is a different voicing.
+      const uniquePositions = positions.filter(
+        (pos, index, self) =>
+          index === self.findIndex((p) => JSON.stringify(p) === JSON.stringify(pos))
       );
       
       result[note].push({
@@ -115,12 +113,13 @@ function processUkuleleChords(raw) {
     for (const chord of chordList) {
       const { key, suffix, positions } = chord;
       
-      // Ukulele has 4 strings, optimize positions
-      const uniquePositions = positions.filter((pos, index, self) => 
-        index === self.findIndex(p => 
-          p.frets.join(',') === pos.frets.join(',') &&
-          p.fingers.join(',') === pos.fingers.join(',')
-        )
+      // Ukulele has 4 strings, optimize positions. The whole position must
+      // match: the same frets/fingers can be a different voicing when the
+      // baseFret (or the barres) differ — comparing only frets+fingers dropped
+      // 78 real ukulele positions.
+      const uniquePositions = positions.filter(
+        (pos, index, self) =>
+          index === self.findIndex((p) => JSON.stringify(p) === JSON.stringify(pos))
       );
       
       result[note].push({

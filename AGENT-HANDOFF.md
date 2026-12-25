@@ -2006,4 +2006,49 @@ Facebook, Instagram, YouTube y correo).
 
 ---
 
+## 46. Auditoría de `third-party/chords-db` (25 dic 2026)
+
+El propietario pidió comprobar que todo el contenido del repo de chords-db está
+aprovechado antes de eliminarlo.
+
+**Revisado**: `lib/{guitar,piano,ukulele}.json` (datos que usa
+`scripts/process_chords.js`), `lib/instruments.json`, `lib/readme.md`, `src/`
+(fuentes), `src/generate.js`, `tools.js`, `db.js`, tests, README, CHANGELOG,
+LICENSE, package*.json.
+
+**Comprobaciones**:
+
+- `src/` y `lib/` tienen exactamente lo mismo (guitar 828 acordes/3283
+  posiciones, piano 528/528, ukulele 552/2114) → basta el `lib/`.
+- Todas las claves (12), sufijos (guitar 82, piano 44, ukelele 46 en uso) y
+  campos de posición (`frets, fingers, baseFret, barres, midi, capo`) están en
+  `shared/data/*_chords.json`. `instruments.json numberOfChords` (3283 / 2114 /
+  528) coincide ahora exactamente.
+- **Hueco encontrado y corregido**: el dedupe de ukelele de
+  `process_chords.js` comparaba solo `frets+fingers`; descartaba **78
+  posiciones** que eran acordes distintos (mismo dibujo a otro `baseFret`, p.
+  ej. A dim7 en trastes 5/8/11). Ahora compara la posición completa
+  (`JSON.stringify`) y se regeneró: ukelele 2036 → **2114** posiciones (49
+  acordes ganan posiciones; Adim7 2→4, Aaug 3→4…). Guitarra regenerada: mismas
+  3283 posiciones, solo se corrigen `displayName` de acordes con barra
+  (`C 7/G` → `C7/G`, ya estaba en el script); piano igual.
+- Metadatos del repo que **no** están en `shared/data` (no son acordes):
+  `main` (strings 6/4, fretsOnChord 4, keys 88 del piano), `tunings.standard`
+  (guitarra E2 A2 D3 G3 B3 E4; ukelele G4 C4 E4 A4) → la app los tiene
+  equivalentes (TUNINGS E A D G B E / G C E A; el piano usa midi), `keys` (12)
+  y `suffixes` (86/41/46; la lista de guitarra tiene 4 entradas sin acordes y a
+  la de piano le faltan 3 usados — `mmaj9, mmaj11, madd9` —, la lista del repo
+  está desactualizada pero los acordes están completos en nuestros datos).
+- Resto que no usa la app: README/CHANGELOG/LICENSE (MIT © 2016 David Rubert,
+  ya acreditado en README y en el pie), package*.json, `src/generate.js`,
+  `tools.js`, `db.js`, `src/**/*.test.js`, `lib/readme.md`.
+- Conclusión: los datos del repo están íntegros en `shared/data`. Al borrarlo,
+  hay que actualizar las referencias a `third-party/chords-db` en
+  `scripts/process_chords.js` y README (y quitar el submódulo de `.gitmodules`).
+- Tests: **153 jest + 99 vitest**, tsc, build y `npm run docs:chords` sin
+  cambios en `docs/`. Verificado en Chrome: `/chord/A/dim7` en ukelele muestra
+  «1 / 4» posiciones.
+
+---
+
 **Estado: LISTO PARA CONTINUAR** ✅
