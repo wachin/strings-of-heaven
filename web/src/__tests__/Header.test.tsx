@@ -83,3 +83,19 @@ describe('Header', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'Songs' })).toBeInTheDocument();
   });
 });
+
+describe('Footer credit', () => {
+  it('names the author, the year and links chords-db to its GitHub repo', () => {
+    renderApp();
+
+    const link = screen.getByRole('link', { name: 'chords-db' });
+    expect(link).toHaveAttribute('href', 'https://github.com/tombatossals/chords-db');
+    expect(link).toHaveAttribute('target', '_blank');
+    expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+
+    const bar = link.parentElement;
+    expect(bar?.textContent?.replace(/\s+/g, ' ').trim()).toBe(
+      '© 2027 Washington Indacochea Delgado · GPL-3.0 · Chord data from chords-db (MIT)',
+    );
+  });
+});

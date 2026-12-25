@@ -46,8 +46,8 @@ export const en = {
   'footer.explore': 'Explore',
   'footer.scales': 'Scales',
   'footer.theory': 'Theory',
-  'footer.license':
-    'Strings of Heaven — open source, GPL-3.0 licensed. Chord data from chords-db (MIT).',
+  'footer.copyright': '© 2027 Washington Indacochea Delgado · GPL-3.0 ·',
+  'footer.chordData': 'Chord data from',
 
   // ── Home (songbook) ─────────────────────────────────────────────────────
   'home.title': 'Songs',
@@ -399,8 +399,8 @@ export const es: Record<MessageKey, string> = {
   'footer.explore': 'Explorar',
   'footer.scales': 'Escalas',
   'footer.theory': 'Teoría',
-  'footer.license':
-    'Strings of Heaven — código abierto, licencia GPL-3.0. Datos de acordes de chords-db (MIT).',
+  'footer.copyright': '© 2027 Washington Indacochea Delgado · GPL-3.0 ·',
+  'footer.chordData': 'Acordes de',
 
   // ── Home (songbook) ─────────────────────────────────────────────────────
   'home.title': 'Canciones',

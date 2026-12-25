@@ -1865,4 +1865,31 @@ vitest las precarga, por eso el bug no se veía). **153 jest + 94 vitest**.
 
 ---
 
+## 40. Crédito del pie: autor, © 2027 y enlace a chords-db (25 dic 2026)
+
+Pedido: cambiar «Strings of Heaven — código abierto, licencia GPL-3.0. Datos de
+acordes de chords-db (MIT).» por el crédito al autor, con © 2027 y el enlace de
+chords-db a su sitio.
+
+- **`web/src/i18n/messages.ts`**: se quitó `footer.license` y se añadieron
+  `footer.copyright` (`© 2027 Washington Indacochea Delgado · GPL-3.0 ·`) y
+  `footer.chordData` (`Acordes de` / `Chord data from`), en ES y EN.
+- **`App.tsx`** (barra inferior del pie): compone
+  `{copyright} {chordData} <a>chords-db</a> (MIT)` con el enlace SOLO en
+  «chords-db» → `https://github.com/tombatossals/chords-db`
+  (`target="_blank" rel="noopener noreferrer"`), en indigo con subrayado al
+  hover. Resultado en español:
+  **«© 2027 Washington Indacochea Delgado · GPL-3.0 · Acordes de chords-db (MIT)»**
+  y en inglés: «© 2027 … · GPL-3.0 · Chord data from chords-db (MIT)».
+  Se eligió el repo de GitHub porque `third-party/chords-db/` es un submódulo
+  local (no un sitio web); chords-db es MIT © 2016 David Rubert.
+- **Test**: nuevo en `Header.test.tsx` (Footer credit) → el enlace `chords-db`
+  tiene el href/target/rel correctos y el texto completo de la barra.
+  **153 jest + 95 vitest**.
+- Verificado en Chrome (ES y EN): texto exacto y href
+  `https://github.com/tombatossals/chords-db`, `target=_blank`,
+  `rel=noopener noreferrer`.
+
+---
+
 **Estado: LISTO PARA CONTINUAR** ✅

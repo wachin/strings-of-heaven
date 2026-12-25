@@ -365,7 +365,16 @@ export default function App() {
 
         <div className="border-t border-slate-200 dark:border-slate-800">
           <div className={`mx-auto px-4 py-4 text-sm text-slate-500 dark:text-slate-400 ${containerWidth}`}>
-            {t('footer.license')}
+            {t('footer.copyright')} {t('footer.chordData')}{' '}
+            <a
+              href="https://github.com/tombatossals/chords-db"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-indigo-700 underline-offset-2 hover:underline dark:text-indigo-300"
+            >
+              chords-db
+            </a>{' '}
+            (MIT)
           </div>
         </div>
       </footer>
