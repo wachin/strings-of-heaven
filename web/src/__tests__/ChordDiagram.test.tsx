@@ -5,6 +5,7 @@ import { Provider } from 'react-redux';
 import { createAppStore } from '@shared/store';
 import { ChordDiagram } from '../components/ChordDiagram';
 import { InstrumentToggle } from '../components/InstrumentToggle';
+import { GuitarChordDiagram } from '../components/GuitarChordDiagram';
 
 describe('ChordDiagram', () => {
   it('renders a guitar diagram with a descriptive aria-label', () => {
@@ -59,5 +60,29 @@ describe('InstrumentToggle', () => {
     await user.click(pianoButton);
     expect(store.getState().ui.instrument).toBe('piano');
     expect(store.getState().chords.selectedSuffix).toBe('major');
+  });
+});
+describe('GuitarChordDiagram — fret position marker', () => {
+  it('shows only the fret number when the chord starts above the first fret', () => {
+    const { container } = render(
+      <GuitarChordDiagram
+        position={{ frets: [4, 6, 6, 4, 4, 4], fingers: [1, 3, 3, 1, 1, 1], baseFret: 4, barres: [4] }}
+        label="G#m"
+      />,
+    );
+    expect(container.querySelector('text[font-size="16"]')?.textContent).toBe('4');
+    // No "4fr" and no localized words — just the number, like Ultimate Guitar.
+    expect(container.textContent).not.toContain('fr');
+    expect(container.textContent).not.toMatch(/traste/i);
+  });
+
+  it('shows no marker on an open-position chord', () => {
+    const { container } = render(
+      <GuitarChordDiagram
+        position={{ frets: [-1, 3, 2, 0, 1, 0], fingers: [0, 3, 2, 0, 1, 0], baseFret: 1, barres: [] }}
+        label="C"
+      />,
+    );
+    expect(container.querySelector('text[font-size="16"]')).toBeNull();
   });
 });

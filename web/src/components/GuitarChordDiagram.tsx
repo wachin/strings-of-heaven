@@ -83,14 +83,19 @@ export function GuitarChordDiagram({
           className="fill-slate-900"
         />
       ) : (
+        // Position marker, like Ultimate Guitar: only the fret number, to
+        // the right of the top fret — no "fr" / "Traste" suffix, and no
+        // translation needed.
         <text
-          x={layout.stringX(0) - 18}
-          y={(layout.nutY + layout.fretLineY(1)) / 2 + 4}
-          fontSize={12}
+          x={layout.stringX(strings - 1) + 19}
+          y={(layout.nutY + layout.fretLineY(1)) / 2}
+          fontSize={baseFret >= 10 ? 13 : 16}
+          fontWeight={600}
           textAnchor="middle"
+          dominantBaseline="middle"
           className="fill-slate-900"
         >
-          {baseFret}fr
+          {baseFret}
         </text>
       )}
 

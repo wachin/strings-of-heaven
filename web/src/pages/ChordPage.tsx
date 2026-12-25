@@ -5,6 +5,7 @@ import { buildChordNotes } from '@shared/engine/music_theory';
 import { nextPosition, openChord, prevPosition, setPositionIndex } from '@shared/store';
 import {
   selectCurrentPositionIndex,
+  selectDataEpoch,
   selectInstrument,
   selectSelectedChord,
   selectSelectedKey,
@@ -32,12 +33,16 @@ export function ChordPage() {
   const instrument = useAppSelector(selectInstrument);
   const chord = useAppSelector(selectSelectedChord);
   const positionIndex = useAppSelector(selectCurrentPositionIndex);
+  const dataEpoch = useAppSelector(selectDataEpoch);
 
   useEffect(() => {
     if (urlKey !== selectedKey || urlSuffix !== selectedSuffix) {
       dispatch(openChord(urlKey, urlSuffix));
     }
-  }, [urlKey, urlSuffix, selectedKey, selectedSuffix, dispatch]);
+    // dataEpoch: openChord maps the suffix through findEquivalentSuffix, which
+    // falls back to "major" until the chord databases have loaded — without
+    // this the URL /chord/C/minor would show C major on a cold page load.
+  }, [urlKey, urlSuffix, selectedKey, selectedSuffix, dataEpoch, dispatch]);
 
   const { t, chordName } = useI18n();
   const instrumentLabel = t(`instrument.${instrument}` as MessageKey);

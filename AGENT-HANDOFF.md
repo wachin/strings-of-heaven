@@ -1934,4 +1934,36 @@ el pie), solo con sus perfiles.
 
 ---
 
+## 43. Número de traste en los diagramas, estilo Ultimate Guitar (25 dic 2026)
+
+Pedido: el diagrama de guitarra/ukelele mostraba «3fr» (12 px, a la izquierda)
+cuando `baseFret > 1`; el propietario quiere solo el número, más grande, igual
+en ambos idiomas y como en Ultimate Guitar.
+
+- **`GuitarChordDiagram.tsx`**: el marcador ahora es `{baseFret}` (sin «fr» ni
+  «Traste»), **a la derecha** de la primera fila, centrado verticalmente,
+  `fontSize 16` (13 si son dos cifras), `font-weight 600`,
+  `dominantBaseline="middle"`, `x = stringX(última) + 19` (169 en caja 180).
+  No usa i18n: un número es igual en ES y EN. Al probar «Traste 3» horizontal
+  no cabía en el margen de 30 unidades y ensanchar el margen achicaba el
+  mástil, así que se descartó. Se quitó la clave `diagram.baseFret`.
+- Aplica a todos los sitios porque el componente es el mismo: panel
+  (`ChordsPanel`), popover del cuerpo (`ChordVoicing`), página `/chord/…`,
+  miniaturas de posiciones y ukelele (`UkuleleChordDiagram` lo envuelve).
+- Medido en Chrome: G#m muestra «4» en `x=169`, bbox `164.4..173.6`, hueco
+  5.4 unidades con el último punto; «11» (dos cifras) cabe con 0.9. En
+  posición abierta (`baseFret 1`) no hay marcador. Panel y popover del cuerpo
+  de «Adorad al Cordero Santo» (G#m) muestran «4».
+- **Bug extra encontrado al verificar**: abrir `/chord/C/minor` en frío mostraba
+  «C Mayor» — `openChord` (thunk) llama a `findEquivalentSuffix`, que cae a
+  `major` si las bases no cargaron, y el efecto de `ChordPage` no dependía de
+  `dataEpoch`. Se añadió `selectDataEpoch` + `dataEpoch` a las dependencias
+  (mismo patrón que el arreglo de `SongBody`). Ahora `/chord/C/minor` directo
+  abre «C Minor» y `/chord/G#/minor` «G# Minor» con su «4».
+- Tests nuevos: 2 en `ChordDiagram.test.tsx` (solo el número, sin «fr»/
+  «traste»; nada en posición abierta) y `ChordPage.test.tsx` (carga en frío).
+  **153 jest + 99 vitest**.
+
+---
+
 **Estado: LISTO PARA CONTINUAR** ✅
