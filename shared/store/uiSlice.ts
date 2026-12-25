@@ -10,7 +10,7 @@ export interface UiState {
 }
 
 const initialState: UiState = {
-  theme: 'dark',
+  theme: 'light',
   instrument: 'guitar',
   dataEpoch: 0,
 };

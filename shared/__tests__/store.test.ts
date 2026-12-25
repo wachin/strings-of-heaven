@@ -133,11 +133,11 @@ describe('scales slice', () => {
 });
 
 describe('ui slice', () => {
-  it('toggles theme', () => {
+  it('starts in the light theme and toggles to dark', () => {
     const store = createAppStore();
-    expect(selectTheme(store.getState())).toBe('dark');
-    store.dispatch(toggleTheme());
     expect(selectTheme(store.getState())).toBe('light');
+    store.dispatch(toggleTheme());
+    expect(selectTheme(store.getState())).toBe('dark');
   });
 });
 

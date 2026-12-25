@@ -56,18 +56,18 @@ describe('Header', () => {
     }
     expect(within(menu).getByRole('link', { name: 'Sign in' })).toBeInTheDocument();
     expect(within(menu).getByRole('button', { name: 'Change language' })).toBeInTheDocument();
-    expect(within(menu).getByRole('button', { name: 'Switch to light mode' })).toBeInTheDocument();
+    expect(within(menu).getByRole('button', { name: 'Switch to dark mode' })).toBeInTheDocument();
   });
 
   it('switches the theme between the sun and the moon icons', async () => {
     const user = userEvent.setup();
     renderApp();
 
-    // The store starts in dark mode, so the button offers to switch to light.
-    const sun = screen.getByRole('button', { name: 'Switch to light mode' });
-    await user.click(sun);
+    // The store starts in light mode, so the button offers to switch to dark.
+    const moon = screen.getByRole('button', { name: 'Switch to dark mode' });
+    await user.click(moon);
 
-    expect(screen.getByRole('button', { name: 'Switch to dark mode' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Switch to light mode' })).toBeInTheDocument();
   });
 
   it('searches songs from the header box', async () => {

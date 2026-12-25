@@ -1892,4 +1892,21 @@ chords-db a su sitio.
 
 ---
 
+## 41. Tema claro por defecto (25 dic 2026)
+
+Pedido: que el sitio abra por defecto en **tema claro**.
+
+- **`shared/store/uiSlice.ts`**: el estado inicial pasa de `theme: 'dark'` a
+  `theme: 'light'`.
+- Tests actualizados: `store.test.ts` («starts in the light theme and toggles to
+  dark») y `Header.test.tsx` (el botón arranca con la luna «Switch to dark
+  mode» y tras el clic pasa al sol «Switch to light mode»).
+- Verificado en Chrome: al abrir `dark` no está en `<html>`, botón luna
+  «Cambiar a modo oscuro»; clic → oscuro, sol «Cambiar a modo claro»; recargar
+  → vuelve a claro. Captura del inicio en claro revisada. No hay tema guardado
+  en localStorage, así que cada visita arranca en claro.
+- **153 jest + 95 vitest**, tsc y build OK.
+
+---
+
 **Estado: LISTO PARA CONTINUAR** ✅
