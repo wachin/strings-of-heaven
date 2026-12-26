@@ -157,7 +157,7 @@ published for every device.
 
 ```bash
 pip install -r tools/song-editor/requirements.txt   # needs PyQt6
-python tools/song-editor/main.py
+python3 tools/song-editor/main.py
 ```
 
 Review the song, press **Save JSON**, then publish it yourself:
