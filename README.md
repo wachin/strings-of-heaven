@@ -1172,7 +1172,7 @@ place to use the app and to check changes *before* they are published:
 | `/scales`, `/theory` | Scale viewer and music theory reference |
 | `/privacy` | Privacy & cookies page (bilingual) — explains that there are no cookies/analytics, what is stored in the browser and what goes to Supabase on sign-in/submission |
 | `/songs` | Published catalog + the songs **saved in this browser**; search (`?q=` prefilters), edit, delete |
-| `/song/:id` | A single song: clickable chords (hover/tap for the diagram), a **chords panel** with Guitar/Ukulele/Piano tabs (on phones it sits above the lyrics and the body runs edge to edge, like chord sites) |
+| `/song/:id` | A single song: clickable chords (hover/tap for the diagram), a **chords panel** with Guitar/Ukulele/Piano tabs (on phones it sits above the lyrics and the body runs edge to edge, like chord sites). On desktop the content sits in a centred ~888px column — title row, header brand/search aligned to it, while the menu and the «Suggest / All songs» buttons stay at the right edge and the footer spans the full width |
 | `/submit` | **Add or edit a song**, with live preview and chord detection |
 
 Songs added at `/submit` live in this browser's `localStorage`: they are private

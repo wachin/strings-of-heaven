@@ -2279,4 +2279,29 @@ Reporte: el scroll automático funcionaba en escritorio pero **no en el móvil**
 
 ---
 
+## 54. Escritorio: contenido de la canción centrado (26 dic 2026)
+
+El dueño pasó dos capturas (actual vs. deseado) pidiendo que en la versión web
+la colocación vuelva a ser un bloque centrado en vez de ocupar todo el ancho
+(el cambio de §35). Eligió «exactamente como la captura»:
+
+- **Contenido centrado**: en `SongViewPage` las migas, chips, notas, barra de
+  controles y la rejilla cuerpo+panel van dentro de
+  `<div className="mx-auto w-full max-w-[888px] space-y-5">` (≈888 px; en la
+  captura 240..1128 a 1358 px). En móvil no cambia (888 > pantalla).
+- **Fila del título a todo lo ancho** con `md:pl-[max(0px,calc((100%_-_888px)/2))]`:
+  el título queda alineado a la columna y los botones «Sugerir un cambio /
+  Todas las canciones» siguen pegados al borde derecho.
+- **Cabecera**: en rutas `/song/` el contenedor sigue a todo el ancho
+  (`max-w-none`) más `md:pl-[max(0px,calc((100%_-_888px)/2))]` → marca+buscador
+  alineados con la columna; el menú (`ml-auto`) sigue al borde derecho.
+- **Pie y línea «Editada el…»**: a todo lo ancho, sin cambios.
+- La rejilla conserva `lg:grid-cols-[minmax(0,1fr)_clamp(460px,36vw,600px)]`
+  → a 1358 px: cuerpo ~379, panel ~489 (captura: ~400 / ~488).
+- Verificado en Chrome a 1358×1244 (captura comparada con la del dueño) y a
+  360×780 (móvil intacto: marca a 10 px, panel full-bleed, sin scroll
+  horizontal). **158 jest + 113 vitest**, tsc y build OK.
+
+---
+
 **Estado: LISTO PARA CONTINUAR** ✅
