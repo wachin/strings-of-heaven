@@ -258,10 +258,10 @@ export function SongViewPage() {
   // ── Song ───────────────────────────────────────────────────────────────────
   return (
     <section className="space-y-5">
-      {/* Desktop: the song content sits in a centred 888px column (like the
+      {/* Desktop: the song content sits in a centred 928px column (like the
           mock-up); the title row below spans the full width so its buttons stay
           at the right edge, and the last-edited line stays at the left edge. */}
-      <div className="mx-auto w-full max-w-[888px]">
+      <div className="mx-auto w-full max-w-[928px]">
         <nav aria-label="Breadcrumb" className="text-sm">
           <Link to="/songs" className="text-indigo-600 hover:underline dark:text-indigo-400">
             {t('song.breadcrumbSongs')}
@@ -271,7 +271,7 @@ export function SongViewPage() {
         </nav>
       </div>
 
-      <div className="flex flex-wrap items-start justify-between gap-4 md:pl-[max(0px,calc((100%_-_888px)/2))]">
+      <div className="flex flex-wrap items-start justify-between gap-4 md:pl-[max(0px,calc((100%_-_928px)/2))]">
         <div className="min-w-0">
           <h1 className="text-3xl font-bold">{song.title}</h1>
           <p className="mt-1 text-slate-600 dark:text-slate-300">{song.artist}</p>
@@ -303,7 +303,7 @@ export function SongViewPage() {
         </div>
       </div>
 
-      <div className="mx-auto w-full max-w-[888px] space-y-5">
+      <div className="mx-auto w-full max-w-[928px] space-y-5">
       {/* Metadata */}
       <div className="flex flex-wrap gap-1.5">
         {source === 'catalog' && (

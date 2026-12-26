@@ -2304,4 +2304,28 @@ la colocación vuelva a ser un bloque centrado en vez de ocupar todo el ancho
 
 ---
 
+## 55. Columna de la canción 888 → 928 px: 49 caracteres por línea (26 dic 2026)
+
+El dueño pidió «cuerpo un poquito más grueso, que entren cinco caracteres más»
+y que, al moverse el título por el ensanche, se realineara todo a la nueva
+columna. Mandó un mock editado en GIMP; medido: marca en x=216 ≈ (1358−928)/2,
+contenido ~916–928, cuerpo +~5 chars; la densidad de tinta del cuerpo es
+idéntica a la anterior → «más grueso» = el bloque más ancho, **sin** cambiar el
+peso de la fuente (se mantiene 400, 14 px mono, 7,7 px/carácter).
+
+- `SongViewPage.tsx` y `App.tsx`: **888 → 928** en los tres sitios (columna
+  `max-w-[928px]` ×2 y los `md:pl-[max(0px,calc((100%_-_928px)/2))]` de la fila
+  de título y de la cabecera) → todo queda alineado a la columna nueva.
+- Resultado medido a 1358 px (con barra de scroll): marca y título en x=208
+  (≈(1358−15−928)/2), barra 208..1136 (**928**), cuerpo texto **377 px = 49,0
+  caracteres/línea** (antes 44), panel 647..1136 (489, igual), pie a todo lo
+  ancho, botones al borde derecho.
+- La barra de controles no cambia (mismo sitio, misma apariencia, intercambio
+  con el buscador al bajar).
+- Nota: el mock muestra el botón ♯ y acordes con sostenidos (C#m, F#m) porque
+  estaba en ese modo; el modo por defecto sigue siendo ♭.
+- **158 jest + 113 vitest**, tsc y build OK.
+
+---
+
 **Estado: LISTO PARA CONTINUAR** ✅
