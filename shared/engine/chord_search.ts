@@ -20,6 +20,7 @@ import {
   canonicalTypeForSuffix,
   chordDisplayName,
   chordShorthand,
+  enharmonicOf,
   rootSpellings,
   suffixSymbol,
 } from './chord_engine';
@@ -85,6 +86,20 @@ export function chordSearchAliases(chordKey: string, suffix: string): string[] {
   // So "Eb minor" also answers to "D#m", and vice versa.
   for (const spelling of rootSpellings(chordKey)) {
     aliases.add(chordShorthand(spelling, suffix));
+  }
+
+  // Slash chords: the bass answers to its other spelling too ("E/G#" also
+  // matches "E/Ab"), since the data keeps only one of them.
+  const slash = suffix.lastIndexOf('/');
+  if (slash >= 0) {
+    const bass = suffix.slice(slash + 1);
+    const altBass = enharmonicOf(bass);
+    if (altBass) {
+      const altSuffix = `${suffix.slice(0, slash + 1)}${altBass}`;
+      for (const spelling of rootSpellings(chordKey)) {
+        aliases.add(chordShorthand(spelling, altSuffix));
+      }
+    }
   }
 
   const symbol = suffixSymbol(suffix);

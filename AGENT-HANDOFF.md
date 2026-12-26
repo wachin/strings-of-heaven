@@ -2422,4 +2422,37 @@ Pedido: dejar activado por defecto el **sostenido** (♯) en vez del bemol (♭)
 
 ---
 
+## 60. Acordes con bajo (E/G#) en canciones y en /explore (26 dic 2026)
+
+Reporte: en `/song/mi-dios-rojo` el acorde `E/G#` salía como `E` (el diagrama y el
+enlace eran `E major`) y no estaba en `/explore`. En react-chords sí existe
+(`guitar/E/_Gsharp`).
+
+- **Causa**: (1) `resolveChordsFromBody` tiraba el bajo (`"G/B"` → `"G"`), y
+  (2) chords-db guarda el bajo con bemoles (`/Ab`, `/Eb`), mientras react-chords
+  usa `/G#`, `/D#`; además la búsqueda no emparejaba enarmónicos del bajo.
+- **Datos** (`scripts/process_chords.js` + `shared/data/guitar_chords.json`):
+  - la fuente se busca en `CHORDS_DB_LIB`, `third-party/chords-db/lib` o
+    `8vo/chords-db/lib` (donde está la copia del dueño);
+  - `normalizeSuffix()` pasa el bajo a la grafía de react-chords
+    (`Ab→G#`, `Eb→D#`, `A#→Bb`, `Db→C#`, `Gb→F#`) y deduplica → `E/G#` existe
+    ahora (828 acordes / 3.283 posiciones igual que antes; ukelele y piano no
+    traen acordes con bajo). `docs/CHORD_NAMES.md` regenerado.
+- **Motor** (`shared/engine/chord_engine.ts`):
+  - `resolveChordsFromBody` conserva el bajo: `E/G#` → `{note:'E', suffix:'/G#'}`;
+  - `findEquivalentSuffix` empareja el bajo enarmónico (`/Ab` → `/G#`,
+    `m/Ab` → `m/G#`) y los equivalentes de la cabeza del sufijo;
+  - se exporta `enharmonicOf()`.
+- **Buscador** (`shared/engine/chord_search.ts`): alias con el bajo enarmónico →
+  escribir `E/Ab` en /explore encuentra `E/G#`.
+- **Tests**: `chord_engine.test` (+3: resolución del bajo, `resolveChordsFromBody`,
+  displayName), `chord_search.test` (búsqueda por `E/G#` y `E/Ab`; `Cm9/Eb` →
+  `Cm9/D#`), `SongBody.test` (`G/B` → `/chord/G/%2FB`, `E/G#`). **162 jest +
+  116 vitest**.
+- Verificado en Chrome: canción → enlace `/chord/E/%2FG%23`, panel E/G# con
+  notas G#, E, G#, B, E, G#; /explore lista `E/G#`, `m/G#`, `/D#`; búsqueda
+  `E/G#` y `E/Ab` → 1 acorde; página `/chord/E/%2FG%23` → título `E/G#`.
+
+---
+
 **Estado: LISTO PARA CONTINUAR** ✅

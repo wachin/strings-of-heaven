@@ -89,6 +89,11 @@ const ENHARMONIC: Record<string, string> = {
   'A#': 'Bb', Bb: 'A#',
 };
 
+/** The other spelling of a note ("G#" ↔ "Ab"), or undefined. */
+export function enharmonicOf(note: string): string | undefined {
+  return ENHARMONIC[note];
+}
+
 /**
  * Resolve a root note to a key that actually exists in the instrument's
  * database, falling back to its enharmonic spelling when needed.
@@ -180,6 +185,25 @@ export function findEquivalentSuffix(
   if (suffixes.has(suffix)) return suffix;
   const alternative = SUFFIX_EQUIVALENTS[suffix];
   if (alternative && suffixes.has(alternative)) return alternative;
+
+  // Slash chords: the bass of "E/G#" may be stored as "E/Ab" (chords-db names
+  // the bass with flats, the data keeps the react-chords spelling). Try the
+  // enharmonic bass, and the suffix equivalents of the head ("m" ↔ "minor").
+  const slash = suffix.lastIndexOf('/');
+  if (slash >= 0) {
+    const head = suffix.slice(0, slash);
+    const bass = suffix.slice(slash + 1);
+    const altBass = ENHARMONIC[bass];
+    const altHead = SUFFIX_EQUIVALENTS[head];
+    for (const candidate of [
+      altBass ? `${head}/${altBass}` : '',
+      altBass && altHead ? `${altHead}/${altBass}` : '',
+      altHead ? `${altHead}/${bass}` : '',
+    ]) {
+      if (candidate && suffixes.has(candidate)) return candidate;
+    }
+  }
+
   if (suffixes.has('major')) return 'major';
   return [...suffixes][0] ?? 'major';
 }
@@ -310,7 +334,9 @@ export function getUniqueChordsFromBody(body: string): string[] {
  * Same as `getUniqueChordsFromBody` but also resolves each chord name to a
  * `{ note, suffix }` pair that can be fed directly into `getChordPositions`.
  *
- * Slash-chord bass notes are ignored (only the upper chord is resolved).
+ * Slash chords resolve to the database suffix that includes the bass
+ * ("E/G#" → "/G#", or the enharmonic equivalent when the data spells it
+ * differently). The raw token keeps whatever the song wrote.
  *
  * @param body       Raw body text.
  * @param instrument Target instrument — used to validate suffix availability.
@@ -367,11 +393,9 @@ export function resolveChordsFromBody(
   const results: ResolvedChord[] = [];
 
   for (const raw of unique) {
-    // Strip slash bass: "G/B" → work with "G"
-    const upper = raw.split('/')[0];
-
-    // Split root (letter + optional accidental) from suffix
-    const rootMatch = /^([A-G][#b]?)(.*)$/.exec(upper);
+    // Split root (letter + optional accidental) from the rest. The rest keeps
+    // the slash bass when present: "E/G#" → root "E", rawSuffix "/G#".
+    const rootMatch = /^([A-G][#b]?)(.*)$/.exec(raw);
     if (!rootMatch) continue;
 
     const note = rootMatch[1];

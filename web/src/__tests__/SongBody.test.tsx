@@ -56,7 +56,13 @@ describe('SongBody', () => {
   it('maps shorthand suffixes to the chord-database spelling', () => {
     renderBody('Am   G/B');
     expect(screen.getByRole('link', { name: 'Am' })).toHaveAttribute('href', '/chord/A/minor');
-    expect(screen.getByRole('link', { name: 'G/B' })).toHaveAttribute('href', '/chord/G/major');
+    // Slash chords keep their bass: G/B → suffix "/B".
+    expect(screen.getByRole('link', { name: 'G/B' })).toHaveAttribute('href', '/chord/G/%2FB');
+  });
+
+  it('keeps the bass of a slash chord and resolves its enharmonic spelling', () => {
+    renderBody('E/G#');
+    expect(screen.getByRole('link', { name: 'E/G#' })).toHaveAttribute('href', '/chord/E/%2FG%23');
   });
 
   it('shows a chord diagram preview while hovering a chord', async () => {

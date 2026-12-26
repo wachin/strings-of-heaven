@@ -238,13 +238,20 @@ describe('not every inversion exists for every note', () => {
     expect(filterChordsByQuery(getChordsForKey('D', 'guitar'), 'D7/G')).toHaveLength(0);
   });
 
+  it('finds a slash chord by the enharmonic spelling of its bass', () => {
+    const chords = getChordsForKey('E', 'guitar');
+    expect(filterChordsByQuery(chords, 'E/G#').map((c) => c.suffix)).toEqual(['/G#']);
+    // The data stores G#, but the flat spelling of the same bass finds it too.
+    expect(filterChordsByQuery(chords, 'E/Ab').map((c) => c.suffix)).toEqual(['/G#']);
+  });
+
   it('the m9 bass notes differ per root', () => {
     const slur = (key: string) =>
       getChordsForKey(key, 'guitar')
         .map((c) => chordShorthand(key, c.suffix))
         .filter((n) => n.includes('m9/'));
 
-    expect(slur('C')).toEqual(['Cm9/Bb', 'Cm9/Eb']);
+    expect(slur('C')).toEqual(['Cm9/Bb', 'Cm9/D#']);
     expect(slur('D')).toEqual(['Dm9/C', 'Dm9/F']);
   });
 

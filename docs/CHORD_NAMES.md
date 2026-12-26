@@ -45,84 +45,84 @@ See [Chords missing on some notes](#chords-missing-on-some-notes).
 <details>
 <summary><b>C</b> — 70 chords</summary>
 
-`C` · `Cm` · `Cdim` · `Cdim7` · `Csus` · `Csus2` · `Csus4` · `Csus2sus4` · `C7sus4` · `Calt` · `Caug` · `C5` · `C6` · `C69` · `C7` · `C7b5` · `C7/G` · `Caug7` · `C9` · `C9b5` · `Caug9` · `C7b9` · `C7#9` · `C11` · `C9#11` · `C13` · `Cmaj7` · `Cmaj7b5` · `Cmaj7#5` · `Cmaj7sus2` · `Cmaj9` · `Cmaj11` · `Cmaj13` · `Cm6` · `Cm7` · `Cm7b5` · `Cm9` · `Cm69` · `Cm11` · `Cmmaj7` · `Cmmaj7b5` · `Cmmaj9` · `Cmmaj11` · `Cadd9` · `Cadd11` · `Cmadd9` · `Cm9/Bb` · `Cm9/Eb` · `Cm/A` · `Cm/Ab` · `Cm/B` · `Cm/Bb` · `Cm/C#` · `Cm/D` · `Cm/E` · `Cm/Eb` · `Cm/F` · `Cm/F#` · `Cm/G` · `C/A` · `C/Ab` · `C/B` · `C/Bb` · `C/C#` · `C/D` · `C/E` · `C/Eb` · `C/F` · `C/F#` · `C/G`
+`C` · `Cm` · `Cdim` · `Cdim7` · `Csus` · `Csus2` · `Csus4` · `Csus2sus4` · `C7sus4` · `Calt` · `Caug` · `C5` · `C6` · `C69` · `C7` · `C7b5` · `C7/G` · `Caug7` · `C9` · `C9b5` · `Caug9` · `C7b9` · `C7#9` · `C11` · `C9#11` · `C13` · `Cmaj7` · `Cmaj7b5` · `Cmaj7#5` · `Cmaj7sus2` · `Cmaj9` · `Cmaj11` · `Cmaj13` · `Cm6` · `Cm7` · `Cm7b5` · `Cm9` · `Cm69` · `Cm11` · `Cmmaj7` · `Cmmaj7b5` · `Cmmaj9` · `Cmmaj11` · `Cadd9` · `Cadd11` · `Cmadd9` · `Cm9/Bb` · `Cm9/D#` · `Cm/A` · `Cm/G#` · `Cm/B` · `Cm/Bb` · `Cm/C#` · `Cm/D` · `Cm/E` · `Cm/D#` · `Cm/F` · `Cm/F#` · `Cm/G` · `C/A` · `C/G#` · `C/B` · `C/Bb` · `C/C#` · `C/D` · `C/E` · `C/D#` · `C/F` · `C/F#` · `C/G`
 
 </details>
 
 <details>
 <summary><b>C#</b> — 69 chords</summary>
 
-`C#` · `C#m` · `C#dim` · `C#dim7` · `C#sus` · `C#sus2` · `C#sus4` · `C#sus2sus4` · `C#7sus4` · `C#alt` · `C#aug` · `C#5` · `C#6` · `C#69` · `C#7` · `C#7b5` · `C#aug7` · `C#9` · `C#9b5` · `C#aug9` · `C#7b9` · `C#7#9` · `C#11` · `C#9#11` · `C#13` · `C#maj7` · `C#maj7b5` · `C#maj7#5` · `C#maj7sus2` · `C#maj9` · `C#maj11` · `C#maj13` · `C#m6` · `C#m7` · `C#m7b5` · `C#m9` · `C#m69` · `C#m11` · `C#mmaj7` · `C#mmaj7b5` · `C#mmaj9` · `C#mmaj11` · `C#add9` · `C#add11` · `C#madd9` · `C#m9/B` · `C#m9/E` · `C#m/A` · `C#m/Ab` · `C#m/B` · `C#m/Bb` · `C#m/C` · `C#m/D` · `C#m/E` · `C#m/Eb` · `C#m/F` · `C#m/F#` · `C#m/G` · `C#/A` · `C#/Ab` · `C#/B` · `C#/Bb` · `C#/C` · `C#/D` · `C#/E` · `C#/Eb` · `C#/F` · `C#/F#` · `C#/G`
+`C#` · `C#m` · `C#dim` · `C#dim7` · `C#sus` · `C#sus2` · `C#sus4` · `C#sus2sus4` · `C#7sus4` · `C#alt` · `C#aug` · `C#5` · `C#6` · `C#69` · `C#7` · `C#7b5` · `C#aug7` · `C#9` · `C#9b5` · `C#aug9` · `C#7b9` · `C#7#9` · `C#11` · `C#9#11` · `C#13` · `C#maj7` · `C#maj7b5` · `C#maj7#5` · `C#maj7sus2` · `C#maj9` · `C#maj11` · `C#maj13` · `C#m6` · `C#m7` · `C#m7b5` · `C#m9` · `C#m69` · `C#m11` · `C#mmaj7` · `C#mmaj7b5` · `C#mmaj9` · `C#mmaj11` · `C#add9` · `C#add11` · `C#madd9` · `C#m9/B` · `C#m9/E` · `C#m/A` · `C#m/G#` · `C#m/B` · `C#m/Bb` · `C#m/C` · `C#m/D` · `C#m/E` · `C#m/D#` · `C#m/F` · `C#m/F#` · `C#m/G` · `C#/A` · `C#/G#` · `C#/B` · `C#/Bb` · `C#/C` · `C#/D` · `C#/E` · `C#/D#` · `C#/F` · `C#/F#` · `C#/G`
 
 </details>
 
 <details>
 <summary><b>D</b> — 69 chords</summary>
 
-`D` · `Dm` · `Ddim` · `Ddim7` · `Dsus` · `Dsus2` · `Dsus4` · `Dsus2sus4` · `D7sus4` · `Dalt` · `Daug` · `D5` · `D6` · `D69` · `D7` · `D7b5` · `Daug7` · `D9` · `D9b5` · `Daug9` · `D7b9` · `D7#9` · `D11` · `D9#11` · `D13` · `Dmaj7` · `Dmaj7b5` · `Dmaj7#5` · `Dmaj7sus2` · `Dmaj9` · `Dmaj11` · `Dmaj13` · `Dm6` · `Dm7` · `Dm7b5` · `Dm9` · `Dm69` · `Dm11` · `Dmmaj7` · `Dmmaj7b5` · `Dmmaj9` · `Dmmaj11` · `Dadd9` · `Dadd11` · `Dmadd9` · `Dm9/C` · `Dm9/F` · `Dm/A` · `Dm/Ab` · `Dm/B` · `Dm/Bb` · `Dm/C` · `Dm/C#` · `Dm/E` · `Dm/Eb` · `Dm/F` · `Dm/F#` · `Dm/G` · `D/A` · `D/Ab` · `D/B` · `D/Bb` · `D/C` · `D/C#` · `D/E` · `D/Eb` · `D/F` · `D/F#` · `D/G`
+`D` · `Dm` · `Ddim` · `Ddim7` · `Dsus` · `Dsus2` · `Dsus4` · `Dsus2sus4` · `D7sus4` · `Dalt` · `Daug` · `D5` · `D6` · `D69` · `D7` · `D7b5` · `Daug7` · `D9` · `D9b5` · `Daug9` · `D7b9` · `D7#9` · `D11` · `D9#11` · `D13` · `Dmaj7` · `Dmaj7b5` · `Dmaj7#5` · `Dmaj7sus2` · `Dmaj9` · `Dmaj11` · `Dmaj13` · `Dm6` · `Dm7` · `Dm7b5` · `Dm9` · `Dm69` · `Dm11` · `Dmmaj7` · `Dmmaj7b5` · `Dmmaj9` · `Dmmaj11` · `Dadd9` · `Dadd11` · `Dmadd9` · `Dm9/C` · `Dm9/F` · `Dm/A` · `Dm/G#` · `Dm/B` · `Dm/Bb` · `Dm/C` · `Dm/C#` · `Dm/E` · `Dm/D#` · `Dm/F` · `Dm/F#` · `Dm/G` · `D/A` · `D/G#` · `D/B` · `D/Bb` · `D/C` · `D/C#` · `D/E` · `D/D#` · `D/F` · `D/F#` · `D/G`
 
 </details>
 
 <details>
 <summary><b>Eb</b> — 69 chords</summary>
 
-`Eb` · `Ebm` · `Ebdim` · `Ebdim7` · `Ebsus` · `Ebsus2` · `Ebsus4` · `Ebsus2sus4` · `Eb7sus4` · `Ebalt` · `Ebaug` · `Eb5` · `Eb6` · `Eb69` · `Eb7` · `Eb7b5` · `Ebaug7` · `Eb9` · `Eb9b5` · `Ebaug9` · `Eb7b9` · `Eb7#9` · `Eb11` · `Eb9#11` · `Eb13` · `Ebmaj7` · `Ebmaj7b5` · `Ebmaj7#5` · `Ebmaj7sus2` · `Ebmaj9` · `Ebmaj11` · `Ebmaj13` · `Ebm6` · `Ebm7` · `Ebm7b5` · `Ebm9` · `Ebm69` · `Ebm11` · `Ebmmaj7` · `Ebmmaj7b5` · `Ebmmaj9` · `Ebmmaj11` · `Ebadd9` · `Ebadd11` · `Ebmadd9` · `Ebm9/C#` · `Ebm9/F#` · `Ebm/A` · `Ebm/Ab` · `Ebm/B` · `Ebm/Bb` · `Ebm/C` · `Ebm/C#` · `Ebm/D` · `Ebm/E` · `Ebm/F` · `Ebm/F#` · `Ebm/G` · `Eb/A` · `Eb/Ab` · `Eb/B` · `Eb/Bb` · `Eb/C` · `Eb/C#` · `Eb/D` · `Eb/E` · `Eb/F` · `Eb/F#` · `Eb/G`
+`Eb` · `Ebm` · `Ebdim` · `Ebdim7` · `Ebsus` · `Ebsus2` · `Ebsus4` · `Ebsus2sus4` · `Eb7sus4` · `Ebalt` · `Ebaug` · `Eb5` · `Eb6` · `Eb69` · `Eb7` · `Eb7b5` · `Ebaug7` · `Eb9` · `Eb9b5` · `Ebaug9` · `Eb7b9` · `Eb7#9` · `Eb11` · `Eb9#11` · `Eb13` · `Ebmaj7` · `Ebmaj7b5` · `Ebmaj7#5` · `Ebmaj7sus2` · `Ebmaj9` · `Ebmaj11` · `Ebmaj13` · `Ebm6` · `Ebm7` · `Ebm7b5` · `Ebm9` · `Ebm69` · `Ebm11` · `Ebmmaj7` · `Ebmmaj7b5` · `Ebmmaj9` · `Ebmmaj11` · `Ebadd9` · `Ebadd11` · `Ebmadd9` · `Ebm9/C#` · `Ebm9/F#` · `Ebm/A` · `Ebm/G#` · `Ebm/B` · `Ebm/Bb` · `Ebm/C` · `Ebm/C#` · `Ebm/D` · `Ebm/E` · `Ebm/F` · `Ebm/F#` · `Ebm/G` · `Eb/A` · `Eb/G#` · `Eb/B` · `Eb/Bb` · `Eb/C` · `Eb/C#` · `Eb/D` · `Eb/E` · `Eb/F` · `Eb/F#` · `Eb/G`
 
 </details>
 
 <details>
 <summary><b>E</b> — 69 chords</summary>
 
-`E` · `Em` · `Edim` · `Edim7` · `Esus` · `Esus2` · `Esus4` · `Esus2sus4` · `E7sus4` · `Ealt` · `Eaug` · `E5` · `E6` · `E69` · `E7` · `E7b5` · `Eaug7` · `E9` · `E9b5` · `Eaug9` · `E7b9` · `E7#9` · `E11` · `E9#11` · `E13` · `Emaj7` · `Emaj7b5` · `Emaj7#5` · `Emaj7sus2` · `Emaj9` · `Emaj11` · `Emaj13` · `Em6` · `Em7` · `Em7b5` · `Em9` · `Em69` · `Em11` · `Emmaj7` · `Emmaj7b5` · `Emmaj9` · `Emmaj11` · `Eadd9` · `Eadd11` · `Emadd9` · `Em9/D` · `Em9/G` · `Em/A` · `Em/Ab` · `Em/B` · `Em/Bb` · `Em/C` · `Em/C#` · `Em/D` · `Em/Eb` · `Em/F` · `Em/F#` · `Em/G` · `E/A` · `E/Ab` · `E/B` · `E/Bb` · `E/C` · `E/C#` · `E/D` · `E/Eb` · `E/F` · `E/F#` · `E/G`
+`E` · `Em` · `Edim` · `Edim7` · `Esus` · `Esus2` · `Esus4` · `Esus2sus4` · `E7sus4` · `Ealt` · `Eaug` · `E5` · `E6` · `E69` · `E7` · `E7b5` · `Eaug7` · `E9` · `E9b5` · `Eaug9` · `E7b9` · `E7#9` · `E11` · `E9#11` · `E13` · `Emaj7` · `Emaj7b5` · `Emaj7#5` · `Emaj7sus2` · `Emaj9` · `Emaj11` · `Emaj13` · `Em6` · `Em7` · `Em7b5` · `Em9` · `Em69` · `Em11` · `Emmaj7` · `Emmaj7b5` · `Emmaj9` · `Emmaj11` · `Eadd9` · `Eadd11` · `Emadd9` · `Em9/D` · `Em9/G` · `Em/A` · `Em/G#` · `Em/B` · `Em/Bb` · `Em/C` · `Em/C#` · `Em/D` · `Em/D#` · `Em/F` · `Em/F#` · `Em/G` · `E/A` · `E/G#` · `E/B` · `E/Bb` · `E/C` · `E/C#` · `E/D` · `E/D#` · `E/F` · `E/F#` · `E/G`
 
 </details>
 
 <details>
 <summary><b>F</b> — 69 chords</summary>
 
-`F` · `Fm` · `Fdim` · `Fdim7` · `Fsus` · `Fsus2` · `Fsus4` · `Fsus2sus4` · `F7sus4` · `Falt` · `Faug` · `F5` · `F6` · `F69` · `F7` · `F7b5` · `Faug7` · `F9` · `F9b5` · `Faug9` · `F7b9` · `F7#9` · `F11` · `F9#11` · `F13` · `Fmaj7` · `Fmaj7b5` · `Fmaj7#5` · `Fmaj7sus2` · `Fmaj9` · `Fmaj11` · `Fmaj13` · `Fm6` · `Fm7` · `Fm7b5` · `Fm9` · `Fm69` · `Fm11` · `Fmmaj7` · `Fmmaj7b5` · `Fmmaj9` · `Fmmaj11` · `Fadd9` · `Fadd11` · `Fmadd9` · `Fm9/Eb` · `Fm9/Ab` · `Fm/A` · `Fm/Ab` · `Fm/B` · `Fm/Bb` · `Fm/C` · `Fm/C#` · `Fm/D` · `Fm/E` · `Fm/Eb` · `Fm/F#` · `Fm/G` · `F/A` · `F/Ab` · `F/B` · `F/Bb` · `F/C` · `F/C#` · `F/D` · `F/E` · `F/Eb` · `F/F#` · `F/G`
+`F` · `Fm` · `Fdim` · `Fdim7` · `Fsus` · `Fsus2` · `Fsus4` · `Fsus2sus4` · `F7sus4` · `Falt` · `Faug` · `F5` · `F6` · `F69` · `F7` · `F7b5` · `Faug7` · `F9` · `F9b5` · `Faug9` · `F7b9` · `F7#9` · `F11` · `F9#11` · `F13` · `Fmaj7` · `Fmaj7b5` · `Fmaj7#5` · `Fmaj7sus2` · `Fmaj9` · `Fmaj11` · `Fmaj13` · `Fm6` · `Fm7` · `Fm7b5` · `Fm9` · `Fm69` · `Fm11` · `Fmmaj7` · `Fmmaj7b5` · `Fmmaj9` · `Fmmaj11` · `Fadd9` · `Fadd11` · `Fmadd9` · `Fm9/D#` · `Fm9/G#` · `Fm/A` · `Fm/G#` · `Fm/B` · `Fm/Bb` · `Fm/C` · `Fm/C#` · `Fm/D` · `Fm/E` · `Fm/D#` · `Fm/F#` · `Fm/G` · `F/A` · `F/G#` · `F/B` · `F/Bb` · `F/C` · `F/C#` · `F/D` · `F/E` · `F/D#` · `F/F#` · `F/G`
 
 </details>
 
 <details>
 <summary><b>F#</b> — 69 chords</summary>
 
-`F#` · `F#m` · `F#dim` · `F#dim7` · `F#sus` · `F#sus2` · `F#sus4` · `F#sus2sus4` · `F#7sus4` · `F#alt` · `F#aug` · `F#5` · `F#6` · `F#69` · `F#7` · `F#7b5` · `F#aug7` · `F#9` · `F#9b5` · `F#aug9` · `F#7b9` · `F#7#9` · `F#11` · `F#9#11` · `F#13` · `F#maj7` · `F#maj7b5` · `F#maj7#5` · `F#maj7sus2` · `F#maj9` · `F#maj11` · `F#maj13` · `F#m6` · `F#m7` · `F#m7b5` · `F#m9` · `F#m69` · `F#m11` · `F#mmaj7` · `F#mmaj7b5` · `F#mmaj9` · `F#mmaj11` · `F#add9` · `F#add11` · `F#madd9` · `F#m9/E` · `F#m9/A` · `F#m/A` · `F#m/Ab` · `F#m/B` · `F#m/Bb` · `F#m/C` · `F#m/C#` · `F#m/D` · `F#m/E` · `F#m/Eb` · `F#m/F` · `F#m/G` · `F#/A` · `F#/Ab` · `F#/B` · `F#/Bb` · `F#/C` · `F#/C#` · `F#/D` · `F#/E` · `F#/Eb` · `F#/F` · `F#/G`
+`F#` · `F#m` · `F#dim` · `F#dim7` · `F#sus` · `F#sus2` · `F#sus4` · `F#sus2sus4` · `F#7sus4` · `F#alt` · `F#aug` · `F#5` · `F#6` · `F#69` · `F#7` · `F#7b5` · `F#aug7` · `F#9` · `F#9b5` · `F#aug9` · `F#7b9` · `F#7#9` · `F#11` · `F#9#11` · `F#13` · `F#maj7` · `F#maj7b5` · `F#maj7#5` · `F#maj7sus2` · `F#maj9` · `F#maj11` · `F#maj13` · `F#m6` · `F#m7` · `F#m7b5` · `F#m9` · `F#m69` · `F#m11` · `F#mmaj7` · `F#mmaj7b5` · `F#mmaj9` · `F#mmaj11` · `F#add9` · `F#add11` · `F#madd9` · `F#m9/E` · `F#m9/A` · `F#m/A` · `F#m/G#` · `F#m/B` · `F#m/Bb` · `F#m/C` · `F#m/C#` · `F#m/D` · `F#m/E` · `F#m/D#` · `F#m/F` · `F#m/G` · `F#/A` · `F#/G#` · `F#/B` · `F#/Bb` · `F#/C` · `F#/C#` · `F#/D` · `F#/E` · `F#/D#` · `F#/F` · `F#/G`
 
 </details>
 
 <details>
 <summary><b>G</b> — 69 chords</summary>
 
-`G` · `Gm` · `Gdim` · `Gdim7` · `Gsus` · `Gsus2` · `Gsus4` · `Gsus2sus4` · `G7sus4` · `Galt` · `Gaug` · `G5` · `G6` · `G69` · `G7` · `G7b5` · `Gaug7` · `G9` · `G9b5` · `Gaug9` · `G7b9` · `G7#9` · `G11` · `G9#11` · `G13` · `Gmaj7` · `Gmaj7b5` · `Gmaj7#5` · `Gmaj7sus2` · `Gmaj9` · `Gmaj11` · `Gmaj13` · `Gm6` · `Gm7` · `Gm7b5` · `Gm9` · `Gm69` · `Gm11` · `Gmmaj7` · `Gmmaj7b5` · `Gmmaj9` · `Gmmaj11` · `Gadd9` · `Gadd11` · `Gmadd9` · `Gm9/F` · `Gm9/Bb` · `Gm/A` · `Gm/Ab` · `Gm/B` · `Gm/Bb` · `Gm/C` · `Gm/C#` · `Gm/D` · `Gm/E` · `Gm/Eb` · `Gm/F` · `Gm/F#` · `G/A` · `G/Ab` · `G/B` · `G/Bb` · `G/C` · `G/C#` · `G/D` · `G/E` · `G/Eb` · `G/F` · `G/F#`
+`G` · `Gm` · `Gdim` · `Gdim7` · `Gsus` · `Gsus2` · `Gsus4` · `Gsus2sus4` · `G7sus4` · `Galt` · `Gaug` · `G5` · `G6` · `G69` · `G7` · `G7b5` · `Gaug7` · `G9` · `G9b5` · `Gaug9` · `G7b9` · `G7#9` · `G11` · `G9#11` · `G13` · `Gmaj7` · `Gmaj7b5` · `Gmaj7#5` · `Gmaj7sus2` · `Gmaj9` · `Gmaj11` · `Gmaj13` · `Gm6` · `Gm7` · `Gm7b5` · `Gm9` · `Gm69` · `Gm11` · `Gmmaj7` · `Gmmaj7b5` · `Gmmaj9` · `Gmmaj11` · `Gadd9` · `Gadd11` · `Gmadd9` · `Gm9/F` · `Gm9/Bb` · `Gm/A` · `Gm/G#` · `Gm/B` · `Gm/Bb` · `Gm/C` · `Gm/C#` · `Gm/D` · `Gm/E` · `Gm/D#` · `Gm/F` · `Gm/F#` · `G/A` · `G/G#` · `G/B` · `G/Bb` · `G/C` · `G/C#` · `G/D` · `G/E` · `G/D#` · `G/F` · `G/F#`
 
 </details>
 
 <details>
 <summary><b>Ab</b> — 68 chords</summary>
 
-`Ab` · `Abm` · `Abdim` · `Abdim7` · `Absus` · `Absus2` · `Absus4` · `Ab7sus4` · `Abalt` · `Abaug` · `Ab5` · `Ab6` · `Ab69` · `Ab7` · `Ab7b5` · `Abaug7` · `Ab9` · `Ab9b5` · `Abaug9` · `Ab7b9` · `Ab7#9` · `Ab11` · `Ab9#11` · `Ab13` · `Abmaj7` · `Abmaj7b5` · `Abmaj7#5` · `Abmaj7sus2` · `Abmaj9` · `Abmaj11` · `Abmaj13` · `Abm6` · `Abm7` · `Abm7b5` · `Abm9` · `Abm69` · `Abm11` · `Abmmaj7` · `Abmmaj7b5` · `Abmmaj9` · `Abmmaj11` · `Abadd9` · `Abadd11` · `Abmadd9` · `Abm9/F#` · `Abm9/B` · `Abm/A` · `Abm/B` · `Abm/Bb` · `Abm/C` · `Abm/C#` · `Abm/D` · `Abm/E` · `Abm/Eb` · `Abm/F` · `Abm/F#` · `Abm/G` · `Ab/A` · `Ab/B` · `Ab/Bb` · `Ab/C` · `Ab/C#` · `Ab/D` · `Ab/E` · `Ab/Eb` · `Ab/F` · `Ab/F#` · `Ab/G`
+`Ab` · `Abm` · `Abdim` · `Abdim7` · `Absus` · `Absus2` · `Absus4` · `Ab7sus4` · `Abalt` · `Abaug` · `Ab5` · `Ab6` · `Ab69` · `Ab7` · `Ab7b5` · `Abaug7` · `Ab9` · `Ab9b5` · `Abaug9` · `Ab7b9` · `Ab7#9` · `Ab11` · `Ab9#11` · `Ab13` · `Abmaj7` · `Abmaj7b5` · `Abmaj7#5` · `Abmaj7sus2` · `Abmaj9` · `Abmaj11` · `Abmaj13` · `Abm6` · `Abm7` · `Abm7b5` · `Abm9` · `Abm69` · `Abm11` · `Abmmaj7` · `Abmmaj7b5` · `Abmmaj9` · `Abmmaj11` · `Abadd9` · `Abadd11` · `Abmadd9` · `Abm9/F#` · `Abm9/B` · `Abm/A` · `Abm/B` · `Abm/Bb` · `Abm/C` · `Abm/C#` · `Abm/D` · `Abm/E` · `Abm/D#` · `Abm/F` · `Abm/F#` · `Abm/G` · `Ab/A` · `Ab/B` · `Ab/Bb` · `Ab/C` · `Ab/C#` · `Ab/D` · `Ab/E` · `Ab/D#` · `Ab/F` · `Ab/F#` · `Ab/G`
 
 </details>
 
 <details>
 <summary><b>A</b> — 69 chords</summary>
 
-`A` · `Am` · `Adim` · `Adim7` · `Asus` · `Asus2` · `Asus4` · `Asus2sus4` · `A7sus4` · `Aalt` · `Aaug` · `A5` · `A6` · `A69` · `A7` · `A7b5` · `Aaug7` · `A9` · `A9b5` · `Aaug9` · `A7b9` · `A7#9` · `A11` · `A9#11` · `A13` · `Amaj7` · `Amaj7b5` · `Amaj7#5` · `Amaj7sus2` · `Amaj9` · `Amaj11` · `Amaj13` · `Am6` · `Am7` · `Am7b5` · `Am9` · `Am69` · `Am11` · `Ammaj7` · `Ammaj7b5` · `Ammaj9` · `Ammaj11` · `Aadd9` · `Aadd11` · `Amadd9` · `Am9/G` · `Am9/C` · `Am/Ab` · `Am/B` · `Am/Bb` · `Am/C` · `Am/C#` · `Am/D` · `Am/E` · `Am/Eb` · `Am/F` · `Am/F#` · `Am/G` · `A/Ab` · `A/B` · `A/Bb` · `A/C` · `A/C#` · `A/D` · `A/E` · `A/Eb` · `A/F` · `A/F#` · `A/G`
+`A` · `Am` · `Adim` · `Adim7` · `Asus` · `Asus2` · `Asus4` · `Asus2sus4` · `A7sus4` · `Aalt` · `Aaug` · `A5` · `A6` · `A69` · `A7` · `A7b5` · `Aaug7` · `A9` · `A9b5` · `Aaug9` · `A7b9` · `A7#9` · `A11` · `A9#11` · `A13` · `Amaj7` · `Amaj7b5` · `Amaj7#5` · `Amaj7sus2` · `Amaj9` · `Amaj11` · `Amaj13` · `Am6` · `Am7` · `Am7b5` · `Am9` · `Am69` · `Am11` · `Ammaj7` · `Ammaj7b5` · `Ammaj9` · `Ammaj11` · `Aadd9` · `Aadd11` · `Amadd9` · `Am9/G` · `Am9/C` · `Am/G#` · `Am/B` · `Am/Bb` · `Am/C` · `Am/C#` · `Am/D` · `Am/E` · `Am/D#` · `Am/F` · `Am/F#` · `Am/G` · `A/G#` · `A/B` · `A/Bb` · `A/C` · `A/C#` · `A/D` · `A/E` · `A/D#` · `A/F` · `A/F#` · `A/G`
 
 </details>
 
 <details>
 <summary><b>Bb</b> — 69 chords</summary>
 
-`Bb` · `Bbm` · `Bbdim` · `Bbdim7` · `Bbsus` · `Bbsus2` · `Bbsus4` · `Bbsus2sus4` · `Bb7sus4` · `Bbalt` · `Bbaug` · `Bb5` · `Bb6` · `Bb69` · `Bb7` · `Bb7b5` · `Bbaug7` · `Bb9` · `Bb9b5` · `Bbaug9` · `Bb7b9` · `Bb7#9` · `Bb11` · `Bb9#11` · `Bb13` · `Bbmaj7` · `Bbmaj7b5` · `Bbmaj7#5` · `Bbmaj7sus2` · `Bbmaj9` · `Bbmaj11` · `Bbmaj13` · `Bbm6` · `Bbm7` · `Bbm7b5` · `Bbm9` · `Bbm69` · `Bbm11` · `Bbmmaj7` · `Bbmmaj7b5` · `Bbmmaj9` · `Bbmmaj11` · `Bbadd9` · `Bbadd11` · `Bbmadd9` · `Bbm9/Ab` · `Bbm9/C#` · `Bbm/A` · `Bbm/Ab` · `Bbm/B` · `Bbm/C` · `Bbm/C#` · `Bbm/D` · `Bbm/E` · `Bbm/Eb` · `Bbm/F` · `Bbm/F#` · `Bbm/G` · `Bb/A` · `Bb/Ab` · `Bb/B` · `Bb/C` · `Bb/C#` · `Bb/D` · `Bb/E` · `Bb/Eb` · `Bb/F` · `Bb/F#` · `Bb/G`
+`Bb` · `Bbm` · `Bbdim` · `Bbdim7` · `Bbsus` · `Bbsus2` · `Bbsus4` · `Bbsus2sus4` · `Bb7sus4` · `Bbalt` · `Bbaug` · `Bb5` · `Bb6` · `Bb69` · `Bb7` · `Bb7b5` · `Bbaug7` · `Bb9` · `Bb9b5` · `Bbaug9` · `Bb7b9` · `Bb7#9` · `Bb11` · `Bb9#11` · `Bb13` · `Bbmaj7` · `Bbmaj7b5` · `Bbmaj7#5` · `Bbmaj7sus2` · `Bbmaj9` · `Bbmaj11` · `Bbmaj13` · `Bbm6` · `Bbm7` · `Bbm7b5` · `Bbm9` · `Bbm69` · `Bbm11` · `Bbmmaj7` · `Bbmmaj7b5` · `Bbmmaj9` · `Bbmmaj11` · `Bbadd9` · `Bbadd11` · `Bbmadd9` · `Bbm9/G#` · `Bbm9/C#` · `Bbm/A` · `Bbm/G#` · `Bbm/B` · `Bbm/C` · `Bbm/C#` · `Bbm/D` · `Bbm/E` · `Bbm/D#` · `Bbm/F` · `Bbm/F#` · `Bbm/G` · `Bb/A` · `Bb/G#` · `Bb/B` · `Bb/C` · `Bb/C#` · `Bb/D` · `Bb/E` · `Bb/D#` · `Bb/F` · `Bb/F#` · `Bb/G`
 
 </details>
 
 <details>
 <summary><b>B</b> — 69 chords</summary>
 
-`B` · `Bm` · `Bdim` · `Bdim7` · `Bsus` · `Bsus2` · `Bsus4` · `Bsus2sus4` · `B7sus4` · `Balt` · `Baug` · `B5` · `B6` · `B69` · `B7` · `B7b5` · `Baug7` · `B9` · `B9b5` · `Baug9` · `B7b9` · `B7#9` · `B11` · `B9#11` · `B13` · `Bmaj7` · `Bmaj7b5` · `Bmaj7#5` · `Bmaj7sus2` · `Bmaj9` · `Bmaj11` · `Bmaj13` · `Bm6` · `Bm7` · `Bm7b5` · `Bm9` · `Bm69` · `Bm11` · `Bmmaj7` · `Bmmaj7b5` · `Bmmaj9` · `Bmmaj11` · `Badd9` · `Badd11` · `Bmadd9` · `Bm9/A` · `Bm9/D` · `Bm/A` · `Bm/Ab` · `Bm/Bb` · `Bm/C` · `Bm/C#` · `Bm/D` · `Bm/E` · `Bm/Eb` · `Bm/F` · `Bm/F#` · `Bm/G` · `B/A` · `B/Ab` · `B/Bb` · `B/C` · `B/C#` · `B/D` · `B/E` · `B/Eb` · `B/F` · `B/F#` · `B/G`
+`B` · `Bm` · `Bdim` · `Bdim7` · `Bsus` · `Bsus2` · `Bsus4` · `Bsus2sus4` · `B7sus4` · `Balt` · `Baug` · `B5` · `B6` · `B69` · `B7` · `B7b5` · `Baug7` · `B9` · `B9b5` · `Baug9` · `B7b9` · `B7#9` · `B11` · `B9#11` · `B13` · `Bmaj7` · `Bmaj7b5` · `Bmaj7#5` · `Bmaj7sus2` · `Bmaj9` · `Bmaj11` · `Bmaj13` · `Bm6` · `Bm7` · `Bm7b5` · `Bm9` · `Bm69` · `Bm11` · `Bmmaj7` · `Bmmaj7b5` · `Bmmaj9` · `Bmmaj11` · `Badd9` · `Badd11` · `Bmadd9` · `Bm9/A` · `Bm9/D` · `Bm/A` · `Bm/G#` · `Bm/Bb` · `Bm/C` · `Bm/C#` · `Bm/D` · `Bm/E` · `Bm/D#` · `Bm/F` · `Bm/F#` · `Bm/G` · `B/A` · `B/G#` · `B/Bb` · `B/C` · `B/C#` · `B/D` · `B/E` · `B/D#` · `B/F` · `B/F#` · `B/G`
 
 </details>
 
@@ -314,41 +314,41 @@ This matters most for guitar, where chords-db only ships some slash chords:
 |---|---|---|
 | `C7/G` (suffix `7/G`) | 1/12 — `C` | `C#` `D` `Eb` `E` `F` `F#` `G` `Ab` `A` `Bb` `B` |
 | `Cm9/A` (suffix `m9/A`) | 2/12 — `F#` `B` | `C` `C#` `D` `Eb` `E` `F` `G` `Ab` `A` `Bb` |
-| `Cm9/Ab` (suffix `m9/Ab`) | 2/12 — `F` `Bb` | `C` `C#` `D` `Eb` `E` `F#` `G` `Ab` `A` `B` |
 | `Cm9/B` (suffix `m9/B`) | 2/12 — `C#` `Ab` | `C` `D` `Eb` `E` `F` `F#` `G` `A` `Bb` `B` |
 | `Cm9/Bb` (suffix `m9/Bb`) | 2/12 — `C` `G` | `C#` `D` `Eb` `E` `F` `F#` `Ab` `A` `Bb` `B` |
 | `Cm9/C` (suffix `m9/C`) | 2/12 — `D` `A` | `C` `C#` `Eb` `E` `F` `F#` `G` `Ab` `Bb` `B` |
 | `Cm9/C#` (suffix `m9/C#`) | 2/12 — `Eb` `Bb` | `C` `C#` `D` `E` `F` `F#` `G` `Ab` `A` `B` |
 | `Cm9/D` (suffix `m9/D`) | 2/12 — `E` `B` | `C` `C#` `D` `Eb` `F` `F#` `G` `Ab` `A` `Bb` |
+| `Cm9/D#` (suffix `m9/D#`) | 2/12 — `C` `F` | `C#` `D` `Eb` `E` `F#` `G` `Ab` `A` `Bb` `B` |
 | `Cm9/E` (suffix `m9/E`) | 2/12 — `C#` `F#` | `C` `D` `Eb` `E` `F` `G` `Ab` `A` `Bb` `B` |
-| `Cm9/Eb` (suffix `m9/Eb`) | 2/12 — `C` `F` | `C#` `D` `Eb` `E` `F#` `G` `Ab` `A` `Bb` `B` |
 | `Cm9/F` (suffix `m9/F`) | 2/12 — `D` `G` | `C` `C#` `Eb` `E` `F` `F#` `Ab` `A` `Bb` `B` |
 | `Cm9/F#` (suffix `m9/F#`) | 2/12 — `Eb` `Ab` | `C` `C#` `D` `E` `F` `F#` `G` `A` `Bb` `B` |
 | `Cm9/G` (suffix `m9/G`) | 2/12 — `E` `A` | `C` `C#` `D` `Eb` `F` `F#` `G` `Ab` `Bb` `B` |
+| `Cm9/G#` (suffix `m9/G#`) | 2/12 — `F` `Bb` | `C` `C#` `D` `Eb` `E` `F#` `G` `Ab` `A` `B` |
 | `C/A` (suffix `/A`) | 11/12 — `C` `C#` `D` `Eb` `E` `F` `F#` `G` `Ab` `Bb` `B` | `A` |
-| `C/Ab` (suffix `/Ab`) | 11/12 — `C` `C#` `D` `Eb` `E` `F` `F#` `G` `A` `Bb` `B` | `Ab` |
 | `C/B` (suffix `/B`) | 11/12 — `C` `C#` `D` `Eb` `E` `F` `F#` `G` `Ab` `A` `Bb` | `B` |
 | `C/Bb` (suffix `/Bb`) | 11/12 — `C` `C#` `D` `Eb` `E` `F` `F#` `G` `Ab` `A` `B` | `Bb` |
 | `C/C` (suffix `/C`) | 11/12 — `C#` `D` `Eb` `E` `F` `F#` `G` `Ab` `A` `Bb` `B` | `C` |
 | `C/C#` (suffix `/C#`) | 11/12 — `C` `D` `Eb` `E` `F` `F#` `G` `Ab` `A` `Bb` `B` | `C#` |
 | `C/D` (suffix `/D`) | 11/12 — `C` `C#` `Eb` `E` `F` `F#` `G` `Ab` `A` `Bb` `B` | `D` |
+| `C/D#` (suffix `/D#`) | 11/12 — `C` `C#` `D` `E` `F` `F#` `G` `Ab` `A` `Bb` `B` | `Eb` |
 | `C/E` (suffix `/E`) | 11/12 — `C` `C#` `D` `Eb` `F` `F#` `G` `Ab` `A` `Bb` `B` | `E` |
-| `C/Eb` (suffix `/Eb`) | 11/12 — `C` `C#` `D` `E` `F` `F#` `G` `Ab` `A` `Bb` `B` | `Eb` |
 | `C/F` (suffix `/F`) | 11/12 — `C` `C#` `D` `Eb` `E` `F#` `G` `Ab` `A` `Bb` `B` | `F` |
 | `C/F#` (suffix `/F#`) | 11/12 — `C` `C#` `D` `Eb` `E` `F` `G` `Ab` `A` `Bb` `B` | `F#` |
 | `C/G` (suffix `/G`) | 11/12 — `C` `C#` `D` `Eb` `E` `F` `F#` `Ab` `A` `Bb` `B` | `G` |
+| `C/G#` (suffix `/G#`) | 11/12 — `C` `C#` `D` `Eb` `E` `F` `F#` `G` `A` `Bb` `B` | `Ab` |
 | `Cm/A` (suffix `m/A`) | 11/12 — `C` `C#` `D` `Eb` `E` `F` `F#` `G` `Ab` `Bb` `B` | `A` |
-| `Cm/Ab` (suffix `m/Ab`) | 11/12 — `C` `C#` `D` `Eb` `E` `F` `F#` `G` `A` `Bb` `B` | `Ab` |
 | `Cm/B` (suffix `m/B`) | 11/12 — `C` `C#` `D` `Eb` `E` `F` `F#` `G` `Ab` `A` `Bb` | `B` |
 | `Cm/Bb` (suffix `m/Bb`) | 11/12 — `C` `C#` `D` `Eb` `E` `F` `F#` `G` `Ab` `A` `B` | `Bb` |
 | `Cm/C` (suffix `m/C`) | 11/12 — `C#` `D` `Eb` `E` `F` `F#` `G` `Ab` `A` `Bb` `B` | `C` |
 | `Cm/C#` (suffix `m/C#`) | 11/12 — `C` `D` `Eb` `E` `F` `F#` `G` `Ab` `A` `Bb` `B` | `C#` |
 | `Cm/D` (suffix `m/D`) | 11/12 — `C` `C#` `Eb` `E` `F` `F#` `G` `Ab` `A` `Bb` `B` | `D` |
+| `Cm/D#` (suffix `m/D#`) | 11/12 — `C` `C#` `D` `E` `F` `F#` `G` `Ab` `A` `Bb` `B` | `Eb` |
 | `Cm/E` (suffix `m/E`) | 11/12 — `C` `C#` `D` `Eb` `F` `F#` `G` `Ab` `A` `Bb` `B` | `E` |
-| `Cm/Eb` (suffix `m/Eb`) | 11/12 — `C` `C#` `D` `E` `F` `F#` `G` `Ab` `A` `Bb` `B` | `Eb` |
 | `Cm/F` (suffix `m/F`) | 11/12 — `C` `C#` `D` `Eb` `E` `F#` `G` `Ab` `A` `Bb` `B` | `F` |
 | `Cm/F#` (suffix `m/F#`) | 11/12 — `C` `C#` `D` `Eb` `E` `F` `G` `Ab` `A` `Bb` `B` | `F#` |
 | `Cm/G` (suffix `m/G`) | 11/12 — `C` `C#` `D` `Eb` `E` `F` `F#` `Ab` `A` `Bb` `B` | `G` |
+| `Cm/G#` (suffix `m/G#`) | 11/12 — `C` `C#` `D` `Eb` `E` `F` `F#` `G` `A` `Bb` `B` | `Ab` |
 | `Csus2sus4` (suffix `sus2sus4`) | 11/12 — `C` `C#` `D` `Eb` `E` `F` `F#` `G` `A` `Bb` `B` | `Ab` |
 
 ### Ukulele
@@ -367,7 +367,7 @@ Compared on the C root note:
 
 | Chord names found on only one instrument | Names |
 |---|---|
-| Guitar only (29) | `Csus` · `Csus2sus4` · `C7/G` · `Cmaj7sus2` · `Cadd11` · `Cm9/Bb` · `Cm9/Eb` · `Cm/A` · `Cm/Ab` · `Cm/B` · `Cm/Bb` · `Cm/C#` · `Cm/D` · `Cm/E` · `Cm/Eb` · `Cm/F` · `Cm/F#` · `Cm/G` · `C/A` · `C/Ab` · `C/B` · `C/Bb` · `C/C#` · `C/D` · `C/E` · `C/Eb` · `C/F` · `C/F#` · `C/G` |
+| Guitar only (29) | `Csus` · `Csus2sus4` · `C7/G` · `Cmaj7sus2` · `Cadd11` · `Cm9/Bb` · `Cm9/D#` · `Cm/A` · `Cm/G#` · `Cm/B` · `Cm/Bb` · `Cm/C#` · `Cm/D` · `Cm/E` · `Cm/D#` · `Cm/F` · `Cm/F#` · `Cm/G` · `C/A` · `C/G#` · `C/B` · `C/Bb` · `C/C#` · `C/D` · `C/E` · `C/D#` · `C/F` · `C/F#` · `C/G` |
 | Ukulele only (6) | `C7b9#5` · `C13b9` · `C13b5b9` · `Cb13b9` · `Cb13#9` · `Cm9b5` |
 | Piano only (4) | `C7b5b9` · `C7#5b9` · `C7b5#9` · `C7#5#9` |
 

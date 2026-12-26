@@ -7,8 +7,10 @@ import {
   chordExists,
   parseFretString,
   chordDisplayName,
+  chordShorthand,
   findEquivalentSuffix,
   normalizeKey,
+  resolveChordsFromBody,
   setChordDatabases,
   ALL_KEYS,
 } from '../engine/chord_engine';
@@ -165,6 +167,31 @@ describe('display helpers', () => {
     expect(ALL_KEYS).toHaveLength(12);
     expect(ALL_KEYS[0]).toBe('C');
     expect(ALL_KEYS[11]).toBe('B');
+  });
+});
+
+describe('slash chords (bass note)', () => {
+  it('resolves the bass note, including its enharmonic spelling', () => {
+    expect(findEquivalentSuffix('/G#', 'E', 'guitar')).toBe('/G#');
+    expect(findEquivalentSuffix('/Ab', 'E', 'guitar')).toBe('/G#');
+    expect(findEquivalentSuffix('m/Ab', 'E', 'guitar')).toBe('m/G#');
+    expect(findEquivalentSuffix('m/G#', 'E', 'guitar')).toBe('m/G#');
+    expect(chordExists('E', '/G#', 'guitar')).toBe(true);
+    expect(chordExists('E', '/Ab', 'guitar')).toBe(false); // stored spelling is G#
+  });
+
+  it('keeps the bass in resolveChordsFromBody', () => {
+    const resolved = resolveChordsFromBody('E/G#  C#m/B', 'guitar');
+    expect(resolved).toEqual([
+      { raw: 'E/G#', note: 'E', suffix: '/G#' },
+      { raw: 'C#m/B', note: 'C#', suffix: 'm/B' },
+    ]);
+  });
+
+  it('writes the bass with the react-chords spelling in the data', () => {
+    expect(getChord('E', '/G#', 'guitar')?.displayName).toBe('E/G#');
+    expect(getChord('E', '/G#', 'guitar')?.positions.length).toBeGreaterThan(0);
+    expect(chordShorthand('E', '/G#')).toBe('E/G#');
   });
 });
 

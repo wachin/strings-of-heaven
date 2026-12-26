@@ -439,9 +439,15 @@ Two consequences worth knowing:
   on ukulele or piano; the page says so instead of showing an empty grid.
 - **Not every inversion exists for every root, even on guitar.** chords-db only
   ships some slash chords, and the bass note changes with the root: `C7/G` exists
-  but **D has no `7/…` chord at all**; `Cm9/Bb` and `Cm9/Eb` exist while D has
+  but **D has no `7/…` chord at all**; `Cm9/Bb` and `Cm9/D#` exist while D has
   `Dm9/C` and `Dm9/F`. A bass note equal to the root (`C/C`, `Dm/D`) never exists.
   `Ab` also has no `sus2sus4`.
+- **Slash chords are first-class** (`E/G#`, `G/B`, `Cm9/Bb`…): songs keep the bass
+  `as written` in the body, the chords panel and the hover popover, and clicking
+  one opens its own page (`/chord/E/%2FG%23`). The data spells the bass the way
+  the react-chords site does (`/G#`, `/D#`, `/Bb`, `/C#`, `/F#`), and the engine
+  accepts the other enharmonic spelling too — `E/Ab` in a song or in the Explore
+  search finds the `E/G#` diagram.
 
 The search itself is guaranteed complete by
 `shared/__tests__/chord_search.test.ts`: for all 12 notes and all 3 instruments,
@@ -500,7 +506,10 @@ the underlying diagram is the `Db` chord.
 
 The `chords-db` repository is no longer vendored: its datasets were imported once
 and live in `shared/data/`. To regenerate them after a chords-db update, clone the
-source into `third-party/chords-db` and run `npm run process:chords`.
+source into `third-party/chords-db` (or keep a checkout under `8vo/chords-db`, or
+point `CHORDS_DB_LIB` at its `lib/`) and run `npm run process:chords`. The script
+normalises the slash-chord bass to the react-chords spelling (`Ab`→`G#`,
+`Eb`→`D#`) and regenerates `docs/CHORD_NAMES.md` via `npm run docs:chords`.
 
 ---
 
