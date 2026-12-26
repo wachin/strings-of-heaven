@@ -2673,4 +2673,33 @@ y en la unidad de ese idioma (pulgadas) cuando está en inglés.
 
 ---
 
+## 68. Imprimir también en 6,30 × 11,0 cm (móvil) con márgenes de 0,30 cm (26 dic 2026)
+
+Pedido: poder imprimir/guardar en PDF en el tamaño pequeño del Word
+(6,30 × 11,0 cm) con márgenes de 0,30 cm en los cuatro lados.
+
+- `SongActions.tsx`: nuevo **selector de tamaño de papel** (`Tamaño del papel`):
+  `A4` (defecto) y `6,30 × 11,0 cm (móvil)` (ES) / `6.30 × 11.0 cm (mobile)`
+  (EN). Con el tamaño pequeño:
+  - `@page { size: 63mm 110mm; margin: 3mm; }` (la hoja sin padding interior:
+    el margen es exactamente 0,30 cm por lado, en todas las páginas);
+  - se deshabilitan el selector de márgenes (presets de Chrome) y «2 columnas»
+    (a 63 mm dos columnas serían ~22 mm);
+  - la clase `song-print-small` en `<body>` escala título (8 pt), intérprete
+    (6,5 pt), interlineado 1,25 y reduce los márgenes del título/intérprete;
+  - la letra se ajusta a la línea más larga del cuerpo con el ancho útil de
+    57 mm y tope de 8 pt (mínimo 6 pt).
+- `index.css`: reglas `body.song-print-small …` para lo anterior.
+- **Verificado** (printToPDF, `preferCSSPageSize`): «Al que está sentado en el
+  trono» → página 63 × 110 mm (179,04 × 312 pt), márgenes medidos izq 2,9 mm /
+  sup 3,7 mm (3 mm + ascendente), 3 páginas (igual que el DOCX de referencia);
+  «Cuan grande es Dios, El (A#)» → 8 pt, paso ~10 pt, 26 líneas en la página 1,
+  4 páginas. Estilo revisado en la captura de la página 1.
+- **Tests**: `SongActions.test` (+1: selector de papel, deshabilitado de
+  márgenes/2 columnas con el pequeño, `@page` de 63×110 con 3 mm, clase
+  `song-print-small`, fuente 8,0 pt, y limpieza). **164 jest + 136 vitest**,
+  tsc, build y CI.
+
+---
+
 **Estado: LISTO PARA CONTINUAR** ✅

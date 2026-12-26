@@ -88,4 +88,25 @@
     column-gap: 12mm;
     font-size: var(--song-print-cols-font, 9pt);
   }
+
+  /* Small "phone" page (6.30 × 11.0 cm, 0.30 cm margins from @page): no
+     inner padding (the 3 mm margin is the whole margin) and type scaled like
+     the Word export. */
+  body.song-print.song-print-small .song-print-area {
+    padding: 0;
+  }
+
+  body.song-print.song-print-small .song-print-title {
+    margin: 0 0 1mm;
+    font-size: 8pt;
+  }
+
+  body.song-print.song-print-small .song-print-artist {
+    margin: 0 0 1.5mm;
+    font-size: 6.5pt;
+  }
+
+  body.song-print.song-print-small .song-print-body {
+    line-height: 1.25;
+  }
 }

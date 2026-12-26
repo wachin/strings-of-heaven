@@ -177,6 +177,9 @@ export const en = {
   'songActions.marginNormal': 'Normal',
   'songActions.marginModerate': 'Moderate',
   'songActions.marginWide': 'Wide',
+  'songActions.paperAria': 'Paper size',
+  'songActions.paperA4': 'A4',
+  'songActions.paperSmall': '6.30 × 11.0 cm (mobile)',
 
   // ── Submit / edit / suggest form ────────────────────────────────────────
   'submit.titleNew': 'Submit a song',
@@ -598,6 +601,9 @@ export const es: Record<MessageKey, string> = {
   'songActions.marginNormal': 'Normal',
   'songActions.marginModerate': 'Moderado',
   'songActions.marginWide': 'Ancho',
+  'songActions.paperAria': 'Tamaño del papel',
+  'songActions.paperA4': 'A4',
+  'songActions.paperSmall': '6,30 × 11,0 cm (móvil)',
 
   // ── Submit / edit / suggest form ────────────────────────────────────────
   'submit.titleNew': 'Enviar una canción',

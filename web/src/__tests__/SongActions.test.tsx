@@ -124,6 +124,43 @@ describe('SongActions', () => {
     localStorage.removeItem('soh.language');
   });
 
+  it('prints the 6.30 × 11.0 cm page with 0.30 cm margins', async () => {
+    let styleDuring: string | null = null;
+    let classesDuring: string[] = [];
+    let fontDuring = '';
+    const print = vi.spyOn(window, 'print').mockImplementation(() => {
+      styleDuring = document.getElementById('song-print-margin')?.textContent ?? null;
+      classesDuring = [...document.body.classList];
+      fontDuring = document.documentElement.style.getPropertyValue('--song-print-col-font');
+    });
+    const user = userEvent.setup();
+    render(<SongActions {...SONG} />);
+
+    const paper = screen.getByRole('combobox', { name: 'Paper size' });
+    expect(paper).toHaveValue('a4');
+    expect(Array.from((paper as HTMLSelectElement).options).map((o) => o.textContent)).toEqual([
+      'A4',
+      '6.30 × 11.0 cm (mobile)',
+    ]);
+
+    await user.selectOptions(paper, 'small');
+    // One column only, and the margin presets do not apply to the small page.
+    expect(screen.getByRole('combobox', { name: 'Print margin size' })).toBeDisabled();
+    expect(screen.getByRole('checkbox', { name: 'Print on A4 in two columns' })).toBeDisabled();
+
+    await user.click(screen.getByRole('button', { name: 'Print on A4 (one column)' }));
+
+    expect(print).toHaveBeenCalledTimes(1);
+    expect(styleDuring).toBe('@page { size: 63mm 110mm; margin: 3mm; }');
+    expect(classesDuring).toContain('song-print-small');
+    expect(classesDuring).not.toContain('song-print-twocols');
+    // Fitted to the longest line (16), capped at 8 pt for the small page.
+    expect(fontDuring).toBe('8.0pt');
+    // Everything is removed after printing.
+    expect(document.body.classList.contains('song-print-small')).toBe(false);
+    expect(document.getElementById('song-print-margin')).toBeNull();
+  });
+
   it('prints one column when the checkbox is off', async () => {
     let seen: string[] = [];
     const print = vi.spyOn(window, 'print').mockImplementation(() => {

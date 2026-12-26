@@ -87,6 +87,18 @@ const PRINT_MARGINS = {
 type PrintMargin = keyof typeof PRINT_MARGINS;
 
 const A4_WIDTH_MM = 210;
+/**
+ * The small "phone" page (same size as the Word export): 6.30 × 11.0 cm with
+ * 0.30 cm margins on every side.
+ */
+const SMALL_PAGE_WIDTH_MM = 63;
+const SMALL_PAGE_HEIGHT_MM = 110;
+const SMALL_PAGE_MARGIN_MM = 3;
+const PAPER_SIZES = {
+  a4: { widthMm: A4_WIDTH_MM, label: 'songActions.paperA4' },
+  small: { widthMm: SMALL_PAGE_WIDTH_MM, label: 'songActions.paperSmall' },
+} as const;
+type PaperSize = keyof typeof PAPER_SIZES;
 const PRINT_PADDING_MM = 5;
 const PRINT_COLUMN_GAP_MM = 12;
 /** Monospace advance ≈ 0.6 em; 1 pt = 0.3528 mm. */
@@ -98,9 +110,9 @@ const CHAR_EM = 0.6;
  * readable range (6–10 pt). Longer margins narrow the columns, so the type has
  * to shrink a little to avoid broken chord lines.
  */
-function fitFontPt(widthMm: number, longestLine: number): number {
+function fitFontPt(widthMm: number, longestLine: number, maxPt = 10): number {
   const size = widthMm / (Math.max(1, longestLine) * CHAR_EM * PT_TO_MM);
-  return Math.min(10, Math.max(6, size));
+  return Math.min(maxPt, Math.max(6, size));
 }
 
 /**
@@ -132,6 +144,7 @@ export function SongActions({ title, artist, body, songKey }: SongActionsProps) 
   const [copied, setCopied] = useState(false);
   const [twoColumns, setTwoColumns] = useState(false);
   const [margin, setMargin] = useState<PrintMargin>('normal');
+  const [paper, setPaper] = useState<PaperSize>('a4');
   const timer = useRef<number | null>(null);
   const song: SongExportInput = { title, artist, body, key: songKey };
 
@@ -156,35 +169,51 @@ export function SongActions({ title, artist, body, songKey }: SongActionsProps) 
   }
 
   function handlePrint() {
-    document.body.classList.toggle('song-print-twocols', twoColumns);
-    const chosen = PRINT_MARGINS[margin];
-    const topBottomMm = chosen.topBottom * MM_PER_INCH;
-    const leftRightMm = chosen.leftRight * MM_PER_INCH;
-    // The 5 mm sheet padding is already part of the preset total.
-    const pageMargin = (mm: number) => Number((mm - PRINT_PADDING_MM).toFixed(2));
-    // Override the CSS @page margin with the chosen preset for this print.
+    const small = paper === 'small';
+    // The small phone page is always one column (two columns would be ~22 mm).
+    document.body.classList.toggle('song-print-twocols', twoColumns && !small);
+    document.body.classList.toggle('song-print-small', small);
+
     const pageStyle = document.createElement('style');
     pageStyle.id = 'song-print-margin';
-    pageStyle.textContent =
-      `@page { size: A4 portrait; margin: ${pageMargin(topBottomMm)}mm ` +
-      `${pageMargin(leftRightMm)}mm; }`;
+    let textWidth: number;
+    if (small) {
+      // 6.30 × 11.0 cm page with 0.30 cm margins on every side.
+      pageStyle.textContent =
+        `@page { size: ${SMALL_PAGE_WIDTH_MM}mm ${SMALL_PAGE_HEIGHT_MM}mm; ` +
+        `margin: ${SMALL_PAGE_MARGIN_MM}mm; }`;
+      textWidth = SMALL_PAGE_WIDTH_MM - 2 * SMALL_PAGE_MARGIN_MM;
+    } else {
+      const chosen = PRINT_MARGINS[margin];
+      const topBottomMm = chosen.topBottom * MM_PER_INCH;
+      const leftRightMm = chosen.leftRight * MM_PER_INCH;
+      // The 5 mm sheet padding is already part of the preset total.
+      const pageMargin = (mm: number) => Number((mm - PRINT_PADDING_MM).toFixed(2));
+      // Override the CSS @page margin with the chosen preset for this print.
+      pageStyle.textContent =
+        `@page { size: A4 portrait; margin: ${pageMargin(topBottomMm)}mm ` +
+        `${pageMargin(leftRightMm)}mm; }`;
+      textWidth = A4_WIDTH_MM - 2 * leftRightMm - 2 * PRINT_PADDING_MM;
+    }
     document.head.appendChild(pageStyle);
 
     // Fit the longest line: the wider the margins, the narrower the columns.
     const longestLine = Math.max(1, ...body.split('\n').map((line) => line.length));
-    const textWidth = A4_WIDTH_MM - 2 * leftRightMm - 2 * PRINT_PADDING_MM;
-    const columnWidth = (textWidth - PRINT_COLUMN_GAP_MM) / 2;
     document.documentElement.style.setProperty(
       '--song-print-col-font',
-      `${fitFontPt(textWidth, longestLine).toFixed(1)}pt`,
+      `${fitFontPt(textWidth, longestLine, small ? 8 : 10).toFixed(1)}pt`,
     );
-    document.documentElement.style.setProperty(
-      '--song-print-cols-font',
-      `${fitFontPt(columnWidth, longestLine).toFixed(1)}pt`,
-    );
+    if (!small) {
+      const columnWidth = (textWidth - PRINT_COLUMN_GAP_MM) / 2;
+      document.documentElement.style.setProperty(
+        '--song-print-cols-font',
+        `${fitFontPt(columnWidth, longestLine).toFixed(1)}pt`,
+      );
+    }
 
     const cleanup = () => {
       document.body.classList.remove('song-print-twocols');
+      document.body.classList.remove('song-print-small');
       pageStyle.remove();
       document.documentElement.style.removeProperty('--song-print-col-font');
       document.documentElement.style.removeProperty('--song-print-cols-font');
@@ -232,7 +261,9 @@ export function SongActions({ title, artist, body, songKey }: SongActionsProps) 
         {t('songActions.print')}
       </button>
       <label
-        className="inline-flex cursor-pointer items-center gap-1 text-[11px] text-slate-600 dark:text-slate-300"
+        className={`inline-flex items-center gap-1 text-[11px] text-slate-600 dark:text-slate-300 ${
+          paper === 'small' ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'
+        }`}
         title={t('songActions.twoColumnsAria')}
       >
         <input
@@ -240,16 +271,31 @@ export function SongActions({ title, artist, body, songKey }: SongActionsProps) 
           checked={twoColumns}
           onChange={(event) => setTwoColumns(event.target.checked)}
           aria-label={t('songActions.twoColumnsAria')}
+          disabled={paper === 'small'}
           className="h-3.5 w-3.5"
         />
         {t('songActions.twoColumns')}
       </label>
       <select
+        aria-label={t('songActions.paperAria')}
+        title={t('songActions.paperAria')}
+        value={paper}
+        onChange={(event) => setPaper(event.target.value as PaperSize)}
+        className="rounded-md border border-slate-300 bg-white px-1 py-0.5 text-[11px] leading-tight text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+      >
+        {(Object.keys(PAPER_SIZES) as PaperSize[]).map((id) => (
+          <option key={id} value={id}>
+            {t(PAPER_SIZES[id].label)}
+          </option>
+        ))}
+      </select>
+      <select
         aria-label={t('songActions.marginAria')}
         title={t('songActions.marginAria')}
         value={margin}
+        disabled={paper === 'small'}
         onChange={(event) => setMargin(event.target.value as PrintMargin)}
-        className="rounded-md border border-slate-300 bg-white px-1 py-0.5 text-[11px] leading-tight text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+        className="rounded-md border border-slate-300 bg-white px-1 py-0.5 text-[11px] leading-tight text-slate-700 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
       >
         {(Object.keys(PRINT_MARGINS) as PrintMargin[]).map((id) => {
           const preset = PRINT_MARGINS[id];
