@@ -2231,4 +2231,30 @@ Pedido: que la velocidad suba de 3% en 3%.
 
 ---
 
+## 52. Scroll automático continuo (subpíxel) y multiplicador 4,2 (26 dic 2026)
+
+Reporte: al pulsar ⊕ de la velocidad el texto «subía y bajaba» en cada paso, no
+era movimiento continuo.
+
+- **Causa**: Chrome redondea cada operación de scroll a píxeles CSS enteros
+  (`scrollTo(0, 0.25)` → 0, `0.5` → 1, `10.3` → 10) y **no acumula** deltas
+  fraccionarios de `scrollBy` (20 × `scrollBy(0, 0.1)` → 0; 10 × 0.6 → 10). A
+  3% (6 px/s) el scroll avanzaba 1 px cada ~160 ms (medido: 309→310→311…): una
+  escalera.
+- **Arreglo** (`SongViewPage.tsx`): se mantiene la posición deseada `pos` (float);
+  la ventana se mueve solo a `Math.floor(pos)` y el **resto fraccionario** se
+  aplica al envoltorio del cuerpo con `transform: translateY(-frac px)`
+  (`ref={bodyRef}`) — el compositor sí pinta fracciones, así que el texto se
+  desliza (medido: scroll 310 con translateY −0.30, −0.72; 311 con −0.35…).
+  Al parar o llegar al final se limpia el transform; si el usuario hace scroll
+  a mano (`window.scrollY !== wholeScroll`) se resincroniza `pos`.
+- **Multiplicador**: por indicación del dueño (usar valores no enteros, hasta
+  ~4 o algo más) la velocidad pasa de `% × 2` a **`% × 4.2` px/s**: 3% = 12.6
+  px/s, 99% ≈ 415.8 px/s. Medido en Chrome: 12.6 px/s a 3%.
+- `requestAnimationFrame` con `dt` limitado a 120 ms (evita saltos al volver de
+  pestaña en segundo plano).
+- Sin tests nuevos (bucle visual); **158 jest + 113 vitest**, tsc y build OK.
+
+---
+
 **Estado: LISTO PARA CONTINUAR** ✅

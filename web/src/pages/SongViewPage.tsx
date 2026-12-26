@@ -43,6 +43,7 @@ export function SongViewPage() {
   const dispatch = useAppDispatch();
   const controls = useAppSelector(selectSongControls);
   const barRef = useRef<HTMLDivElement>(null);
+  const bodyRef = useRef<HTMLDivElement>(null);
 
   const [localSong, setLocalSong] = useState<SongEntry | null>(null);
   const [loadingLocal, setLoadingLocal] = useState(true);
@@ -82,36 +83,70 @@ export function SongViewPage() {
   );
 
   // ── Auto-scroll ────────────────────────────────────────────────────────────
-  // 0% stops; 10% = 20 px/s, 100% = 200 px/s (linear, 10% steps). The pixel
-  // remainder is carried between frames so slow speeds still move smoothly.
+  // 0% stops; 3% = 12.6 px/s … 99% ≈ 416 px/s (speed × 4.2 px/s, 3% steps).
+  //
+  // Chrome snaps window scroll to whole CSS pixels and does not accumulate
+  // fractional deltas of scrollBy, so scrolling only integer pixels looked like a
+  // staircase (1 px every ~160 ms at 3%). We keep the window on the integer
+  // part and move the song body by the fractional remainder with a CSS
+  // transform — the compositor renders fractions, so the text glides instead
+  // of jumping.
   useEffect(() => {
     if (!song || controls.speed <= 0) return;
-    const pxPerSecond = controls.speed * 2;
+    const pxPerSecond = controls.speed * 4.2;
     let raf = 0;
     let last = performance.now();
-    let carry = 0;
+    let pos = window.scrollY;
+    let wholeScroll = window.scrollY;
+
+    const apply = (p: number) => {
+      const whole = Math.floor(p);
+      const frac = p - whole;
+      if (whole !== wholeScroll) {
+        wholeScroll = whole;
+        window.scrollTo(0, whole);
+      }
+      const el = bodyRef.current;
+      if (el) el.style.transform = frac > 0 ? `translateY(${-frac}px)` : '';
+    };
+
+    const resetTransform = () => {
+      const el = bodyRef.current;
+      if (el) el.style.transform = '';
+    };
 
     const step = (now: number) => {
       const dt = Math.min(now - last, 120) / 1000;
       last = now;
-      carry += pxPerSecond * dt;
-      const whole = Math.floor(carry);
-      if (whole >= 1) {
-        carry -= whole;
-        window.scrollBy(0, whole);
+
+      // Someone scrolled by hand: continue from where the page really is.
+      if (window.scrollY !== wholeScroll) {
+        wholeScroll = window.scrollY;
+        pos = wholeScroll;
       }
-      const atBottom =
-        window.innerHeight + window.scrollY >=
-        document.documentElement.scrollHeight - 1;
-      if (atBottom) {
-        // Reached the end: stop and show 0% again.
+
+      pos += pxPerSecond * dt;
+      const maxPos = Math.max(
+        0,
+        document.documentElement.scrollHeight - window.innerHeight,
+      );
+      if (pos >= maxPos) {
+        // Reached the end: stop, drop the fractional offset and show 0%.
+        pos = maxPos;
+        apply(pos);
+        resetTransform();
         dispatch(speedBy(-controls.speed));
         return;
       }
+      apply(pos);
       raf = requestAnimationFrame(step);
     };
     raf = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(raf);
+    return () => {
+      cancelAnimationFrame(raf);
+      resetTransform();
+      if (wholeScroll !== window.scrollY) window.scrollTo(0, wholeScroll);
+    };
   }, [song, controls.speed, dispatch]);
 
   // ── Swap the search box for the controls bar ────────────────────────────────
@@ -305,7 +340,10 @@ export function SongViewPage() {
             onInstrumentChange={setChordInstrument}
           />
         </div>
-        <div className="-mx-4 order-2 min-w-0 overflow-x-auto px-2 py-2 lg:order-1 lg:mx-0 lg:rounded-xl lg:border lg:border-slate-200 lg:bg-white lg:p-5 lg:dark:border-slate-800 lg:dark:bg-slate-900">
+        <div
+          ref={bodyRef}
+          className="-mx-4 order-2 min-w-0 overflow-x-auto px-2 py-2 lg:order-1 lg:mx-0 lg:rounded-xl lg:border lg:border-slate-200 lg:bg-white lg:p-5 lg:dark:border-slate-800 lg:dark:bg-slate-900"
+        >
           <SongBody body={displayedBody} instrument={chordInstrument} />
         </div>
       </div>
