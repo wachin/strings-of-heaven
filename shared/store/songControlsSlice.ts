@@ -4,15 +4,16 @@ import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 export const MIN_SEMITONES = -7;
 export const MAX_SEMITONES = 7;
 /** Each press of ⊕ / ⊖ moves the scroll speed by this many percent. */
-export const SPEED_STEP = 10;
-export const MAX_SPEED_PERCENT = 100;
+export const SPEED_STEP = 3;
+/** Highest speed in %: the largest multiple of SPEED_STEP below 100 (99). */
+export const MAX_SPEED_PERCENT = 99;
 
 export interface SongControlsState {
   /** Semitone offset, MIN_SEMITONES..MAX_SEMITONES. */
   semitones: number;
   /** Spell accidentals as sharps (♯) instead of flats (♭). */
   useSharps: boolean;
-  /** Auto-scroll speed in percent: 0 = stopped, 0..100 in steps of 10. */
+  /** Auto-scroll speed in percent: 0 = stopped, 0..99 in steps of 3. */
   speed: number;
   /**
    * True while the controls bar has replaced the header search box (scrolling

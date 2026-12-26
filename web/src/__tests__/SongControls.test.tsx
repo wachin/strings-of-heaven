@@ -45,22 +45,22 @@ describe('SongControls', () => {
     expect(down).toBeDisabled();
   });
 
-  it('moves the scroll speed in steps of 10% and stops at 0 and 100', async () => {
+  it('moves the scroll speed in steps of 3% and stops at 0 and 99', async () => {
     const user = userEvent.setup();
     renderControls();
     const faster = screen.getByRole('button', { name: 'Faster scroll' });
     const slower = screen.getByRole('button', { name: 'Slower scroll' });
 
     await user.click(faster);
-    expect(value('10%')).toBeInTheDocument();
+    expect(value('3%')).toBeInTheDocument();
     await user.click(faster);
-    expect(value('20%')).toBeInTheDocument();
+    expect(value('6%')).toBeInTheDocument();
 
-    for (let i = 0; i < 10; i++) await user.click(faster);
-    expect(value('100%')).toBeInTheDocument();
+    for (let i = 0; i < 35; i++) await user.click(faster);
+    expect(value('99%')).toBeInTheDocument();
     expect(faster).toBeDisabled();
 
-    for (let i = 0; i < 12; i++) await user.click(slower);
+    for (let i = 0; i < 40; i++) await user.click(slower);
     expect(value('0%')).toBeInTheDocument();
     expect(slower).toBeDisabled();
   });

@@ -2214,4 +2214,21 @@ de Lucide como referencia y no quiere depender de su licencia).
 
 ---
 
+## 51. Velocidad de scroll en pasos de 3% (26 dic 2026)
+
+Pedido: que la velocidad suba de 3% en 3%.
+
+- **`shared/store/songControlsSlice.ts`**: `SPEED_STEP` 10 → **3** y
+  `MAX_SPEED_PERCENT` 100 → **99** (el mayor múltiplo de 3 por debajo de 100,
+  para que subir y bajar den la misma secuencia: 0, 3, 6 … 99).
+- **`SongControls.tsx`**: no cambia (usa `SPEED_STEP` y `MAX_SPEED_PERCENT` del
+  slice); el botón ⊕ se desactiva a los 99%.
+- **`SongViewPage.tsx`**: la velocidad sigue en `speed * 2` px/s → 3% = 6 px/s,
+  99% = 198 px/s.
+- **Test** (`SongControls.test.tsx`): pasos 3%/6%, tope 99% (⊕ deshabilitado) y
+  vuelta a 0% (⊖ deshabilitado). **158 jest + 113 vitest**.
+- README actualizado (pasos de 3%, 3% = 6 px/s, 99% = 198 px/s).
+
+---
+
 **Estado: LISTO PARA CONTINUAR** ✅
