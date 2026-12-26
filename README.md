@@ -25,6 +25,7 @@ Strings Of Heaven lets musicians look up chord diagrams, explore scales, learn m
 - **Piano diagrams** — keyboard SVG with highlighted keys and scale-degree labels per chord
 - **Scale viewer** — visualize notes of any scale on the fretboard (major, natural minor, harmonic minor, pentatonic, and all 7 Greek modes)
 - **Music theory** — reference for intervals, chord formulas, scale harmonization, and modes
+- **Piano tutorial** — a 17-lesson beginner course for 8–15 year olds (posture, fingers, chords, scale, arpeggios, left hand, sharps/flats, two worship songs, practice routine) with illustrated keyboards; full text in Spanish and English. Linked from the footer's **Discover** section ("Tutorial de piano" / "Piano tutorial") at `/tutorial`
 - **Dark / light mode**
 - **Offline-first** — all chord data is bundled locally; no external API calls required
 
@@ -38,7 +39,7 @@ Strings Of Heaven lets musicians look up chord diagrams, explore scales, learn m
   Scales, Theory, the account options (Sign in / My submissions / Review / Sign
   out), ES / EN and the theme toggle.
 - **Desktop:** the sections **Home / Songs / Submit** are in the bar; *Explore,
-  Scales* and *Theory* live in the footer ("Discover") and in the phone menu.
+  Scales*, *Theory* and the *Piano tutorial* live in the footer ("Discover") and in the phone menu.
 - **On a song**, scrolling down past the controls bar **swaps the search box
   for that bar** (transpose / auto-scroll / ♭♯); it stays in the header while
   you keep scrolling down and gives the search box back when you scroll up.
@@ -373,16 +374,18 @@ Database: PostgreSQL       → Railway/Supabase
 ├── app/                  # React Native — Android & iOS  (Phase 3, not created yet)
 ├── web/                  # ✓ React + Redux SPA (Vite) — deployed to GitHub Pages
 │   ├── src/
-│   │   ├── pages/        # Home, Explore, Chord, Scales, Theory, Songs, SongView, SubmitSong, Login, MySubmissions, Review
+│   │   ├── pages/        # Home, Explore, Chord, Scales, Theory, Tutorial, Songs, SongView, SubmitSong, Login, MySubmissions, Review
+│   │   ├── tutorial/     # tutorial.es.html + tutorial.en.html (converted from tutorials/piano/*.md)
 │   │   ├── components/   # diagrams, selectors, SongBody (clickable chords)
 │   │   ├── hooks/        # usePageTitle, useSongStorage, useAuth, usePublishedCatalog
 │   │   ├── data/         # catalogSongs.ts — bundles shared/data/catalog/*.json
 │   │   ├── i18n/         # English/Spanish dictionary, language detection, useI18n
 │   │   ├── supabase/     # client.ts + moderation.ts (auth, submissions API)
 │   │   └── __tests__/    # vitest tests
-│   ├── public/           # favicon.svg, favicon.ico + PNGs, apple-touch-icon.png
+│   ├── public/           # favicon.svg, favicon.ico + PNGs, apple-touch-icon.png, tutorial-piano/ (images + en/)
 │   ├── index.html
 │   └── vite.config.ts    # base path, dev server host, 404.html SPA fallback, catalog watch
+├── tutorials/            # ✓ piano tutorial sources: md (ES/EN), image generator, SVG sources, HTML converter
 ├── shared/               # ✓ platform-agnostic code (web today, app later)
 │   ├── engine/
 │   │   ├── chord_engine.ts     # chord lookup, position parsing, lazy data load

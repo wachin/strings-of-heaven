@@ -2784,4 +2784,51 @@ papel · márgenes) que van arriba del cuerpo.
 
 ---
 
+## 72. Tutorial de piano en la web (ES / EN) con enlace en «DESCUBRE» (26 dic 2026)
+
+El dueño dejó un tutorial de piano en `8vo/Tutorial de piano/` (carpeta ignorada
+por git): `tutorial-piano.md` (734 líneas, 17 clases, 20 imágenes PNG locales).
+Se publica como página de la web en `/tutorial`, enlazada en el pie, sección
+**DESCUBRE**, como «Tutorial de piano» (ES) / «Piano tutorial» (EN), y el
+contenido está también en inglés.
+
+- **Traducción**: `tutorial-piano.en.md` (734 líneas; misma estructura exacta:
+  18 `#`, 31 `##`, 2 `###`, 20 imágenes con los mismos nombres, 6 fences, 16
+  citas, 21 enlaces). Nombres de notas y acordes en inglés (C, D, E; C, Dm,
+  F#…); las letras de las dos alabanzas se dejan en español y los títulos
+  llevan glosa inglesa; la clase 7 explica los dos sistemas (C = Do…).
+- **Imágenes**: `web/public/tutorial-piano/` (ES, 20) y `.../en/` (EN, 20).
+  - El generador se hizo bilingüe: `tutorials/piano/generar-imagenes.py`
+    (`--lang es|en --png-dir … --svg-dir …`); las 11 tarjetas de acordes +
+    sostenidos/bemoles + teclado + truco + dedos salen con etiquetas en el
+    idioma elegido. Se le añadieron las **5 tarjetas de sostenidos**
+    (Do#/Re#/Fa#/Sol#/La#) que antes eran SVG de Inkscape, para poder
+    traducirlas (PNG + SVG en EN: `tutorials/piano/svg-en/`, 14).
+  - Las 14 fuentes SVG en español quedaron en `tutorials/piano/svg/`; los PNG
+    ES son los originales del dueño (no se regeneran).
+  - Las 2 capturas (Play Store / YouTube) se pasaron a **JPEG** (1,98 MB →
+    179 KB; Play Store 52 KB) y los md del repo las enlazan `.jpg`.
+  - **Sin traducir** (no son SVG; no hay fuente): `Escala-Do-digitacion.png`,
+    `Inversiones-Do-Sol.png`, `Mano-izquierda-bajo.png`,
+    `Teclado-1-octava-con-corona.png` y las 2 capturas; se copian tal cual en
+    `en/`. (Ofrecer rehacerlas en inglés si se pide.)
+- **Conversión**: `tutorials/piano/convertir-html.py` (pandoc
+  `-f markdown -t html5 --wrap=none` + prefijo `__TUTORIAL_IMG__` en los
+  `src`) → `web/src/tutorial/tutorial.es.html` / `tutorial.en.html` (20
+  imágenes, 11 tablas, 3 bloques `<pre>`, 16 citas cada uno).
+- **Web**: `web/src/pages/TutorialPage.tsx` (importa los HTML con `?raw`,
+  sustituye `__TUTORIAL_IMG__` por `import.meta.env.BASE_URL +
+  'tutorial-piano/' + (en ? 'en/' : '')`, `usePageTitle`, scroll al tope);
+  ruta `/tutorial` en `App.tsx`; enlace en el pie «DESCUBRE»; claves
+  `footer.pianoTutorial` y `tutorial.titlePage`; estilos `.tutorial` en
+  `index.css` (tipografía, tablas con scroll, código, citas, imágenes
+  centradas, modo oscuro).
+- **Tests**: `TutorialPage.test` (2: EN con imágenes `/tutorial-piano/en/…` y
+  3 `<pre>`, ES con `/tutorial-piano/…`; título de pestaña) y `Header.test`
+  (+1: enlace «Piano tutorial» → `/tutorial` en el nav Discover).
+  **164 jest + 143 vitest**, tsc, build (dist lleva 40 imágenes del tutorial).
+  `tutorials/` en el repo: md ES/EN, generador, svg/, svg-en/, convertir-html.py.
+
+---
+
 **Estado: LISTO PARA CONTINUAR** ✅

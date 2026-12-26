@@ -46,6 +46,7 @@ export const en = {
   'footer.explore': 'Explore',
   'footer.scales': 'Scales',
   'footer.theory': 'Theory',
+  'footer.pianoTutorial': 'Piano tutorial',
   'footer.copyright': '© 2027 Washington Indacochea Delgado · GPL-3.0 ·',
   'footer.chordData': 'Chord data from',
   'footer.source': 'Source code on GitHub',
@@ -323,6 +324,7 @@ export const en = {
     'Stack the notes of a scale in thirds and each degree produces a chord. Harmonizing C major yields the familiar sequence:',
   'theory.semitones': '{n} st',
   'theory.titlePage': 'Music theory — Strings Of Heaven',
+  'tutorial.titlePage': 'Piano tutorial — Strings Of Heaven',
 
   // ── Login ───────────────────────────────────────────────────────────────
   'login.titlePage': 'Sign in — Strings Of Heaven',
@@ -470,6 +472,7 @@ export const es: Record<MessageKey, string> = {
   'footer.explore': 'Explorar',
   'footer.scales': 'Escalas',
   'footer.theory': 'Teoría',
+  'footer.pianoTutorial': 'Tutorial de piano',
   'footer.copyright': '© 2027 Washington Indacochea Delgado · GPL-3.0 ·',
   'footer.chordData': 'Acordes de',
   'footer.source': 'Código en GitHub',
@@ -746,6 +749,7 @@ export const es: Record<MessageKey, string> = {
     'Apila las notas de una escala en terceras y cada grado produce un acorde. Armonizar la escala mayor de Do da la secuencia conocida:',
   'theory.semitones': '{n} st',
   'theory.titlePage': 'Teoría musical — Strings Of Heaven',
+  'tutorial.titlePage': 'Tutorial de piano — Strings Of Heaven',
 
   // ── Login ───────────────────────────────────────────────────────────────
   'login.titlePage': 'Iniciar sesión — Strings Of Heaven',

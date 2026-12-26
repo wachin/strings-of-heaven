@@ -38,6 +38,15 @@ describe('Header', () => {
     expect(within(nav).queryByRole('link', { name: 'Theory' })).not.toBeInTheDocument();
   });
 
+  it('links the piano tutorial from the Discover footer', () => {
+    renderApp();
+    const nav = screen.getByRole('navigation', { name: 'Discover' });
+    expect(within(nav).getByRole('link', { name: 'Piano tutorial' })).toHaveAttribute(
+      'href',
+      '/tutorial',
+    );
+  });
+
   it('shows the brand favicon in the header', () => {
     renderApp();
     const icon = document.querySelector('header img');

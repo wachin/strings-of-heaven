@@ -129,3 +129,165 @@
     line-height: 1.25;
   }
 }
+
+/* ── Piano tutorial page (HTML converted from the markdown lessons) ─────── */
+.tutorial {
+  color: rgb(30 41 59);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.dark .tutorial {
+  color: rgb(226 232 240);
+}
+
+.tutorial > :first-child {
+  margin-top: 0;
+}
+
+.tutorial h1 {
+  margin: 1.8rem 0 0.6rem;
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.tutorial h2 {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.tutorial h3 {
+  margin: 1.2rem 0 0.4rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.tutorial p {
+  margin: 0.55rem 0;
+}
+
+.tutorial ul,
+.tutorial ol {
+  margin: 0.55rem 0;
+  padding-left: 1.5rem;
+}
+
+.tutorial ul {
+  list-style: disc;
+}
+
+.tutorial ol {
+  list-style: decimal;
+}
+
+.tutorial li {
+  margin: 0.3rem 0;
+}
+
+.tutorial li > p {
+  margin: 0.2rem 0;
+}
+
+.tutorial a {
+  color: rgb(67 56 202);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.dark .tutorial a {
+  color: rgb(165 180 252);
+}
+
+.tutorial img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0.9rem auto;
+}
+
+.tutorial blockquote {
+  margin: 0.8rem 0;
+  padding: 0.5rem 0.9rem;
+  border-left: 3px solid rgb(99 102 241);
+  border-radius: 0 0.5rem 0.5rem 0;
+  background: rgb(238 242 255);
+}
+
+.dark .tutorial blockquote {
+  border-left-color: rgb(129 140 248);
+  background: rgba(49 46 129, 0.35);
+}
+
+.tutorial blockquote p {
+  margin: 0.2rem 0;
+}
+
+.tutorial code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.tutorial pre {
+  margin: 0.9rem 0;
+  padding: 0.8rem 1rem;
+  overflow-x: auto;
+  border-radius: 0.6rem;
+  background: rgb(15 23 42);
+  color: rgb(226 232 240);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.tutorial pre code {
+  font-size: inherit;
+}
+
+.tutorial table {
+  display: block;
+  max-width: 100%;
+  margin: 0.9rem 0;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.tutorial th,
+.tutorial td {
+  padding: 0.35rem 0.6rem;
+  border: 1px solid rgb(203 213 225);
+  text-align: left;
+}
+
+.dark .tutorial th,
+.dark .tutorial td {
+  border-color: rgb(51 65 85);
+}
+
+.tutorial th {
+  background: rgb(241 245 249);
+  font-weight: 600;
+}
+
+.dark .tutorial th {
+  background: rgb(30 41 59);
+}
+
+.tutorial tbody tr:nth-child(even) td {
+  background: rgb(248 250 252);
+}
+
+.dark .tutorial tbody tr:nth-child(even) td {
+  background: rgba(30 41 59, 0.5);
+}
+
+.tutorial hr {
+  margin: 1.6rem 0;
+  border: 0;
+  border-top: 1px solid rgb(203 213 225);
+}
+
+.dark .tutorial hr {
+  border-top-color: rgb(51 65 85);
+}
