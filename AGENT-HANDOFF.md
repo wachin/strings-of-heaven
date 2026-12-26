@@ -2508,11 +2508,12 @@ Resultado:
   todos los que muestra están en el nuestro.
 - **Bug encontrado y corregido**: el `displayName` almacenado de las claves
   C#/F# era `"Csharp major"`/`"Fsharp …"` (se calculaba con la clave cruda del
-  `lib` antes de normalizarla). Se ve en `ScalesPage`, que usa
-  `chord.displayName`. Ahora `process_chords.js` usa `normalizeKey(note)` →
-  `"C# major"`; 141 displayName regenerados. Tests nuevos de higiene en
-  `chord_engine.test.ts` (ningún `displayName` con `sharp`, bajo siempre
-  canónico).
+  `lib` antes de normalizarla). Es un bug **latente de datos**: la web no pinta
+  ese campo (los componentes usan `chordDisplayName()`/`chordShorthand()`; el
+  `displayName` de `ScalesPage` viene de `harmonizeScale`, no de los datos).
+  Ahora `process_chords.js` usa `normalizeKey(note)` → `"C# major"`; 141
+  displayName regenerados. Tests nuevos de higiene en `chord_engine.test.ts`
+  (ningún `displayName` con `sharp`, bajo siempre canónico).
 - **164 jest + 116 vitest**, tsc, build, `audit:chords` y CI OK.
 
 ---
