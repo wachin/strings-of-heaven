@@ -2186,4 +2186,32 @@ rangos −7..+7; usar `chord_autoscroll.py` solo como guía.
 
 ---
 
+## 50. Iconos propios y barra más grande (26 dic 2026)
+
+El dueño vio la barra pequeña y pasó una captura de cómo la quiere: iconos grandes
+(círculo−, corchea, círculo+, doble chevrón), favicon más a la izquierda y la
+barra ocupando el hueco del buscador. Pidió **iconos propios** (había usado los
+de Lucide como referencia y no quiere depender de su licencia).
+
+- **`web/src/components/ControlIcons.tsx`** (nuevo): 4 SVG propios (24×24,
+  `currentColor`, trazo 2.2 redondeado) — `MinusCircleIcon` (círculo r 8.6 +
+  raya), `PlusCircleIcon` (+ vertical), `EighthNoteIcon` (cabeza rellena,
+  pluma y una bandera), `DoubleChevronDownIcon` (dos chevrones, **sin marco**
+  como en la captura). Nada copiado de Lucide.
+- **`SongControls.tsx`**: se sustituyen los caracteres ⊖/⊕/🎵/⏬ por los SVG;
+  iconos **22×22** en cabecera y flujo, valores **text-lg en negrita** (mín. 1.5rem),
+  ♭/♯ **text-2xl** en botón de 28px, separadores como **barras grises**
+  (`w-1 h-6 rounded-full bg-slate-300`), contenedor de flujo con `px-2.5 py-2`
+  y `gap-x-2` para que quepa en **una línea a 360 px** (alto 46) — el flujo y la
+  cabecera comparten tamaños (solo cambia el padding); la cabecera
+  `py-1.5 px-2` ocupa ~262 px a 360 sin desbordar.
+- **`App.tsx`**: padding lateral de la cabecera en móvil `px-2.5` (favicon a
+  10 px del borde, como en la captura) y `md:px-4` en escritorio.
+- Verificado en Chrome a **360×780** (táctil): barra de flujo en una línea
+  (alto 46), iconos 22×22, favicon a 10 px; stuck → cabecera con la barra
+  (262 px, sin desbordar), buscador oculto; capturas revisadas contra la del
+  dueño. **158 jest + 113 vitest**, tsc y build OK.
+
+---
+
 **Estado: LISTO PARA CONTINUAR** ✅

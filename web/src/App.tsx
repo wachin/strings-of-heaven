@@ -234,7 +234,7 @@ export default function App() {
         <div className="h-full w-1/3 animate-[loading-bar_1.1s_ease-in-out_infinite] bg-indigo-500 dark:bg-indigo-400" />
       </div>
       <header id="site-header" className="sticky top-0 z-10 border-b border-slate-200 bg-slate-50/90 backdrop-blur dark:border-slate-800 dark:bg-slate-950/90">
-        <div className={`mx-auto flex items-center gap-2 px-4 py-2.5 ${containerWidth}`}>
+        <div className={`mx-auto flex items-center gap-2 px-2.5 py-2.5 md:px-4 ${containerWidth}`}>
           {/* Brand: icon only; the name shows on hover / tap */}
           <BrandLink iconSrc={`${appBase}favicon.svg`} />
 
