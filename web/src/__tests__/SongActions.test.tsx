@@ -65,7 +65,8 @@ describe('SongActions', () => {
     // jsdom's Blob has no .text(), so read it with FileReader.
     const lastDocx = () =>
       new Promise<string>((resolve, reject) => {
-        const blob = createObjectURL.mock.calls.at(-1)[0] as Blob;
+        const calls = createObjectURL.mock.calls;
+        const blob = calls[calls.length - 1][0] as Blob;
         const reader = new FileReader();
         reader.onload = () => resolve(String(reader.result));
         reader.onerror = () => reject(reader.error);
