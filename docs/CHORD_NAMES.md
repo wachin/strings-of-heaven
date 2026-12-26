@@ -73,14 +73,14 @@ See [Chords missing on some notes](#chords-missing-on-some-notes).
 <details>
 <summary><b>E</b> — 69 chords</summary>
 
-`E` · `Em` · `Edim` · `Edim7` · `Esus` · `Esus2` · `Esus4` · `Esus2sus4` · `E7sus4` · `Ealt` · `Eaug` · `E5` · `E6` · `E69` · `E7` · `E7b5` · `Eaug7` · `E9` · `E9b5` · `Eaug9` · `E7b9` · `E7#9` · `E11` · `E9#11` · `E13` · `Emaj7` · `Emaj7b5` · `Emaj7#5` · `Emaj7sus2` · `Emaj9` · `Emaj11` · `Emaj13` · `Em6` · `Em7` · `Em7b5` · `Em9` · `Em69` · `Em11` · `Emmaj7` · `Emmaj7b5` · `Emmaj9` · `Emmaj11` · `Eadd9` · `Eadd11` · `Emadd9` · `Em9/D` · `Em9/G` · `Em/A` · `Em/G#` · `Em/B` · `Em/Bb` · `Em/C` · `Em/C#` · `Em/D` · `Em/D#` · `Em/F` · `Em/F#` · `Em/G` · `E/A` · `E/G#` · `E/B` · `E/Bb` · `E/C` · `E/C#` · `E/D` · `E/D#` · `E/F` · `E/F#` · `E/G`
+`E` · `Em` · `Edim` · `Edim7` · `Esus` · `Esus2` · `Esus4` · `Esus2sus4` · `E7sus4` · `Ealt` · `Eaug` · `E5` · `E6` · `E69` · `E7` · `E7b5` · `Eaug7` · `E9` · `E9b5` · `Eaug9` · `E7b9` · `E7#9` · `E11` · `E9#11` · `E13` · `Emaj7` · `Emaj7b5` · `Emaj7#5` · `Emaj7sus2` · `Emaj9` · `Emaj11` · `Emaj13` · `Em6` · `Em7` · `Em7b5` · `Em9` · `Em69` · `Em11` · `Emmaj7` · `Emmaj7b5` · `Emmaj9` · `Emmaj11` · `Eadd9` · `Eadd11` · `Emadd9` · `Em9/D` · `Em9/G` · `Em/A` · `Em/B` · `Em/Bb` · `Em/C` · `Em/C#` · `Em/D` · `Em/F` · `Em/F#` · `Em/G` · `E/A` · `E/B` · `E/Bb` · `E/C` · `E/C#` · `E/D` · `E/F` · `E/F#` · `E/G` · `E/D#` · `E/G#` · `Em/D#` · `Em/G#`
 
 </details>
 
 <details>
 <summary><b>F</b> — 69 chords</summary>
 
-`F` · `Fm` · `Fdim` · `Fdim7` · `Fsus` · `Fsus2` · `Fsus4` · `Fsus2sus4` · `F7sus4` · `Falt` · `Faug` · `F5` · `F6` · `F69` · `F7` · `F7b5` · `Faug7` · `F9` · `F9b5` · `Faug9` · `F7b9` · `F7#9` · `F11` · `F9#11` · `F13` · `Fmaj7` · `Fmaj7b5` · `Fmaj7#5` · `Fmaj7sus2` · `Fmaj9` · `Fmaj11` · `Fmaj13` · `Fm6` · `Fm7` · `Fm7b5` · `Fm9` · `Fm69` · `Fm11` · `Fmmaj7` · `Fmmaj7b5` · `Fmmaj9` · `Fmmaj11` · `Fadd9` · `Fadd11` · `Fmadd9` · `Fm9/D#` · `Fm9/G#` · `Fm/A` · `Fm/G#` · `Fm/B` · `Fm/Bb` · `Fm/C` · `Fm/C#` · `Fm/D` · `Fm/E` · `Fm/D#` · `Fm/F#` · `Fm/G` · `F/A` · `F/G#` · `F/B` · `F/Bb` · `F/C` · `F/C#` · `F/D` · `F/E` · `F/D#` · `F/F#` · `F/G`
+`F` · `Fm` · `Fdim` · `Fdim7` · `Fsus` · `Fsus2` · `Fsus4` · `Fsus2sus4` · `F7sus4` · `Falt` · `Faug` · `F5` · `F6` · `F69` · `F7` · `F7b5` · `Faug7` · `F9` · `F9b5` · `Faug9` · `F7b9` · `F7#9` · `F11` · `F9#11` · `F13` · `Fmaj7` · `Fmaj7b5` · `Fmaj7#5` · `Fmaj7sus2` · `Fmaj9` · `Fmaj11` · `Fmaj13` · `Fm6` · `Fm7` · `Fm7b5` · `Fm9` · `Fm69` · `Fm11` · `Fmmaj7` · `Fmmaj7b5` · `Fmmaj9` · `Fmmaj11` · `Fadd9` · `Fadd11` · `Fmadd9` · `Fm9/D#` · `Fm9/G#` · `Fm/A` · `Fm/G#` · `Fm/B` · `Fm/Bb` · `Fm/C` · `Fm/C#` · `Fm/D` · `Fm/E` · `Fm/D#` · `Fm/F#` · `Fm/G` · `F/A` · `F/G#` · `F/B` · `F/Bb` · `F/C` · `F/C#` · `F/D` · `F/E` · `F/F#` · `F/G` · `F/D#`
 
 </details>
 
@@ -108,7 +108,7 @@ See [Chords missing on some notes](#chords-missing-on-some-notes).
 <details>
 <summary><b>A</b> — 69 chords</summary>
 
-`A` · `Am` · `Adim` · `Adim7` · `Asus` · `Asus2` · `Asus4` · `Asus2sus4` · `A7sus4` · `Aalt` · `Aaug` · `A5` · `A6` · `A69` · `A7` · `A7b5` · `Aaug7` · `A9` · `A9b5` · `Aaug9` · `A7b9` · `A7#9` · `A11` · `A9#11` · `A13` · `Amaj7` · `Amaj7b5` · `Amaj7#5` · `Amaj7sus2` · `Amaj9` · `Amaj11` · `Amaj13` · `Am6` · `Am7` · `Am7b5` · `Am9` · `Am69` · `Am11` · `Ammaj7` · `Ammaj7b5` · `Ammaj9` · `Ammaj11` · `Aadd9` · `Aadd11` · `Amadd9` · `Am9/G` · `Am9/C` · `Am/G#` · `Am/B` · `Am/Bb` · `Am/C` · `Am/C#` · `Am/D` · `Am/E` · `Am/D#` · `Am/F` · `Am/F#` · `Am/G` · `A/G#` · `A/B` · `A/Bb` · `A/C` · `A/C#` · `A/D` · `A/E` · `A/D#` · `A/F` · `A/F#` · `A/G`
+`A` · `Am` · `Adim` · `Adim7` · `Asus` · `Asus2` · `Asus4` · `Asus2sus4` · `A7sus4` · `Aalt` · `Aaug` · `A5` · `A6` · `A69` · `A7` · `A7b5` · `Aaug7` · `A9` · `A9b5` · `Aaug9` · `A7b9` · `A7#9` · `A11` · `A9#11` · `A13` · `Amaj7` · `Amaj7b5` · `Amaj7#5` · `Amaj7sus2` · `Amaj9` · `Amaj11` · `Amaj13` · `Am6` · `Am7` · `Am7b5` · `Am9` · `Am69` · `Am11` · `Ammaj7` · `Ammaj7b5` · `Ammaj9` · `Ammaj11` · `Aadd9` · `Aadd11` · `Amadd9` · `Am9/G` · `Am9/C` · `Am/B` · `Am/Bb` · `Am/C` · `Am/C#` · `Am/D` · `Am/E` · `Am/D#` · `Am/F` · `Am/F#` · `Am/G` · `A/B` · `A/Bb` · `A/C` · `A/C#` · `A/D` · `A/E` · `A/D#` · `A/F` · `A/F#` · `A/G` · `A/G#` · `Am/G#`
 
 </details>
 

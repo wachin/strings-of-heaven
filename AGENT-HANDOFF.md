@@ -2455,4 +2455,35 @@ enlace eran `E major`) y no estaba en `/explore`. En react-chords sí existe
 
 ---
 
+## 61. E/G# con los voicings del fuente de chords-db (26 dic 2026)
+
+Segundo reporte de `E/G#`: ya aparecía en `/explore`, pero **el diagrama no era
+el del demo de react-chords** (le faltaban voces). Al revisar la fuente en
+`8vo/chords-db`:
+
+- El `lib/guitar.json` **omite** los archivos de bajo sostenido: los `index.js`
+  de cada nota no importan `_G#.js`, `_D#.js`, `m_G#.js`, `m_D#.js`. Solo
+  faltan 7 acordes de guitarra: `A/G#`, `A m/G#`, `E/D#`, `E/G#`, `E m/D#`,
+  `E m/G#`, `F/D#` (ukelele y piano: ninguno). El resto de posiciones del
+  fuente coincidía con el `lib` (las únicas diferencias eran el campo `capo`,
+  que el `lib` no guarda).
+- El **demo de react-chords** publica `/G#`, `/D#`, `m/G#`, `m/D#` (no `/Ab`,
+  `/Eb`) con las posiciones de `src/.../_G#.js` (p. ej. E/G#: `xxx100`,
+  `422100`, `476454`, `42245x`).
+- **`scripts/process_chords.js`**: además del `lib`, lee los archivos
+  `src/db/<instrument>/chords/**/*.js` (parsea el objeto exportado), procesa sus
+  posiciones como `tools.js` (hex de trastes, `baseFret`, `barres`, `fingers`,
+  `midi`) y añade los 7 que faltan. Al normalizar la grafía del bajo se prefiere
+  la que ya era canónica: si existe `_G#.js`, su acorde gana sobre el `/Ab`
+  renombrado → `E/G#` queda con los voicings del demo. Resultado en guitarra:
+  **828 acordes / 3276 posiciones** (antes 3283; los voicings `Ab` de A/E/F se
+  sustituyen por los `G#`). Ukelele 552/2114 y piano 528/528 sin cambios.
+  `docs/CHORD_NAMES.md` regenerado; README corregido (3,276 / 5,918).
+- Verificado en Chrome: `/explore` → E: tarjeta `E/G#` → `/chord/E/%2FG%23`,
+  diagrama `xxx100` (1ª pose) y las 4 posiciones del demo; canción
+  `mi-dios-rojo`: panel `E/G#` con `1` (la primera pose) y enlace correcto.
+  Tests: **162 jest + 116 vitest**, tsc, build y CI.
+
+---
+
 **Estado: LISTO PARA CONTINUAR** ✅

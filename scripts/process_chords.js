@@ -59,6 +59,116 @@ function normalizeSuffix(suffix) {
   return String(suffix).slice(0, String(suffix).lastIndexOf('/') + 1) + (BASS_NAMES[bass] ?? bass);
 }
 
+// ---------------------------------------------------------------------------
+// chords-db source files (src/db/<instrument>/chords/<Key>/*.js)
+//
+// The prebuilt lib JSON is stale: its index files never import the sharp-bass
+// slash chords (guitar's _G#.js, _D#.js, m_G#.js, m_D#.js), so the react-chords
+// site shows E/G# with the voicings from src/db/guitar/chords/E/_G#.js while
+// our lib-derived data only had the E/Ab ones. These helpers read the source
+// files and process their positions exactly like chords-db's tools.js.
+// ---------------------------------------------------------------------------
+
+const MIDI_NUMBERS = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+
+function midiNote(name) {
+  const last = name.slice(-1);
+  const hasOctave = !Number.isNaN(parseInt(last, 10));
+  const noteName = (hasOctave ? name.slice(0, -1) : name).replace('sharp', '#');
+  const octave = hasOctave ? parseInt(last, 10) : 4;
+  const index = MIDI_NUMBERS.indexOf(noteName);
+  return index < 0 ? -1 : (octave + 1) * 12 + index;
+}
+
+const hexFrets = (str) =>
+  String(str)
+    .split('')
+    .map((c) => (c.toLowerCase() === 'x' ? -1 : parseInt(c, 16)));
+
+function midiForFrets(frets, tuning) {
+  return frets
+    .map((fret, string) => (fret >= 0 && tuning[string] ? midiNote(tuning[string]) + fret : -1))
+    .filter((note) => note > 0);
+}
+
+function processSourcePosition(position, tuning) {
+  const rawFrets = Array.isArray(position.frets) ? position.frets : hexFrets(position.frets);
+  // Piano: frets are note names (["C", "E", "G"]).
+  if (rawFrets.some((f) => typeof f === 'string')) {
+    return {
+      frets: rawFrets,
+      fingers: position.fingers || [],
+      midi: rawFrets.map((n) => midiNote(n)).filter((n) => n > 0),
+    };
+  }
+  const positive = rawFrets.filter((f) => f > 0);
+  const baseFret = Math.max(...rawFrets) > 4 && positive.length > 0 ? Math.min(...positive) : 1;
+  const barres =
+    position.barres == null
+      ? []
+      : (Array.isArray(position.barres) ? position.barres : [position.barres]).map((b) =>
+          baseFret > 1 ? b - baseFret + 1 : b,
+        );
+  const fingers =
+    typeof position.fingers === 'string' ? hexFrets(position.fingers) : position.fingers || [];
+  return {
+    frets: rawFrets.map((f) => (baseFret > 1 && f > 0 ? f - baseFret + 1 : f)),
+    fingers,
+    baseFret,
+    barres,
+    midi: midiForFrets(rawFrets, tuning),
+  };
+}
+
+/** Read every chord file of an instrument from the chords-db checkout. */
+function readSourceChords(instrument, libDir) {
+  const base = path.resolve(libDir, '..', 'src', 'db', instrument, 'chords');
+  if (!fs.existsSync(base)) return [];
+  const chords = [];
+  for (const keyDir of fs.readdirSync(base)) {
+    const dir = path.join(base, keyDir);
+    if (!fs.statSync(dir).isDirectory()) continue;
+    for (const file of fs.readdirSync(dir)) {
+      if (!file.endsWith('.js') || file === 'index.js') continue;
+      let chord;
+      try {
+        const text = fs.readFileSync(path.join(dir, file), 'utf8');
+        const start = text.indexOf('{');
+        const end = text.lastIndexOf('}');
+        if (start < 0 || end <= start) continue;
+        chord = new Function(`return (${text.slice(start, end + 1)});`)();
+      } catch {
+        continue;
+      }
+      if (chord && chord.key && chord.suffix && Array.isArray(chord.positions)) chords.push(chord);
+    }
+  }
+  return chords;
+}
+
+/**
+ * Merge the source files into a key's chord list.
+ *
+ * - Only chords missing from the lib JSON are added (the lib positions already
+ *   match the source; the lib just omits the un-imported sharp-bass files).
+ * - When a sharp-named source chord exists ("/G#"), it wins over the renamed
+ *   flat one ("/Ab" → "/G#"), so the voicings are the react-chords ones.
+ */
+function withSourceChords(note, chordList, sourceChords) {
+  const have = new Set(chordList.map((chord) => chord.suffix));
+  const extra = sourceChords.filter(
+    (chord) => normalizeKey(chord.key) === normalizeKey(note) && !have.has(chord.suffix),
+  );
+  const all = [...chordList, ...extra];
+  const canonical = new Set(
+    all.filter((chord) => normalizeSuffix(chord.suffix) === chord.suffix).map((chord) => chord.suffix),
+  );
+  return all.filter((chord) => {
+    const name = normalizeSuffix(chord.suffix);
+    return chord.suffix === name || !canonical.has(name);
+  });
+}
+
 /**
  * Human-readable name for a chord.
  *
@@ -90,7 +200,7 @@ const guitarRaw = JSON.parse(fs.readFileSync(`${CHORDS_DB_LIB}/guitar.json`, 'ut
 const pianoRaw = JSON.parse(fs.readFileSync(`${CHORDS_DB_LIB}/piano.json`, 'utf8'));
 const ukuleleRaw = JSON.parse(fs.readFileSync(`${CHORDS_DB_LIB}/ukulele.json`, 'utf8'));
 
-function processGuitarChords(raw) {
+function processGuitarChords(raw, sourceChords = []) {
   const result = {};
   
   // raw.chords has format: { "C": [{key, suffix, positions}, ...], "C#": {...}, ... }
@@ -99,7 +209,7 @@ function processGuitarChords(raw) {
   for (const [note, chordList] of Object.entries(keys)) {
     result[note] = [];
     
-    for (const chord of chordList) {
+    for (const chord of withSourceChords(note, chordList, sourceChords)) {
       const { key, positions } = chord;
       const suffix = normalizeSuffix(chord.suffix);
       if (result[note].some((c) => c.suffix === suffix)) continue;
@@ -156,14 +266,14 @@ function processPianoChords(raw) {
   return result;
 }
 
-function processUkuleleChords(raw) {
+function processUkuleleChords(raw, sourceChords = []) {
   const result = {};
   const keys = raw.chords || {};
   
   for (const [note, chordList] of Object.entries(keys)) {
     result[note] = [];
     
-    for (const chord of chordList) {
+    for (const chord of withSourceChords(note, chordList, sourceChords)) {
       const { key, positions } = chord;
       const suffix = normalizeSuffix(chord.suffix);
       if (result[note].some((c) => c.suffix === suffix)) continue;
@@ -189,10 +299,24 @@ function processUkuleleChords(raw) {
   return result;
 }
 
+// Source files (with the sharp-bass slash chords the stale lib omits).
+const sourceFor = (instrument, raw) => {
+  const tuning = (raw.tunings && raw.tunings.standard) || [];
+  return readSourceChords(instrument, CHORDS_DB_LIB).map((chord) => ({
+    key: normalizeKey(chord.key),
+    suffix: chord.suffix,
+    positions: chord.positions.map((position) => processSourcePosition(position, tuning)),
+  }));
+};
+
 // Generate cleaned files
-const guitarChords = normalizeKeys(processGuitarChords(guitarRaw));
+const guitarChords = normalizeKeys(
+  processGuitarChords(guitarRaw, sourceFor('guitar', guitarRaw)),
+);
 const pianoChords = normalizeKeys(processPianoChords(pianoRaw));
-const ukuleleChords = normalizeKeys(processUkuleleChords(ukuleleRaw));
+const ukuleleChords = normalizeKeys(
+  processUkuleleChords(ukuleleRaw, sourceFor('ukulele', ukuleleRaw)),
+);
 
 // Write output files
 fs.writeFileSync('shared/data/guitar_chords.json', JSON.stringify(guitarChords, null, 2));

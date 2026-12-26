@@ -507,9 +507,20 @@ the underlying diagram is the `Db` chord.
 The `chords-db` repository is no longer vendored: its datasets were imported once
 and live in `shared/data/`. To regenerate them after a chords-db update, clone the
 source into `third-party/chords-db` (or keep a checkout under `8vo/chords-db`, or
-point `CHORDS_DB_LIB` at its `lib/`) and run `npm run process:chords`. The script
-normalises the slash-chord bass to the react-chords spelling (`Ab`→`G#`,
-`Eb`→`D#`) and regenerates `docs/CHORD_NAMES.md` via `npm run docs:chords`.
+point `CHORDS_DB_LIB` at its `lib/`) and run `npm run process:chords`.
+
+Two things the script fixes on the way:
+
+- the prebuilt `lib/*.json` never imports the sharp-bass slash files
+  (`_G#.js`, `_D#.js`, `m_G#.js`, `m_D#.js`), so the script reads the
+  `src/db/<instrument>/chords/**` files too, processes their positions like
+  chords-db's `tools.js` and adds the missing chords — that is where the
+  react-chords `E/G#` fingerings come from;
+- the bass is normalised to the react-chords spelling (`Ab`→`G#`, `Eb`→`D#`,
+  `A#`→`Bb`, `Db`→`C#`, `Gb`→`F#`), preferring the chord that was already
+  spelled that way (the sharp-bass source file wins over the renamed flat one).
+
+`docs/CHORD_NAMES.md` is regenerated with `npm run docs:chords`.
 
 ---
 
@@ -528,8 +539,8 @@ Every chord diagram on this site — the chord library, the Explore page, the
 chords panel and the popover in every song — is drawn from the guitar, piano and
 ukulele datasets that **David Rubert**
 ([@tombatossals](https://github.com/tombatossals)) built and released as open
-source under the MIT licence: **828 guitar chords (3,283 fingerings), 528 piano
-chords and 552 ukulele chords (2,114 fingerings) — 5,925 positions in total**.
+source under the MIT licence: **828 guitar chords (3,276 fingerings), 528 piano
+chords and 552 ukulele chords (2,114 fingerings) — 5,918 positions in total**.
 
 Thank you, David, for the care you put into that data and for sharing it with
 everyone. Whatever is good about this app's chord diagrams began with your work.
@@ -584,7 +595,7 @@ is no longer vendored here (it is still upstream at the link above):
   flat, app-ready `shared/data/{guitar,piano,ukulele}_chords.json` consumed by
   `shared/engine/chord_engine.ts`. The source repository was then removed from
   `third-party/`; the bundled datasets are the complete processed copy
-  (828/3,283 guitar, 528/528 piano, 552/2,114 ukulele chords/positions).
+  (828/3,276 guitar, 528/528 piano, 552/2,114 ukulele chords/positions).
 - The position shape (`frets` / `fingers` / `baseFret` / `barres` / `midi`) maps
   directly onto the `ChordPosition` type in `shared/types.ts`.
 - Keys are normalized (e.g. `"Csharp"` → `"C#"`) and enharmonic fallback
