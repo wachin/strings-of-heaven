@@ -207,11 +207,11 @@ describe('transposition', () => {
     expect(transposeChordName('G/B', 2, true)).toBe('A/C#');
   });
 
-  it('re-spells the root with the chosen accidentals, even with 0 semitones', () => {
-    expect(transposeChordName('A#', 0, false)).toBe('Bb');
-    expect(transposeChordName('Bb', 0, true)).toBe('A#');
-    expect(transposeChordName('C#m', 0, false)).toBe('Dbm');
-    expect(transposeChordName('Dbm', 0, true)).toBe('C#m');
+  it('leaves the root untouched with 0 semitones (the preference only applies when transposing)', () => {
+    expect(transposeChordName('A#', 0, false)).toBe('A#');
+    expect(transposeChordName('Bb', 0, true)).toBe('Bb');
+    expect(transposeChordName('C#m', 0, false)).toBe('C#m');
+    expect(transposeChordName('Dbm', 0, true)).toBe('Dbm');
     expect(transposeChordName('C', 0, false)).toBe('C');
   });
 
@@ -226,10 +226,10 @@ describe('transposition', () => {
     );
   });
 
-  it('normalises the spelling of the chords without moving them (flat mode)', () => {
+  it('shows the song exactly as written at 0 semitones (no re-spelling)', () => {
     const body = 'A#   C#m   G\nletra de la canción';
-    expect(transposeSongBody(body, 0, false)).toBe('Bb   Dbm   G\nletra de la canción');
-    expect(transposeSongBody(body, 0, true)).toBe('A#   C#m   G\nletra de la canción');
+    expect(transposeSongBody(body, 0, false)).toBe(body);
+    expect(transposeSongBody(body, 0, true)).toBe(body);
   });
 
   it('transposes the bass note of slash chords', () => {

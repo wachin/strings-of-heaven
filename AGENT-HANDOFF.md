@@ -2380,4 +2380,30 @@ otra vez continúe.
 
 ---
 
+## 58. ♭/♯ solo afecta a lo transpuesto; la canción se muestra tal cual (26 dic 2026)
+
+El dueño aclaró que en su PyQt6 el botón ♭/♯ solo se usa **al transponer**; en
+la web estaba reescribiendo la canción cargada (p. ej. `C#m` → `Dbm` con 0
+semitonos y modo ♭), y eso no debe ser: las canciones se muestran **tal como
+están escritas** y el ♭/♯ solo decide la grafía de los acordes al transponer.
+
+- **`shared/engine/music_theory.ts`**: se restauran los retornos tempranos —
+  `transposeChordName(chord, 0, …)` → `chord` (sin reescribir), igual
+  `transposeChordLine` y `transposeSongBody` con 0 semitonos. La preferencia
+  `useSharps` actúa solo cuando hay desplazamiento (≠ 0). Documentación del
+  comentario actualizada.
+- **Tests** (`shared/__tests__/music_theory.test.ts`): las dos pruebas que
+  pedían reescritura a 0 ahora comprueban lo contrario (`A#` con ♭ y 0 → `A#`;
+  el cuerpo con 0 → idéntico).
+- **`SongViewPage`**: sin cambios (ya pasa `transposeSongBody(body, semitones,
+  useSharps)`; con 0 devuelve el cuerpo original). El chip «Tono» también queda
+  tal cual a 0.
+- Verificado en Chrome con «Como Dijiste» (escrita con `C#m`/`F#m`):
+  - 0 semitonos, modo ♭ → `C#m, B, E, F#m, A`; modo ♯ → igual (sin cambios).
+  - +2 en ♯ → `D#m, C#, F#, G#m, B`; +2 en ♭ → `Ebm, Db, Gb, Abm, B`.
+  - volver a 0 → `C#m, B, E, F#m, A`.
+- **158 jest + 115 vitest**, tsc y build OK.
+
+---
+
 **Estado: LISTO PARA CONTINUAR** ✅
