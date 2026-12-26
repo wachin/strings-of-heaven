@@ -211,7 +211,7 @@ export function SongActions({ title, artist, body, songKey }: SongActionsProps) 
     <div
       role="group"
       aria-label={t('songActions.group')}
-      className="mb-2 flex flex-wrap items-center justify-end gap-1.5"
+      className="mb-2 flex flex-wrap items-center justify-center gap-1.5"
     >
       <button
         type="button"

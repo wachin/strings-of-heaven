@@ -2768,4 +2768,20 @@ Pedido: que el botón **Word** respete lo que hay en la barra: tamaño de papel
 
 ---
 
+## 71. Barra de acciones de la canción centrada (26 dic 2026)
+
+Pedido: centrar los botones (Copiar · Word · Imprimir · 2 columnas · tamaño de
+papel · márgenes) que van arriba del cuerpo.
+
+- `SongActions.tsx`: el contenedor pasa de `justify-end` a **`justify-center`**
+  (`mb-2 flex flex-wrap items-center justify-center gap-1.5`). Al envolver en
+  móvil, las dos filas (botones y selectores) quedan centradas igual.
+- Medido en Chrome: a 433 px los ítems de la fila 1 van de 67 a 366 y los de la
+  fila 2 de 60 a 373 → ambos centros 216,5 = centro de la tarjeta (8..425); a
+  1358 px, fila 1 268..566 y fila 2 261..574 → centro 417,5 = centro de la
+  columna (229..606).
+- **164 jest + 140 vitest**, tsc, build y CI.
+
+---
+
 **Estado: LISTO PARA CONTINUAR** ✅
