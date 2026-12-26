@@ -64,15 +64,49 @@ function PrinterIcon({ className = ICON }: { className?: string }) {
 }
 
 /**
- * Print margins: the CSS @page margin plus a fixed 5 mm padding on the print
- * sheet (index.css). The padding is deliberate: if the browser's print dialog
- * is set to "Minimum"/"None", the CSS @page margin is ignored — the inner
- * padding still keeps the text off the paper edge.
+ * Print margins — the same presets the browser's print dialog offers (inches):
+ *
+ *   Normal    1 in top/bottom    1.25 in left/right
+ *   Narrow    0.5 in everywhere
+ *   Moderate  1 in top/bottom    0.75 in left/right
+ *   Wide      1 in top/bottom    2 in left/right
+ *
+ * A fixed 5 mm padding on the print sheet (index.css) is part of these
+ * totals: the @page rule gets the remainder. The padding is the safety net —
+ * if the browser's print dialog is set to "Minimum"/"None", the CSS @page
+ * margin is ignored, but the text still keeps 5 mm off the paper edge.
  */
-const PRINT_MARGIN_MM = { narrow: 5, normal: 10, wide: 15 } as const;
-/** Total margin shown in the selector (@page + the 5 mm padding). */
-const PRINT_MARGIN_TOTAL_MM = { narrow: 10, normal: 15, wide: 20 } as const;
-type PrintMargin = keyof typeof PRINT_MARGIN_MM;
+const MM_PER_INCH = 25.4;
+/** Inch values, exactly like the browser's margin presets. */
+const PRINT_MARGINS = {
+  normal: { topBottom: 1, leftRight: 1.25, label: 'songActions.marginNormal' },
+  narrow: { topBottom: 0.5, leftRight: 0.5, label: 'songActions.marginNarrow' },
+  moderate: { topBottom: 1, leftRight: 0.75, label: 'songActions.marginModerate' },
+  wide: { topBottom: 1, leftRight: 2, label: 'songActions.marginWide' },
+} as const;
+type PrintMargin = keyof typeof PRINT_MARGINS;
+
+const A4_WIDTH_MM = 210;
+const PRINT_PADDING_MM = 5;
+const PRINT_COLUMN_GAP_MM = 12;
+/** Monospace advance ≈ 0.6 em; 1 pt = 0.3528 mm. */
+const PT_TO_MM = 0.3528;
+const CHAR_EM = 0.6;
+
+/**
+ * Font size so that the longest body line fits in `widthMm`, clamped to a
+ * readable range (6–10 pt). Longer margins narrow the columns, so the type has
+ * to shrink a little to avoid broken chord lines.
+ */
+function fitFontPt(widthMm: number, longestLine: number): number {
+  const size = widthMm / (Math.max(1, longestLine) * CHAR_EM * PT_TO_MM);
+  return Math.min(10, Math.max(6, size));
+}
+
+function formatInches(value: number, lang: string): string {
+  const text = Number.isInteger(value) ? String(value) : String(value);
+  return lang === 'es' ? text.replace('.', ',') : text;
+}
 
 interface SongActionsProps {
   title: string;
@@ -83,7 +117,7 @@ interface SongActionsProps {
 }
 
 export function SongActions({ title, artist, body, songKey }: SongActionsProps) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const [copied, setCopied] = useState(false);
   const [twoColumns, setTwoColumns] = useState(false);
   const [margin, setMargin] = useState<PrintMargin>('normal');
@@ -112,14 +146,37 @@ export function SongActions({ title, artist, body, songKey }: SongActionsProps) 
 
   function handlePrint() {
     document.body.classList.toggle('song-print-twocols', twoColumns);
-    // Override the CSS @page margin with the chosen size for this print.
+    const chosen = PRINT_MARGINS[margin];
+    const topBottomMm = chosen.topBottom * MM_PER_INCH;
+    const leftRightMm = chosen.leftRight * MM_PER_INCH;
+    // The 5 mm sheet padding is already part of the preset total.
+    const pageMargin = (mm: number) => Number((mm - PRINT_PADDING_MM).toFixed(2));
+    // Override the CSS @page margin with the chosen preset for this print.
     const pageStyle = document.createElement('style');
     pageStyle.id = 'song-print-margin';
-    pageStyle.textContent = `@page { size: A4 portrait; margin: ${PRINT_MARGIN_MM[margin]}mm; }`;
+    pageStyle.textContent =
+      `@page { size: A4 portrait; margin: ${pageMargin(topBottomMm)}mm ` +
+      `${pageMargin(leftRightMm)}mm; }`;
     document.head.appendChild(pageStyle);
+
+    // Fit the longest line: the wider the margins, the narrower the columns.
+    const longestLine = Math.max(1, ...body.split('\n').map((line) => line.length));
+    const textWidth = A4_WIDTH_MM - 2 * leftRightMm - 2 * PRINT_PADDING_MM;
+    const columnWidth = (textWidth - PRINT_COLUMN_GAP_MM) / 2;
+    document.documentElement.style.setProperty(
+      '--song-print-col-font',
+      `${fitFontPt(textWidth, longestLine).toFixed(1)}pt`,
+    );
+    document.documentElement.style.setProperty(
+      '--song-print-cols-font',
+      `${fitFontPt(columnWidth, longestLine).toFixed(1)}pt`,
+    );
+
     const cleanup = () => {
       document.body.classList.remove('song-print-twocols');
       pageStyle.remove();
+      document.documentElement.style.removeProperty('--song-print-col-font');
+      document.documentElement.style.removeProperty('--song-print-cols-font');
     };
     window.addEventListener('afterprint', cleanup, { once: true });
     window.print();
@@ -183,15 +240,15 @@ export function SongActions({ title, artist, body, songKey }: SongActionsProps) 
         onChange={(event) => setMargin(event.target.value as PrintMargin)}
         className="rounded-md border border-slate-300 bg-white px-1 py-0.5 text-[11px] leading-tight text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
       >
-        <option value="narrow">
-          {t('songActions.marginNarrow')} · {PRINT_MARGIN_TOTAL_MM.narrow} mm
-        </option>
-        <option value="normal">
-          {t('songActions.marginNormal')} · {PRINT_MARGIN_TOTAL_MM.normal} mm
-        </option>
-        <option value="wide">
-          {t('songActions.marginWide')} · {PRINT_MARGIN_TOTAL_MM.wide} mm
-        </option>
+        {(Object.keys(PRINT_MARGINS) as PrintMargin[]).map((id) => {
+          const preset = PRINT_MARGINS[id];
+          return (
+            <option key={id} value={id}>
+              {t(preset.label)} · {formatInches(preset.topBottom, lang)} /{' '}
+              {formatInches(preset.leftRight, lang)} in
+            </option>
+          );
+        })}
       </select>
     </div>
   );

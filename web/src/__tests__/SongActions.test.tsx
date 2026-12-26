@@ -67,30 +67,40 @@ describe('SongActions', () => {
     expect(document.body.classList.contains('song-print-twocols')).toBe(false);
   });
 
-  it('prints with the chosen margin size and cleans the @page override', async () => {
+  it('prints with the chosen margin preset and cleans the @page override', async () => {
     let styleDuring: string | null = null;
+    let colFontDuring = '';
+    let colsFontDuring = '';
     const print = vi.spyOn(window, 'print').mockImplementation(() => {
       styleDuring = document.getElementById('song-print-margin')?.textContent ?? null;
+      colFontDuring = document.documentElement.style.getPropertyValue('--song-print-col-font');
+      colsFontDuring = document.documentElement.style.getPropertyValue('--song-print-cols-font');
     });
     const user = userEvent.setup();
     render(<SongActions {...SONG} />);
 
-    // The selector shows the three totals and starts at "Normal · 15 mm".
+    // The selector offers the browser's presets and starts at Normal.
     const select = screen.getByRole('combobox', { name: 'Print margin size' });
     expect(select).toHaveValue('normal');
     expect(Array.from((select as HTMLSelectElement).options).map((o) => o.textContent)).toEqual([
-      'Narrow · 10 mm',
-      'Normal · 15 mm',
-      'Wide · 20 mm',
+      'Normal · 1 / 1.25 in',
+      'Narrow · 0.5 / 0.5 in',
+      'Moderate · 1 / 0.75 in',
+      'Wide · 1 / 2 in',
     ]);
 
     await user.selectOptions(select, 'wide');
     await user.click(screen.getByRole('button', { name: 'Print on A4 (one column)' }));
 
     expect(print).toHaveBeenCalledTimes(1);
-    expect(styleDuring).toBe('@page { size: A4 portrait; margin: 15mm; }');
-    // The override only lives while printing.
+    // Wide: 2 in left/right, 1 in top/bottom — minus the 5 mm sheet padding.
+    expect(styleDuring).toBe('@page { size: A4 portrait; margin: 20.4mm 45.8mm; }');
+    // The font size is fitted to the longest line (capped at 10 pt here).
+    expect(colFontDuring).toBe('10.0pt');
+    expect(colsFontDuring).toBe('10.0pt');
+    // The overrides only live while printing.
     expect(document.getElementById('song-print-margin')).toBeNull();
+    expect(document.documentElement.style.getPropertyValue('--song-print-cols-font')).toBe('');
   });
 
   it('prints one column when the checkbox is off', async () => {

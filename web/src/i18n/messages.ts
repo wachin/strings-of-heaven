@@ -175,6 +175,7 @@ export const en = {
   'songActions.marginAria': 'Print margin size',
   'songActions.marginNarrow': 'Narrow',
   'songActions.marginNormal': 'Normal',
+  'songActions.marginModerate': 'Moderate',
   'songActions.marginWide': 'Wide',
 
   // ── Submit / edit / suggest form ────────────────────────────────────────
@@ -593,9 +594,10 @@ export const es: Record<MessageKey, string> = {
   'songActions.twoColumns': '2 columnas',
   'songActions.twoColumnsAria': 'Imprimir en A4 en dos columnas',
   'songActions.marginAria': 'Tamaño de los márgenes de impresión',
-  'songActions.marginNarrow': 'Estrechos',
-  'songActions.marginNormal': 'Normales',
-  'songActions.marginWide': 'Amplios',
+  'songActions.marginNarrow': 'Estrecho',
+  'songActions.marginNormal': 'Normal',
+  'songActions.marginModerate': 'Moderado',
+  'songActions.marginWide': 'Ancho',
 
   // ── Submit / edit / suggest form ────────────────────────────────────────
   'submit.titleNew': 'Enviar una canción',

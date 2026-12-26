@@ -37,9 +37,10 @@
 
 @page {
   size: A4 portrait;
-  /* Default margins; SongActions overrides this @page rule for the chosen
-     size (5/10/15 mm) and adds a 5 mm inner padding as a safety net. */
-  margin: 10mm;
+  /* Default: one of the browser's presets (Normal = 1 in top/bottom, 1.25 in
+     left/right) minus the 5 mm inner padding of the print sheet. SongActions
+     overrides this @page rule for the chosen preset. */
+  margin: 20.4mm 26.75mm;
 }
 
 @media print {
@@ -77,7 +78,7 @@
     color: #000;
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
       'Courier New', monospace;
-    font-size: 10pt;
+    font-size: var(--song-print-col-font, 10pt);
     line-height: 1.3;
     white-space: pre-wrap;
   }
@@ -85,6 +86,6 @@
   body.song-print.song-print-twocols .song-print-body {
     column-count: 2;
     column-gap: 12mm;
-    font-size: 9pt;
+    font-size: var(--song-print-cols-font, 9pt);
   }
 }

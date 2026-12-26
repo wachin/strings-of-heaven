@@ -2618,4 +2618,42 @@ del tamaño de los márgenes disponibles».
 
 ---
 
+## 66. Márgenes de impresión = presets de Chrome + letra adaptativa (26 dic 2026)
+
+El dueño mostró el desplegable de márgenes de Chrome (Normal / Narrow / Moderate /
+Wide, en pulgadas) y pidió tener disponibles esos mismos tamaños — necesita
+espacio para perforar y archivar. Se sustituyó el selector en mm (10/15/20) por
+esos presets:
+
+| Preset | Arriba/abajo | Izquierda/derecha |
+|---|---|---|
+| Normal (defecto) | 1 in (25,4 mm) | 1,25 in (31,75 mm) |
+| Estrecho | 0,5 in (12,7 mm) | 0,5 in (12,7 mm) |
+| Moderado | 1 in (25,4 mm) | 0,75 in (19,05 mm) |
+| Ancho | 1 in (25,4 mm) | 2 in (50,8 mm) |
+
+- `SongActions.tsx`: `PRINT_MARGINS` en pulgadas (mostradas en el `<select>`:
+  «Normal · 1 / 1,25 in»); al imprimir inserta
+  `@page { size: A4 portrait; margin: <TB−5mm>mm <LR−5mm>mm }` — el colchón de
+  5 mm de la hoja sigue formando parte del total, así que el margen real es
+  exactamente el del preset y, con «Mínimo/Ninguno» en Chrome, quedan 5 mm.
+  Se conserva el selector de 2 columnas.
+- **Letra adaptativa** (los márgenes de Chrome dejan columnas estrechas: con
+  Normal son 62 mm → 33 caracteres a 9 pt y la canción tipo tiene 36): se
+  calcula el largo de la línea más larga del cuerpo y se fija
+  `--song-print-col-font` / `--song-print-cols-font` en `:root`:
+  `clamp(6, ancho/(largo × 0.6 × 0.3528), 10)` pt (`0.6 em` de avance monoespaciado,
+  1 pt = 0,3528 mm; a 2 columnas el ancho es `(210 − 2·LR − 10 − 12)/2`). El CSS
+  usa esas variables (antes 10/9 pt fijos). Las variables y el `<style>` se
+  eliminan después de imprimir.
+- **Verificado** (printToPDF, canción de la captura, 2 columnas, 1 página en los
+  cuatro): margen izquierdo medido 31,8 / 12,7 / 19,1 / 50,8 mm = el preset;
+  superior = preset + ~1,7 mm (ascendente de la letra); `pdftotext -bbox`:
+  Normal 10,0 pt, Ancho 7,3 pt (línea más larga 28 → `43,2/(28×0,6×0,3528)`).
+- **Tests**: `SongActions.test` actualizado (textos de las 4 opciones, valor por
+  defecto, `@page` de «Ancho» = `margin: 20.4mm 45.8mm`, variables de fuente
+  puestas y limpiadas). **164 jest + 134 vitest**, tsc, build y CI.
+
+---
+
 **Estado: LISTO PARA CONTINUAR** ✅
