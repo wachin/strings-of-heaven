@@ -7,20 +7,22 @@
  * edited in place.
  */
 
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import type { SongEntry } from '@shared/types';
 import { useI18n } from '../i18n';
 import type { MessageKey } from '../i18n';
 import { findCatalogSong, type SongSource } from '@shared/song/catalog';
-import { selectInstrument } from '@shared/store';
+import { resetSongControls, selectInstrument, selectSongControls, setStuck, speedBy } from '@shared/store';
+import { transposeChordName, transposeSongBody } from '@shared/engine/chord_engine';
 import type { Instrument } from '@shared/types';
-import { useAppSelector } from '../hooks';
+import { useAppDispatch, useAppSelector } from '../hooks';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { usePublishedCatalog } from '../hooks/usePublishedCatalog';
 import { useSongStorage } from '../hooks/useSongStorage';
 import { SongBody } from '../components/SongBody';
 import { ChordsPanel } from '../components/ChordsPanel';
+import { SongControls } from '../components/SongControls';
 
 function MetaChip({ label, value }: { label: string; value: string }) {
   return (
@@ -38,6 +40,9 @@ export function SongViewPage() {
   const { songs: publishedSongs, loading: catalogLoading } = usePublishedCatalog();
   const storeInstrument = useAppSelector(selectInstrument);
   const [chordInstrument, setChordInstrument] = useState<Instrument>(storeInstrument);
+  const dispatch = useAppDispatch();
+  const controls = useAppSelector(selectSongControls);
+  const barRef = useRef<HTMLDivElement>(null);
 
   const [localSong, setLocalSong] = useState<SongEntry | null>(null);
   const [loadingLocal, setLoadingLocal] = useState(true);
@@ -49,6 +54,94 @@ export function SongViewPage() {
   const source: SongSource = localSong ? 'local' : 'catalog';
 
   usePageTitle(song ? `${song.title} — Strings Of Heaven` : t('song.title'));
+
+  // ── Transpose / accidentals ────────────────────────────────────────────────
+  // Same pipeline as chord_autoscroll.py: transpose only the chord lines and
+  // re-spell roots as flats or sharps; lyrics stay untouched.  The body fed to
+  // the song and the chords panel is already transposed, so the diagrams, the
+  // hover popover and the chord pages all match what is shown.
+  const displayedBody = useMemo(
+    () => (song ? transposeSongBody(song.body, controls.semitones, controls.useSharps) : ''),
+    [song, controls.semitones, controls.useSharps],
+  );
+  const displayedKey = useMemo(
+    () => (song?.key ? transposeChordName(song.key, controls.semitones, controls.useSharps) : ''),
+    [song?.key, controls.semitones, controls.useSharps],
+  );
+
+  // Forget transposition, speed and the header swap when leaving the song or
+  // switching to another one.
+  useEffect(() => {
+    dispatch(resetSongControls());
+  }, [id, dispatch]);
+  useEffect(
+    () => () => {
+      dispatch(resetSongControls());
+    },
+    [dispatch],
+  );
+
+  // ── Auto-scroll ────────────────────────────────────────────────────────────
+  // 0% stops; 10% = 20 px/s, 100% = 200 px/s (linear, 10% steps). The pixel
+  // remainder is carried between frames so slow speeds still move smoothly.
+  useEffect(() => {
+    if (!song || controls.speed <= 0) return;
+    const pxPerSecond = controls.speed * 2;
+    let raf = 0;
+    let last = performance.now();
+    let carry = 0;
+
+    const step = (now: number) => {
+      const dt = Math.min(now - last, 120) / 1000;
+      last = now;
+      carry += pxPerSecond * dt;
+      const whole = Math.floor(carry);
+      if (whole >= 1) {
+        carry -= whole;
+        window.scrollBy(0, whole);
+      }
+      const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 1;
+      if (atBottom) {
+        // Reached the end: stop and show 0% again.
+        dispatch(speedBy(-controls.speed));
+        return;
+      }
+      raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [song, controls.speed, dispatch]);
+
+  // ── Swap the search box for the controls bar ────────────────────────────────
+  // The bar sits before the body in the flow. Once it scrolls under the sticky
+  // header (top <= header height) the header shows the same controls instead
+  // of the search box; scrolling back up restores the search box.
+  useEffect(() => {
+    if (!song) return;
+    let stuck = false;
+
+    const update = () => {
+      const header = document.getElementById('site-header');
+      const bar = barRef.current;
+      if (!bar) return;
+      const headerHeight = header?.getBoundingClientRect().height ?? 0;
+      const next = bar.getBoundingClientRect().top <= headerHeight;
+      if (next !== stuck) {
+        stuck = next;
+        dispatch(setStuck(next));
+      }
+    };
+
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, [song, id, dispatch]);
 
   useEffect(() => {
     let active = true;
@@ -175,7 +268,7 @@ export function SongViewPage() {
         <span className="rounded bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-200">
           {t(`difficulty.${song.difficulty}` as MessageKey)}
         </span>
-        {song.key && <MetaChip label={t('song.key')} value={song.key} />}
+        {song.key && <MetaChip label={t('song.key')} value={displayedKey} />}
         <MetaChip label={t('song.capo')} value={song.capo > 0 ? String(song.capo) : t('song.none')} />
         {song.bpm > 0 && <MetaChip label={t('song.tempo')} value={`${song.bpm} BPM`} />}
         <MetaChip label={t('song.time')} value={song.timeSignature} />
@@ -193,6 +286,12 @@ export function SongViewPage() {
         </div>
       )}
 
+      {/* Transpose / auto-scroll / accidentals — a copy replaces the header
+          search box while scrolling down past it. */}
+      <div ref={barRef}>
+        <SongControls />
+      </div>
+
       {/* Body + chords panel.
           Phones: the chords panel goes first and the song body runs edge to
           edge (no card frame, no side margins) so the lyrics use the full
@@ -201,13 +300,13 @@ export function SongViewPage() {
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_clamp(460px,36vw,600px)] lg:items-start">
         <div className="order-1 min-w-0 lg:order-2 lg:sticky lg:top-20">
           <ChordsPanel
-            body={song.body}
+            body={displayedBody}
             instrument={chordInstrument}
             onInstrumentChange={setChordInstrument}
           />
         </div>
         <div className="-mx-4 order-2 min-w-0 overflow-x-auto px-2 py-2 lg:order-1 lg:mx-0 lg:rounded-xl lg:border lg:border-slate-200 lg:bg-white lg:p-5 lg:dark:border-slate-800 lg:dark:bg-slate-900">
-          <SongBody body={song.body} instrument={chordInstrument} />
+          <SongBody body={displayedBody} instrument={chordInstrument} />
         </div>
       </div>
 

@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { loadChordDatabases } from '@shared/engine/chord_engine';
-import { bumpDataEpoch, selectInstrument, selectTheme, toggleTheme } from '@shared/store';
+import { bumpDataEpoch, selectInstrument, selectSongControls, selectTheme, toggleTheme } from '@shared/store';
 import { useAppDispatch, useAppSelector } from './hooks';
 import { useI18n } from './i18n';
 import { HomePage } from './pages/HomePage';
@@ -20,6 +20,7 @@ import { ReviewPage } from './pages/ReviewPage';
 import { AuthMenu } from './components/AuthMenu';
 import { SocialLinks } from './components/SocialLinks';
 import { PrivacyNotice } from './components/PrivacyNotice';
+import { SongControls } from './components/SongControls';
 
 const NAV = [
   { to: '/', key: 'nav.home' },
@@ -124,6 +125,54 @@ function SearchIcon() {
   );
 }
 
+/**
+ * Brand icon. The name is no longer shown next to the icon — it appears on
+ * hover (title) and, on a touch screen, briefly when the icon is tapped (the
+ * link still goes home).
+ */
+function BrandLink({ iconSrc }: { iconSrc: string }) {
+  const [showName, setShowName] = useState(false);
+  const timer = useRef<number | null>(null);
+
+  useEffect(
+    () => () => {
+      if (timer.current !== null) window.clearTimeout(timer.current);
+    },
+    [],
+  );
+
+  function handleClick() {
+    const coarse =
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(pointer: coarse)').matches;
+    if (!coarse) return;
+    setShowName(true);
+    if (timer.current !== null) window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setShowName(false), 2500);
+  }
+
+  return (
+    <Link
+      to="/"
+      title="Strings of Heaven"
+      aria-label="Strings of Heaven"
+      onClick={handleClick}
+      className="relative flex shrink-0 items-center"
+    >
+      <img src={iconSrc} alt="" width={28} height={28} className="h-7 w-7 rounded-md" />
+      {showName && (
+        <span
+          role="tooltip"
+          className="absolute left-0 top-full z-50 mt-2 whitespace-nowrap rounded-md bg-slate-900 px-2 py-1 text-xs font-medium text-white shadow-lg dark:bg-slate-800"
+        >
+          Strings of Heaven
+        </span>
+      )}
+    </Link>
+  );
+}
+
 export default function App() {
   const theme = useAppSelector(selectTheme);
   const instrument = useAppSelector(selectInstrument);
@@ -140,6 +189,7 @@ export default function App() {
   // The song view stretches to the window edges so the chords panel gets all
   // the room it can; every other page keeps the centred max-w-5xl width.
   const isSongView = location.pathname.startsWith('/song/');
+  const stuck = useAppSelector(selectSongControls).stuck;
   const containerWidth = isSongView ? 'max-w-none' : 'max-w-5xl';
 
   useEffect(() => {
@@ -183,40 +233,34 @@ export default function App() {
       >
         <div className="h-full w-1/3 animate-[loading-bar_1.1s_ease-in-out_infinite] bg-indigo-500 dark:bg-indigo-400" />
       </div>
-      <header className="sticky top-0 z-10 border-b border-slate-200 bg-slate-50/90 backdrop-blur dark:border-slate-800 dark:bg-slate-950/90">
+      <header id="site-header" className="sticky top-0 z-10 border-b border-slate-200 bg-slate-50/90 backdrop-blur dark:border-slate-800 dark:bg-slate-950/90">
         <div className={`mx-auto flex items-center gap-2 px-4 py-2.5 ${containerWidth}`}>
-          {/* Brand: favicon on phones, icon + name on desktop */}
-          <NavLink to="/" className="flex shrink-0 items-center gap-2" aria-label="Strings of Heaven">
-            <img
-              src={`${appBase}favicon.svg`}
-              alt=""
-              width={28}
-              height={28}
-              className="h-7 w-7 rounded-md"
-            />
-            <span className="hidden text-lg font-bold tracking-tight md:inline">
-              Strings of Heaven
-            </span>
-          </NavLink>
+          {/* Brand: icon only; the name shows on hover / tap */}
+          <BrandLink iconSrc={`${appBase}favicon.svg`} />
 
-          {/* Phone search box, like the one on chord sites */}
-          <form onSubmit={handleSearch} role="search" className="flex min-w-0 flex-1 md:hidden">
-            <input
-              type="search"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder={t('nav.searchPlaceholder')}
-              aria-label={t('nav.searchAria')}
-              className="min-w-0 flex-1 rounded-l-lg border border-r-0 border-slate-300 bg-white px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-slate-700 dark:bg-slate-900"
-            />
-            <button
-              type="submit"
-              aria-label={t('nav.searchButton')}
-              className="rounded-r-lg border border-slate-300 bg-slate-100 px-2.5 text-slate-600 hover:bg-slate-200 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
-            >
-              <SearchIcon />
-            </button>
-          </form>
+          {/* Search box (phones and desktop). While scrolling a song past the
+              controls bar, the bar takes this slot in the header instead. */}
+          {stuck ? (
+            <SongControls variant="header" />
+          ) : (
+            <form onSubmit={handleSearch} role="search" className="flex min-w-0 flex-1 md:max-w-xs">
+              <input
+                type="search"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder={t('nav.searchPlaceholder')}
+                aria-label={t('nav.searchAria')}
+                className="min-w-0 flex-1 rounded-l-lg border border-r-0 border-slate-300 bg-white px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-slate-700 dark:bg-slate-900"
+              />
+              <button
+                type="submit"
+                aria-label={t('nav.searchButton')}
+                className="rounded-r-lg border border-slate-300 bg-slate-100 px-2.5 text-slate-600 hover:bg-slate-200 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+              >
+                <SearchIcon />
+              </button>
+            </form>
+          )}
 
           {/* Phone menu button */}
           <button

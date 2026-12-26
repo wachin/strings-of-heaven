@@ -30,14 +30,19 @@ Strings Of Heaven lets musicians look up chord diagrams, explore scales, learn m
 
 ### Header
 
-- **Desktop:** the site name + favicon, the sections **Home / Songs / Submit**,
-  the account links, the **ES / EN** language button and a **sun / moon** button
-  that switches light ↔ dark mode. *Explore, Scales* and *Theory* are no longer
-  in the top bar — they live in the footer ("Discover") and in the phone menu.
-- **Phone:** the favicon, a **song search box** (goes to `/songs?q=…`) and a
-  **≡ menu** that opens the full list — Home, Explore, Songs, Submit, Scales,
-  Theory, the account options (Sign in / My submissions / Review / Sign out),
-  ES / EN and the sun/moon theme toggle.
+- **Both:** the brand **icon only** (the name "Strings of Heaven" shows on hover
+  and, on a touch screen, briefly when the icon is tapped), the **song search
+  box** (goes to `/songs?q=…`) and the sections/account links, the **ES / EN**
+  language button and a **sun / moon** theme toggle.
+- **Phone:** the **≡ menu** opens the full list — Home, Explore, Songs, Submit,
+  Scales, Theory, the account options (Sign in / My submissions / Review / Sign
+  out), ES / EN and the theme toggle.
+- **Desktop:** the sections **Home / Songs / Submit** are in the bar; *Explore,
+  Scales* and *Theory* live in the footer ("Discover") and in the phone menu.
+- **On a song**, scrolling down past the controls bar **swaps the search box
+  for that bar** (transpose / auto-scroll / ♭♯); it stays in the header while
+  you keep scrolling down and gives the search box back when you scroll up.
+  The icon and the ≡ menu stay in place.
 
 ### Languages
 
@@ -65,6 +70,7 @@ English (the default context).
 - **Voicing navigation** — every chord has `‹ ›` arrows: piano shows `Root` / `Inversion #1` / `Inversion #2`… (the notes move to different octaves, so the keyboard really changes), guitar and ukulele walk through their fingerings (`1 of 4`, `2 of 4`, … like chord sites)
 - **Panel grid** — four guitar/ukulele diagrams per row (2 for the larger piano keyboards), like Ultimate Guitar
 - **Black and white diagrams** — guitar, ukulele and piano diagrams are plain black on white, like chord sites, in both light and dark mode
+- **Transpose / auto-scroll / ♭♯ bar** — above the song body: `⊖ 🎵 0 ⊕` moves the chords from −7 to +7 semitones (root and slash bass, lyrics untouched), `⊖ ⏬ 0% ⊕` sets the auto-scroll speed (10% steps; 0% = stopped, 10% = 20 px/s, 100% = 200 px/s), and `♭`/`♯` chooses how accidentals are spelled (default flats; it re-spells every chord, like chord sites). Transposed chords flow to the body, the chords panel, the hover popover and the «Tono» chip. On phones the bar swaps places with the header search box while you scroll down.
 - **Section headers** — `[Verse 1]`, `[Chorus]`, `[Bridge]` are detected and styled
 - **Search & edit** — search your songs by title, artist or content; edit them in place
 - **Desktop catalog editor** — a PyQt6 app that publishes reviewed songs to everybody (see below)

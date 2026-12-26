@@ -2130,4 +2130,60 @@ consentimiento**; se añadió un **aviso informativo** (no bloqueante) y una
 
 ---
 
+## 49. Transposición, scroll automático y barra ♭/♯ (25 dic 2026)
+
+Pedido: barra antes del cuerpo de la canción con transposición (`⊖ 🎵 0 ⊕`),
+scroll automático (`⊖ ⏬ 0% ⊕`) y toggle ♭/♯; comportamiento estilo UG en móvil
+(la barra sustituye al buscador de la cabecera al bajar y vuelve al subir);
+buscador también en escritorio, icono de marca sin texto (nombre en hover/tap);
+rangos −7..+7; usar `chord_autoscroll.py` solo como guía.
+
+- **Motor** (`shared/engine/music_theory.ts`): `transposeChordName` /
+  `transposeChordLine` / `transposeSongBody` ahora **reescriben la grafía**
+  aunque los semitonos sean 0 (como `use_sharps` del Python): `A#` con ♭ →
+  `Bb`. Siguen sin tocar la letra, conservan sufijos y transp onen el bajo de
+  acordes con barra (`G/B`). Tests nuevos en `music_theory.test.ts`
+  (subir/bajar, ♭/♯ con 0 semitonos, solo líneas de acordes, acordes con barra).
+- **`shared/store/songControlsSlice.ts`** (nuevo, registrado en el store):
+  `{ semitones, useSharps, speed, stuck }`; acciones `transposeBy` (±1, límites
+  −7..+7), `speedBy` (±10, 0..100), `toggleAccidentals`, `setStuck`,
+  `resetSongControls`. `useSharps` arranca en false (♭).
+- **`web/src/components/SongControls.tsx`** (nuevo): `⊖ 🎵 0 ⊕` · `⊖ ⏬ 0% ⊕` ·
+  `♭/♯` con separadores (sin «|»), botones con aria-label/title y deshabilitados
+  en los límites. Variante `header` más compacta para la cabecera.
+- **`SongViewPage.tsx`**:
+  - el cuerpo mostrado es `transposeSongBody(body, semitones, useSharps)`; el
+    mismo texto va a `SongBody` y a `ChordsPanel`, así que diagramas, popover y
+    páginas de acorde coinciden; el chip **Tono** también se transpone
+    (`transposeChordName(key…)`) y respeta ♭/♯;
+  - la barra va justo antes del bloque cuerpo/panel (con `ref`);
+  - **scroll automático** con `requestAnimationFrame`: `speed` % → `speed*2`
+    px/s (10% = 20 px/s, 100% = 200 px/s), acumula fracciones de px, y al llegar
+    al final pone la velocidad a 0;
+  - **stuck**: listener de scroll/resize compara la parte superior de la barra
+    con la altura de `#site-header` (id nuevo) → `setStuck(true)` cuando la
+    barra pasa por debajo de la cabecera (la cabecera muestra los controles en
+    el hueco del buscador) y `false` al volver arriba; se resetea al salir o
+    cambiar de canción.
+- **`App.tsx`**: cabecera con `id="site-header"`; `BrandLink` (solo icono,
+  `title`/`aria-label` «Strings of Heaven», tooltip al tocar en táctil 2,5 s);
+  **buscador visible también en escritorio** (`md:max-w-xs`); cuando
+  `stuck` se renderiza `SongControls variant="header"` en lugar del buscador
+  (móvil y escritorio); el menú móvil y la nav no cambian.
+- **`messages.ts`**: claves `controls.*` (ES/EN).
+- **Tests**: `SongControls.test.tsx` (4: valores iniciales, ±7, 0–100% en
+  pasos de 10, ♭⇄♯); `SongViewPage.test.tsx` (transposición del cuerpo, panel,
+  «Key» y ♭⇄♯); `Header.test.tsx` (marca sin texto con title, buscador en
+  escritorio, y `setStuck(true)` cambia el buscador por los controles).
+  **158 jest + 113 vitest**; tsc, build y docs OK.
+- Verificado en Chrome móvil 390/360 con emulación táctil: barra
+  `⊖ 🎵 0 ⊕ ⊖ ⏬ 0% ⊕ ♭`; +2 → cuerpo Gb/Db, panel Gb/Db/B/Ebm, popover
+  `/chord/Gb/major` y aria «Fa# Mayor…» tras ♯; scroll 20% → 40 px/s
+  (19→83 en 1,6 s); a scroll 400 la cabecera muestra la barra y oculta el
+  buscador (`barTop -55`), a 250 vuelve el buscador; tap en el icono muestra
+  «Strings of Heaven». Capturas de escritorio (buscador + nav) y móvil
+  (arriba y stuck) revisadas.
+
+---
+
 **Estado: LISTO PARA CONTINUAR** ✅

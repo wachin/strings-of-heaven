@@ -284,7 +284,9 @@ const CHROMATIC_INDEX: Readonly<Record<string, number>> = (() => {
  * The root is moved along the chromatic scale; the suffix is preserved.
  *
  * `useSharps` controls which spelling is chosen when the target slot has two
- * enharmonic options (e.g. C#/Db).  Default: sharps.
+ * enharmonic options (e.g. C#/Db).  Default: sharps.  It also re-spells the
+ * root when `semitones` is 0, like `use_sharps` in chord_autoscroll.py:
+ * transposeChordName('A#', 0, false) → 'Bb'.
  *
  * Examples:
  *   transposeChordName('D',   2)         → 'E'
@@ -292,6 +294,7 @@ const CHROMATIC_INDEX: Readonly<Record<string, number>> = (() => {
  *   transposeChordName('F#m7', -1, false) → 'Fm7'  (uses flats → Fm7)
  *   transposeChordName('Bb',  1)         → 'B'
  *   transposeChordName('G/B', 2)         → 'A/C#'  (slash chords)
+ *   transposeChordName('A#',  0, false)  → 'Bb'    (flat preference)
  *
  * Ported from `transpose_chord()` in chord_autoscroll.py.
  */
@@ -300,7 +303,6 @@ export function transposeChordName(
   semitones: number,
   useSharps = true,
 ): string {
-  if (semitones === 0) return chord;
 
   // Handle slash chords: "G/B" → transpose both parts independently.
   const slashIdx = chord.indexOf('/');
@@ -398,7 +400,6 @@ export function transposeChordLine(
   semitones: number,
   useSharps = true,
 ): string {
-  if (semitones === 0) return line;
 
   // Collect all chord match positions.
   const regex = new RegExp(CHORD_TOKEN_REGEX.source, 'g');
@@ -460,7 +461,6 @@ export function transposeSongBody(
   semitones: number,
   useSharps = true,
 ): string {
-  if (semitones === 0) return body;
   return body
     .split('\n')
     .map((line) => (isChordLine(line) ? transposeChordLine(line, semitones, useSharps) : line))

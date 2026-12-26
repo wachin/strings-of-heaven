@@ -1,9 +1,9 @@
 import { describe, expect, it, vi } from 'vitest';
-import { render, screen, within } from '@testing-library/react';
+import { act, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { Provider } from 'react-redux';
-import { createAppStore } from '@shared/store';
+import { createAppStore, setStuck } from '@shared/store';
 import App from '../App';
 
 // Keep tests offline (the published-catalog hook queries Supabase).
@@ -126,5 +126,40 @@ describe('Footer social links', () => {
     const email = screen.getByRole('link', { name: 'Email' });
     expect(email).toHaveAttribute('href', 'mailto:linuxfrontier@proton.me');
     expect(screen.getByRole('navigation', { name: 'Follow me' })).toBeInTheDocument();
+  });
+});
+
+describe('Header — brand and song controls slot', () => {
+  it('shows the icon without the name, with the name as a tooltip', () => {
+    renderApp();
+    const brand = screen.getByRole('link', { name: 'Strings of Heaven' });
+    expect(brand).toHaveAttribute('title', 'Strings of Heaven');
+    expect(brand.textContent).toBe('');
+  });
+
+  it('shows the search box on desktop as well', () => {
+    renderApp();
+    expect(screen.getByRole('searchbox', { name: 'Search songs' })).toBeInTheDocument();
+  });
+
+  it('replaces the search box with the song controls while they are stuck', () => {
+    const store = createAppStore();
+    render(
+      <Provider store={store}>
+        <MemoryRouter initialEntries={['/']}>
+          <App />
+        </MemoryRouter>
+      </Provider>,
+    );
+    expect(screen.getByRole('searchbox', { name: 'Search songs' })).toBeInTheDocument();
+
+    act(() => {
+      store.dispatch(setStuck(true));
+    });
+
+    expect(screen.queryByRole('searchbox', { name: 'Search songs' })).not.toBeInTheDocument();
+    expect(
+      screen.getByRole('group', { name: 'Transpose, auto-scroll and accidentals' }),
+    ).toBeInTheDocument();
   });
 });

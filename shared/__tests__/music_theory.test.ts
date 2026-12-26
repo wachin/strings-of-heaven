@@ -6,6 +6,8 @@ import {
   intervalComplement,
   getInterval,
   parseSongBody,
+  transposeChordName,
+  transposeSongBody,
 } from '../engine/music_theory';
 
 describe('Note', () => {
@@ -194,5 +196,43 @@ describe('chord tokens ending in a sharp', () => {
   it('still ignores lyrics that are not chords', () => {
     const line = parseSongBody('Asi clama mi alma')[0];
     expect(line.type).toBe('lyric');
+  });
+});
+
+describe('transposition', () => {
+  it('moves the root and keeps the suffix', () => {
+    expect(transposeChordName('D', 2, true)).toBe('E');
+    expect(transposeChordName('Em', 1, true)).toBe('Fm');
+    expect(transposeChordName('F#m7', -1, false)).toBe('Fm7');
+    expect(transposeChordName('G/B', 2, true)).toBe('A/C#');
+  });
+
+  it('re-spells the root with the chosen accidentals, even with 0 semitones', () => {
+    expect(transposeChordName('A#', 0, false)).toBe('Bb');
+    expect(transposeChordName('Bb', 0, true)).toBe('A#');
+    expect(transposeChordName('C#m', 0, false)).toBe('Dbm');
+    expect(transposeChordName('Dbm', 0, true)).toBe('C#m');
+    expect(transposeChordName('C', 0, false)).toBe('C');
+  });
+
+  it('transposes only chord lines of a song body and preserves the lyrics', () => {
+    const body = '[Verso]\nAm        G\nMi Dios es grande\n   F    Em\ny su palabra vence';
+    expect(transposeSongBody(body, 2, true)).toBe(
+      '[Verso]\nBm        A\nMi Dios es grande\n   G    F#m\ny su palabra vence',
+    );
+    // "Em" at column 8 stays at column 8: the extra character of "Eb" eats one space.
+    expect(transposeSongBody(body, -2, false)).toBe(
+      '[Verso]\nGm        F\nMi Dios es grande\n   Eb   Dm\ny su palabra vence',
+    );
+  });
+
+  it('normalises the spelling of the chords without moving them (flat mode)', () => {
+    const body = 'A#   C#m   G\nletra de la canción';
+    expect(transposeSongBody(body, 0, false)).toBe('Bb   Dbm   G\nletra de la canción');
+    expect(transposeSongBody(body, 0, true)).toBe('A#   C#m   G\nletra de la canción');
+  });
+
+  it('transposes the bass note of slash chords', () => {
+    expect(transposeSongBody('D/F#  G/B\nletra', 2, true)).toBe('E/G#  A/C#\nletra');
   });
 });

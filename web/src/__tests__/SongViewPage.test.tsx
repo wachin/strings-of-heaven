@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { Provider } from 'react-redux';
 import { createAppStore } from '@shared/store';
@@ -167,5 +168,47 @@ describe('SongViewPage — songs from the published catalog', () => {
     await screen.findByRole('heading', { name: 'A quién iré' });
     expect(screen.getByText('Catalog')).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'Edit' })).not.toBeInTheDocument();
+  });
+});
+
+describe('SongViewPage — transpose controls', () => {
+  beforeEach(() => {
+    localStorage.clear();
+    seed([SONG]);
+  });
+
+  it('transposes the body chords, the chords panel and the key', async () => {
+    const user = userEvent.setup();
+    renderAt('/song/song-1');
+
+    await screen.findByRole('heading', { name: 'Como el ciervo' });
+    // Default: flats, so "Em" stays "Em" but sharp chords would become flat.
+    expect(screen.getByRole('link', { name: 'Em' })).toHaveAttribute('href', '/chord/E/minor');
+
+    const up = screen.getByRole('button', { name: 'Up one semitone' });
+    await user.click(up);
+    await user.click(up);
+
+    // G -> A, Em -> F# (flat spelling: Gbm) — body and panel both.
+    expect(screen.getByRole('link', { name: 'A' })).toHaveAttribute('href', '/chord/A/major');
+    expect(screen.getAllByRole('link', { name: 'Gbm' })[0]).toHaveAttribute('href', '/chord/Gb/minor');
+    // The chords panel shows the transposed label too (its popover label is "Gbm").
+    expect(screen.getAllByText('Gbm').length).toBeGreaterThan(0);
+    // The key chip follows the transposition too.
+    const chips = Array.from(document.querySelectorAll('span')).map((s) => s.textContent);
+    expect(chips).toContain('Key: A');
+
+    // Switch to sharps: Gbm is spelled F#m.
+    await user.click(screen.getByRole('button', { name: 'Show sharps (♯)' }));
+    expect(screen.getAllByRole('link', { name: 'F#m' })[0]).toHaveAttribute('href', '/chord/F%23/minor');
+
+    // Back to 0 semitones: original chords.
+    const down = screen.getByRole('button', { name: 'Down one semitone' });
+    await user.click(down);
+    await user.click(down);
+    expect(screen.getByRole('link', { name: 'Em' })).toHaveAttribute('href', '/chord/E/minor');
+    expect(screen.getByRole('link', { name: 'G' })).toBeInTheDocument();
+    const chips2 = Array.from(document.querySelectorAll('span')).map((s) => s.textContent);
+    expect(chips2).toContain('Key: G');
   });
 });

@@ -90,6 +90,14 @@ export const en = {
   'privacy.contactText':
     'Questions or data requests: linuxfrontier@proton.me. The source code is on GitHub — GPL-3.0.',
   'privacy.updated': 'Last updated: 25 December 2026',
+  // ── Song controls (transpose / auto-scroll / accidentals) ──────────────
+  'controls.label': 'Transpose, auto-scroll and accidentals',
+  'controls.transposeDown': 'Down one semitone',
+  'controls.transposeUp': 'Up one semitone',
+  'controls.slower': 'Slower scroll',
+  'controls.faster': 'Faster scroll',
+  'controls.useFlat': 'Show flats (♭)',
+  'controls.useSharp': 'Show sharps (♯)',
   'footer.email': 'Email',
 
   // ── Home (songbook) ─────────────────────────────────────────────────────
@@ -486,6 +494,14 @@ export const es: Record<MessageKey, string> = {
   'privacy.contactText':
     'Preguntas o solicitudes de datos: linuxfrontier@proton.me. El código fuente está en GitHub — GPL-3.0.',
   'privacy.updated': 'Última actualización: 25 de diciembre de 2026',
+  // ── Song controls (transpose / auto-scroll / accidentals) ──────────────
+  'controls.label': 'Transposición, scroll automático y bemoles',
+  'controls.transposeDown': 'Bajar un semitone',
+  'controls.transposeUp': 'Subir un semitone',
+  'controls.slower': 'Scroll más lento',
+  'controls.faster': 'Scroll más rápido',
+  'controls.useFlat': 'Mostrar bemoles (♭)',
+  'controls.useSharp': 'Mostrar sostenidos (♯)',
   'footer.email': 'Correo electrónico',
 
   // ── Home (songbook) ─────────────────────────────────────────────────────

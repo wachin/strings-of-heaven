@@ -54,3 +54,4 @@ export const selectHarmonizedChords = createSelector(
   [selectScaleRoot, selectScaleName],
   (root, scale) => harmonizeScale(root, scale),
 );
+export const selectSongControls = (state: RootState) => state.songControls;
