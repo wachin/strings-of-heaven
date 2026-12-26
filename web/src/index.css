@@ -26,3 +26,62 @@
     inset: -14px -12px;
   }
 }
+
+/* ── Print a song: A4, only the title, artist and body ─────────────────────
+   The song page adds `song-print` to <body>; SongActions toggles
+   `song-print-twocols` while printing when the "2 columnas" checkbox is on.
+   The print-only block (.song-print-area) sits at the end of the page. */
+.song-print-area {
+  display: none;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 12mm;
+}
+
+@media print {
+  body.song-print {
+    background: #fff !important;
+  }
+
+  /* The song sheet is portalled directly under <body>; hide everything else
+     without keeping its layout (visibility would leave blank pages). */
+  body.song-print > :not(.song-print-area) {
+    display: none !important;
+  }
+
+  body.song-print .song-print-area {
+    display: block;
+    color: #000;
+  }
+
+  body.song-print .song-print-title {
+    margin: 0 0 1.5mm;
+    color: #000;
+    font-size: 14pt;
+    font-weight: 700;
+  }
+
+  body.song-print .song-print-artist {
+    margin: 0 0 3mm;
+    color: #000;
+    font-size: 10.5pt;
+  }
+
+  body.song-print .song-print-body {
+    margin: 0;
+    color: #000;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
+      'Courier New', monospace;
+    font-size: 10pt;
+    line-height: 1.3;
+    white-space: pre-wrap;
+  }
+
+  body.song-print.song-print-twocols .song-print-body {
+    column-count: 2;
+    column-gap: 12mm;
+    font-size: 9pt;
+  }
+}

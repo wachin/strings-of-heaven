@@ -162,6 +162,16 @@ export const en = {
   'song.title': 'Song — Strings Of Heaven',
   'song.errorLoading': 'Failed to load song',
   'song.breadcrumbSongs': 'Songs',
+  'songActions.group': 'Song actions',
+  'songActions.copy': 'Copy',
+  'songActions.copied': 'Copied',
+  'songActions.copyAria': 'Copy the whole song as plain text',
+  'songActions.word': 'Word',
+  'songActions.wordAria': 'Export the song to a Word document (.docx)',
+  'songActions.print': 'Print',
+  'songActions.printAria': 'Print on A4 (one column)',
+  'songActions.twoColumns': '2 columns',
+  'songActions.twoColumnsAria': 'Print on A4 in two columns',
 
   // ── Submit / edit / suggest form ────────────────────────────────────────
   'submit.titleNew': 'Submit a song',
@@ -568,6 +578,16 @@ export const es: Record<MessageKey, string> = {
   'song.title': 'Canción — Strings Of Heaven',
   'song.errorLoading': 'No se pudo cargar la canción',
   'song.breadcrumbSongs': 'Canciones',
+  'songActions.group': 'Acciones de la canción',
+  'songActions.copy': 'Copiar',
+  'songActions.copied': 'Copiado',
+  'songActions.copyAria': 'Copiar toda la canción como texto plano',
+  'songActions.word': 'Word',
+  'songActions.wordAria': 'Exportar la canción a un documento de Word (.docx)',
+  'songActions.print': 'Imprimir',
+  'songActions.printAria': 'Imprimir en A4 (una columna)',
+  'songActions.twoColumns': '2 columnas',
+  'songActions.twoColumnsAria': 'Imprimir en A4 en dos columnas',
 
   // ── Submit / edit / suggest form ────────────────────────────────────────
   'submit.titleNew': 'Enviar una canción',

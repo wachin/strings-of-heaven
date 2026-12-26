@@ -2518,4 +2518,53 @@ Resultado:
 
 ---
 
+## 63. Copiar / exportar a Word / imprimir A4 (26 dic 2026)
+
+Pedido: en el cuerpo de cada canción, botones pequeños al inicio para (1)
+copiar toda la canción en texto plano, (2) exportar a Word como el ejemplo
+`8vo/Imprimir/Al que está sentado en el trono - Marcos Brunet (B).docx`
+(página 63 × 110 mm, para leer en el celular) y (3) imprimir en A4, opcional en
+dos columnas.
+
+- **`web/src/lib/songExport.ts`** (nuevo, sin dependencias):
+  - `songPlainText` = título + intérprete + línea en blanco + cuerpo (recortado).
+  - `songDocumentXml` replica el DOCX de referencia (medido del archivo):
+    página **63 × 110 mm** (`w:pgSz 3572 × 6236` twips), márgenes **3 mm**
+    (170 twips); título negrita rojo `FF0000` sz 15 (7,5 pt); intérprete rojo
+    sz 13 (6,5 pt, fuente por defecto Calibri); secciones `[X]` → `X` en
+    mayúsculas, negrita azul `00A0FC` sz 13; cuerpo Consolas sz 13 negro;
+    prefijo `Nota:` en negrita; párrafos `Normal` con spacing 0.
+  - `songDocx` = ZIP **store** (sin compresión) con `[Content_Types].xml`,
+    `_rels/.rels`, `word/document.xml`, `word/styles.xml`,
+    `word/_rels/document.xml.rels`; escritor ZIP + CRC32 propios (~80 líneas) para
+    no añadir librerías. `songDocxBlob`, `songFileName` (`Title - Artist (Key).docx`).
+  - `copyText` (Clipboard API + respaldo `execCommand`) y `downloadBlob`.
+- **`web/src/components/SongActions.tsx`** (nuevo): barra compacta arriba del
+  cuerpo (derecha) — **Copiar** (cambia a «Copiado» 2 s), **Word**, **Imprimir**
+  y checkbox **2 columnas**; iconos SVG propios. Textos en `messages.ts`
+  (`songActions.*`, ES/EN).
+- **`web/src/pages/SongViewPage.tsx`**: `<SongActions>` dentro de la tarjeta del
+  cuerpo (solo si hay cuerpo) y `createPortal` de `.song-print-area` (título,
+  intérprete y `<pre>` con el cuerpo mostrado) directo en `<body>`; efecto que
+  añade/quita `song-print` en `<body>`.
+- **`index.css`**: `@page { size: A4; margin: 12mm }`; en `@media print`
+  `body.song-print > :not(.song-print-area) { display: none }` (la técnica de
+  `visibility:hidden` conservaba el alto de la app → 4 páginas en blanco),
+  cuerpo 10 pt mono, a dos columnas `column-count:2; gap 12mm; font 9pt` con
+  `white-space: pre-wrap` para no cortar líneas largas.
+- **Verificado**: el docx generado (esbuild + node) lo abre LibreOffice: **1
+  página 63 × 110 mm, márgenes 3 mm**, título/intérprete/secciones correctos, y
+  se ve como la referencia; `unzip -t` OK. `Page.printToPDF` de Chrome: A4,
+  1 columna = 2 páginas, 2 columnas = 1 página (canción «Al que está sentado en
+  el trono»), render a dos columnas correcto. Clic real (CDP) en Copiar →
+  «Copiado» y portapapeles con título+intérprete+cuerpo; clic en Word →
+  descarga `… (B).docx` válido con `pgSz 3572×6236`.
+- **Tests**: `songExport.test.ts` (texto plano, nombre, XML: página/márgenes/
+  colores/tamaños/secciones/escape/Nota, partes del ZIP y EOCD) y
+  `SongActions.test.tsx` (copiar, descarga Word con nombre y MIME, clases de
+  impresión); `SongViewPage.test.tsx` ajusta las consultas del intérprete (ahora
+  también está en el área de impresión). **164 jest + 133 vitest**, tsc, build.
+
+---
+
 **Estado: LISTO PARA CONTINUAR** ✅

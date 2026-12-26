@@ -8,6 +8,7 @@
  */
 
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, useParams } from 'react-router-dom';
 import type { SongEntry } from '@shared/types';
 import { useI18n } from '../i18n';
@@ -21,6 +22,7 @@ import { usePageTitle } from '../hooks/usePageTitle';
 import { usePublishedCatalog } from '../hooks/usePublishedCatalog';
 import { useSongStorage } from '../hooks/useSongStorage';
 import { SongBody } from '../components/SongBody';
+import { SongActions } from '../components/SongActions';
 import { ChordsPanel } from '../components/ChordsPanel';
 import { SongControls } from '../components/SongControls';
 
@@ -55,6 +57,16 @@ export function SongViewPage() {
   const source: SongSource = localSong ? 'local' : 'catalog';
 
   usePageTitle(song ? `${song.title} — Strings Of Heaven` : t('song.title'));
+
+  // Print: a class on <body> lets the print CSS (index.css) print only the
+  // song sheet (title, artist, body) for any print path, not only our button.
+  useEffect(() => {
+    document.body.classList.add('song-print');
+    return () => {
+      document.body.classList.remove('song-print');
+      document.body.classList.remove('song-print-twocols');
+    };
+  }, []);
 
   // ── Transpose / accidentals ────────────────────────────────────────────────
   // Same pipeline as chord_autoscroll.py: transpose only the chord lines and
@@ -257,6 +269,7 @@ export function SongViewPage() {
 
   // ── Song ───────────────────────────────────────────────────────────────────
   return (
+    <>
     <section className="space-y-5">
       {/* Desktop: the song content sits in a centred 928px column (like the
           mock-up); the title row below spans the full width so its buttons stay
@@ -361,6 +374,14 @@ export function SongViewPage() {
           ref={bodyRef}
           className="-mx-4 order-2 min-w-0 overflow-x-auto px-2 py-2 lg:order-1 lg:mx-0 lg:rounded-xl lg:border lg:border-slate-200 lg:bg-white lg:p-5 lg:dark:border-slate-800 lg:dark:bg-slate-900"
         >
+          {displayedBody.trim() ? (
+            <SongActions
+              title={song.title}
+              artist={song.artist}
+              body={displayedBody}
+              songKey={song.key}
+            />
+          ) : null}
           <SongBody body={displayedBody} instrument={chordInstrument} />
         </div>
       </div>
@@ -371,6 +392,19 @@ export function SongViewPage() {
         {t('song.lastEdited', { date: new Date(song.updatedAt).toLocaleString() })}
       </p>
     </section>
+
+    {/* Print-only copy of the song, portalled to <body> so the print CSS can
+        hide every sibling with display:none and let this flow naturally on A4
+        (two columns when the toolbar checkbox is on). Hidden on screen. */}
+    {createPortal(
+      <div className="song-print-area" aria-hidden="true">
+        <div className="song-print-title">{song.title}</div>
+        {song.artist.trim() ? <div className="song-print-artist">{song.artist}</div> : null}
+        <pre className="song-print-body">{displayedBody}</pre>
+      </div>,
+      document.body,
+    )}
+    </>
   );
 }
 

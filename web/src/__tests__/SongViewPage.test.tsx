@@ -94,7 +94,8 @@ describe('SongViewPage — songs from this browser', () => {
     expect(
       await screen.findByRole('heading', { name: 'Como el ciervo' }),
     ).toBeInTheDocument();
-    expect(screen.getByText('Marcos Witt')).toBeInTheDocument();
+    // The artist also appears in the print-only copy; the title area uses <p>.
+    expect(screen.getByText('Marcos Witt', { selector: 'p' })).toBeInTheDocument();
     expect(screen.getByText('Play gently, capo on the 2nd fret.')).toBeInTheDocument();
 
     // Body is rendered with clickable chords.
@@ -158,7 +159,7 @@ describe('SongViewPage — songs from the published catalog', () => {
     renderAt(`/song/${catalogId}`);
 
     expect(await screen.findByRole('heading', { name: 'A quién iré' })).toBeInTheDocument();
-    expect(screen.getByText('Luis Enrrique Espinosa')).toBeInTheDocument();
+    expect(screen.getByText('Luis Enrrique Espinosa', { selector: 'p' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'G' })).toHaveAttribute('href', '/chord/G/major');
   });
 
