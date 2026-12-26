@@ -2656,4 +2656,21 @@ esos presets:
 
 ---
 
+## 67. Márgenes: unidad según el idioma (26 dic 2026)
+
+Pedido: mostrar los márgenes en **cm** (o mm) cuando la página está en español
+y en la unidad de ese idioma (pulgadas) cuando está en inglés.
+
+- `SongActions.tsx`: `formatMeasure(topBottom, leftRight, lang)` sustituye a
+  `formatInches`; con `lang === 'es'` muestra cm con dos decimales y coma
+  (`Math.round(in * 2.54 * 100) / 100` → «Normal · 2,54 / 3,18 cm») y con `en`
+  pulgadas («Normal · 1 / 1.25 in»). Los valores internos (`PRINT_MARGINS`, en
+  pulgadas) y el `@page`/letra adaptativa no cambian.
+- **Tests**: `SongActions.test` (+1 en español con `I18nProvider` y
+  `soh.language = 'es'`: «Normal · 2,54 / 3,18 cm», «Estrecho · 1,27 / 1,27 cm»,
+  «Moderado · 2,54 / 1,91 cm», «Ancho · 2,54 / 5,08 cm»). **164 jest + 135
+  vitest**, tsc, build y CI.
+
+---
+
 **Estado: LISTO PARA CONTINUAR** ✅

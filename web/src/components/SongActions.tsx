@@ -103,9 +103,20 @@ function fitFontPt(widthMm: number, longestLine: number): number {
   return Math.min(10, Math.max(6, size));
 }
 
-function formatInches(value: number, lang: string): string {
-  const text = Number.isInteger(value) ? String(value) : String(value);
-  return lang === 'es' ? text.replace('.', ',') : text;
+/**
+ * Margin measures are shown in the unit of the page language: centimetres when
+ * the interface is Spanish, inches when it is English.
+ */
+function formatMeasure(topBottomIn: number, leftRightIn: number, lang: string): string {
+  if (lang === 'es') {
+    const cm = (inches: number) => {
+      const value = Math.round(inches * 2.54 * 100) / 100;
+      return String(value).replace('.', ',');
+    };
+    return `${cm(topBottomIn)} / ${cm(leftRightIn)} cm`;
+  }
+  const inch = (value: number) => String(value);
+  return `${inch(topBottomIn)} / ${inch(leftRightIn)} in`;
 }
 
 interface SongActionsProps {
@@ -244,8 +255,7 @@ export function SongActions({ title, artist, body, songKey }: SongActionsProps) 
           const preset = PRINT_MARGINS[id];
           return (
             <option key={id} value={id}>
-              {t(preset.label)} · {formatInches(preset.topBottom, lang)} /{' '}
-              {formatInches(preset.leftRight, lang)} in
+              {t(preset.label)} · {formatMeasure(preset.topBottom, preset.leftRight, lang)}
             </option>
           );
         })}

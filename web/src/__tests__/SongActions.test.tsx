@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { SongActions } from '../components/SongActions';
+import { I18nProvider } from '../i18n';
 
 const SONG = {
   title: 'Al Que Está Sentado En El Trono',
@@ -101,6 +102,26 @@ describe('SongActions', () => {
     // The overrides only live while printing.
     expect(document.getElementById('song-print-margin')).toBeNull();
     expect(document.documentElement.style.getPropertyValue('--song-print-cols-font')).toBe('');
+  });
+
+  it('shows the margin units in cm when the page is in Spanish', async () => {
+    localStorage.setItem('soh.language', 'es');
+    render(
+      <I18nProvider>
+        <SongActions {...SONG} />
+      </I18nProvider>,
+    );
+
+    const select = screen.getByRole('combobox', {
+      name: 'Tamaño de los márgenes de impresión',
+    });
+    expect(Array.from((select as HTMLSelectElement).options).map((o) => o.textContent)).toEqual([
+      'Normal · 2,54 / 3,18 cm',
+      'Estrecho · 1,27 / 1,27 cm',
+      'Moderado · 2,54 / 1,91 cm',
+      'Ancho · 2,54 / 5,08 cm',
+    ]);
+    localStorage.removeItem('soh.language');
   });
 
   it('prints one column when the checkbox is off', async () => {
