@@ -98,8 +98,10 @@ describe('SongViewPage — songs from this browser', () => {
     expect(screen.getByText('Marcos Witt', { selector: 'p' })).toBeInTheDocument();
     expect(screen.getByText('Play gently, capo on the 2nd fret.')).toBeInTheDocument();
 
-    // Body is rendered with clickable chords.
-    expect(screen.getByText('[Verse 1]')).toBeInTheDocument();
+    // Body is rendered with clickable chords. The print-only copy has the
+    // same lines (as .song-print-section), hence getAllByText.
+    expect(screen.getAllByText('[Verse 1]').length).toBeGreaterThan(0);
+    expect(document.querySelector('.song-print-section')?.textContent).toBe('[Verse 1]');
     expect(screen.getByRole('link', { name: 'Em' })).toHaveAttribute('href', '/chord/E/minor');
 
     // Metadata chips.

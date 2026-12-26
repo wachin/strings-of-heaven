@@ -16,6 +16,7 @@ import type { MessageKey } from '../i18n';
 import { findCatalogSong, type SongSource } from '@shared/song/catalog';
 import { resetSongControls, selectInstrument, selectSongControls, setStuck, speedBy } from '@shared/store';
 import { transposeChordName, transposeSongBody } from '@shared/engine/chord_engine';
+import { parseSongBody } from '@shared/engine/music_theory';
 import type { Instrument } from '@shared/types';
 import { useAppDispatch, useAppSelector } from '../hooks';
 import { usePageTitle } from '../hooks/usePageTitle';
@@ -77,6 +78,9 @@ export function SongViewPage() {
     () => (song ? transposeSongBody(song.body, controls.semitones, controls.useSharps) : ''),
     [song, controls.semitones, controls.useSharps],
   );
+  // Line classification for the print sheet (section headers in blue, like the
+  // desktop export / PDF).
+  const printLines = useMemo(() => parseSongBody(displayedBody), [displayedBody]);
   const displayedKey = useMemo(
     () => (song?.key ? transposeChordName(song.key, controls.semitones, controls.useSharps) : ''),
     [song?.key, controls.semitones, controls.useSharps],
@@ -400,7 +404,22 @@ export function SongViewPage() {
       <div className="song-print-area" aria-hidden="true">
         <div className="song-print-title">{song.title}</div>
         {song.artist.trim() ? <div className="song-print-artist">{song.artist}</div> : null}
-        <pre className="song-print-body">{displayedBody}</pre>
+        <div className="song-print-body">
+          {printLines.map((line, index) => (
+            <div
+              key={index}
+              className={
+                line.type === 'header'
+                  ? 'song-print-section'
+                  : line.type === 'blank'
+                    ? 'song-print-blank'
+                    : 'song-print-line'
+              }
+            >
+              {line.type === 'blank' ? '\u00A0' : line.raw}
+            </div>
+          ))}
+        </div>
       </div>,
       document.body,
     )}

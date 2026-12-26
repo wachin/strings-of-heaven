@@ -2702,4 +2702,31 @@ Pedido: poder imprimir/guardar en PDF en el tamaño pequeño del Word
 
 ---
 
+## 69. Colores en la impresión como el PDF de escritorio (26 dic 2026)
+
+El dueño vio que el PDF a 6,30 × 11 cm salía en blanco y negro y pidió los colores
+de su PDF de escritorio (o los de la web si no se podía). Medido en su captura
+(zoom): título e intérprete **rojo `#FF0000`**, cabeceras de sección **azul
+`#00B0F0`** (en negrita), **acordes y letras negros**. Es el mismo esquema que el
+DOCX (allí las secciones llevaban `00A0FC`).
+
+- `SongViewPage.tsx`: el cuerpo del área de impresión ya no es un `<pre>` con el
+  texto: se renderiza **línea a línea** con `parseSongBody(displayedBody)`
+  (memo `printLines`) y clases `song-print-section` (cabeceras `[Verso]`,
+  `[Coro]`…), `song-print-line` (acorde/letra) y `song-print-blank` (espacio
+  duro `\u00A0` para conservar la línea en blanco).
+- `index.css` (en `@media print`): título e intérprete `#ff0000`; secciones
+  `#00b0f0` en negrita; acordes/letras `#000`; `print-color-adjust: exact` en el
+  área; `white-space: pre-wrap` pasa a cada línea (`> div`).
+- Aplica a **A4 y a la página pequeña** (el mismo CSS de impresión).
+- **Verificado** (`printToPDF` + `pdftoppm`, canción «Cuan grande es Dios, El
+  (A#)»): pequeño 4 páginas con rojo 1320 px, azul 620 px, negro 10334 px; A4
+  1 página con rojo 824, azul 835, negro 12460. Página revisada: igual que la
+  captura del dueño.
+- **Tests**: `SongViewPage.test` ajustado (`[Verse 1]` ahora aparece también en
+  el área impresa → `getAllByText` + comprobación de `.song-print-section`).
+  **164 jest + 136 vitest**, tsc, build y CI.
+
+---
+
 **Estado: LISTO PARA CONTINUAR** ✅

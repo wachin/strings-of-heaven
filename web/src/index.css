@@ -58,19 +58,35 @@
     display: block;
     padding: 5mm;
     color: #000;
+    /* Keep the text colours even if "background graphics" is off (text colour
+       prints anyway; this is just belt and braces). */
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 
+  /* Colours like the desktop PDF: red title and artist, blue section headers
+     ([Coro], [Verso]…), black chords and lyrics. */
   body.song-print .song-print-title {
     margin: 0 0 1.5mm;
-    color: #000;
+    color: #ff0000;
     font-size: 14pt;
     font-weight: 700;
   }
 
   body.song-print .song-print-artist {
     margin: 0 0 3mm;
-    color: #000;
+    color: #ff0000;
     font-size: 10.5pt;
+  }
+
+  body.song-print .song-print-section {
+    color: #00b0f0;
+    font-weight: 700;
+  }
+
+  body.song-print .song-print-line,
+  body.song-print .song-print-blank {
+    color: #000;
   }
 
   body.song-print .song-print-body {
@@ -80,6 +96,9 @@
       'Courier New', monospace;
     font-size: var(--song-print-col-font, 10pt);
     line-height: 1.3;
+  }
+
+  body.song-print .song-print-body > div {
     white-space: pre-wrap;
   }
 
