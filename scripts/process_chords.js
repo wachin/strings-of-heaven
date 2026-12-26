@@ -225,7 +225,7 @@ function processGuitarChords(raw, sourceChords = []) {
       result[note].push({
         key,
         suffix,
-        displayName: displayName(note, suffix),
+        displayName: displayName(normalizeKey(note), suffix),
         positions: uniquePositions
       });
     }
@@ -290,7 +290,7 @@ function processUkuleleChords(raw, sourceChords = []) {
       result[note].push({
         key,
         suffix,
-        displayName: displayName(note, suffix),
+        displayName: displayName(normalizeKey(note), suffix),
         positions: uniquePositions
       });
     }

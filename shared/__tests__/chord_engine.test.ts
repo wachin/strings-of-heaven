@@ -170,6 +170,32 @@ describe('display helpers', () => {
   });
 });
 
+describe('data hygiene', () => {
+  it('never spells a key as "Csharp"/"Fsharp" in displayName', () => {
+    const offenders: string[] = [];
+    for (const [key, chords] of Object.entries(guitarChords as Record<string, { suffix: string; displayName: string }[]>)) {
+      for (const chord of chords) {
+        if (chord.displayName.includes('sharp') || !chord.displayName.startsWith(key)) {
+          offenders.push(`${key}${chord.suffix}: ${chord.displayName}`);
+        }
+      }
+    }
+    expect(offenders).toEqual([]);
+  });
+
+  it('stores every guitar chord under a canonical bass spelling', () => {
+    const bad: string[] = [];
+    for (const chords of Object.values(guitarChords as Record<string, { suffix: string }[]>)) {
+      for (const chord of chords) {
+        const slash = chord.suffix.lastIndexOf('/');
+        if (slash < 0) continue;
+        if (/^(Ab|Eb|Db|Gb|A#)$/.test(chord.suffix.slice(slash + 1))) bad.push(chord.suffix);
+      }
+    }
+    expect(bad).toEqual([]);
+  });
+});
+
 describe('slash chords (bass note)', () => {
   it('resolves the bass note, including its enharmonic spelling', () => {
     expect(findEquivalentSuffix('/G#', 'E', 'guitar')).toBe('/G#');

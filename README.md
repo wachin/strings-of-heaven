@@ -522,6 +522,14 @@ Two things the script fixes on the way:
 
 `docs/CHORD_NAMES.md` is regenerated with `npm run docs:chords`.
 
+`npm run audit:chords` compares `shared/data/*_chords.json` chord by chord
+against the chords-db **source** (key, canonical suffix, and every position:
+frets, fingers, baseFret, barres, capo, midi, plus displayName). Last run:
+guitar 828 chords / 3,276 positions, ukulele 552 / 2,114, piano 528 / 528 — all
+identical, nothing missing and nothing extra. The react-chords demo was also
+checked (12 key pages): its 529 guitar links are all in our data except
+`C 7sg`, a link that has no chord file in chords-db at all.
+
 ---
 
 ## Third-party attributions & references

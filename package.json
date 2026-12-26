@@ -10,7 +10,8 @@
     "process:chords": "node scripts/process_chords.js",
     "docs:chords": "node scripts/generate_chord_names.mjs",
     "import:catalogo": "node scripts/import_catalogo.mjs",
-    "export:approved": "node scripts/export_approved.mjs"
+    "export:approved": "node scripts/export_approved.mjs",
+    "audit:chords": "node scripts/audit_chords.js"
   },
   "devDependencies": {
     "@reduxjs/toolkit": "^2.5.1",

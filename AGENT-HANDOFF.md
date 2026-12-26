@@ -2486,4 +2486,35 @@ el del demo de react-chords** (le faltaban voces). Al revisar la fuente en
 
 ---
 
+## 62. Auditoría acorde por acorde contra chords-db y react-chords (26 dic 2026)
+
+Pedido: revisar **cada** acorde de react-chords/guitar y de chords-db y ver si
+está en el repo. Se añadió `scripts/audit_chords.js` (`npm run audit:chords`):
+lee `src/db/<instrumento>/chords/**/*.js`, procesa las posiciones como
+`tools.js` y compara clave a clave con `shared/data/*_chords.json`:
+existencia, sufijo canónico, `frets`/`fingers`/`baseFret`/`barres`/`capo`/`midi`
+y `displayName`. La comparación ignora el orden de claves (la primera versión
+dio 773 falsos positivos porque el `lib` conserva `capo` y el orden de campos).
+
+Resultado:
+
+- **Fuente chords-db**: guitarra 835 archivos → **828 acordes canónicos / 3276
+  posiciones**, todos presentes e **idénticos**; ukelele 552/2114 y piano
+  528/528, también idénticos. Ni faltantes ni sobrantes.
+- **Demo react-chords** (12 páginas por nota, los enlaces `a` de sufijos): 529
+  enlaces, 528 presentes en nuestro dato. El único ausente es **`C 7sg`**, que
+  no tiene archivo en el fuente (ni en `suffixes.js`): es un enlace fantasma del
+  demo. El demo además muestra menos acordes que el fuente (p. ej. C: 44 vs 70);
+  todos los que muestra están en el nuestro.
+- **Bug encontrado y corregido**: el `displayName` almacenado de las claves
+  C#/F# era `"Csharp major"`/`"Fsharp …"` (se calculaba con la clave cruda del
+  `lib` antes de normalizarla). Se ve en `ScalesPage`, que usa
+  `chord.displayName`. Ahora `process_chords.js` usa `normalizeKey(note)` →
+  `"C# major"`; 141 displayName regenerados. Tests nuevos de higiene en
+  `chord_engine.test.ts` (ningún `displayName` con `sharp`, bajo siempre
+  canónico).
+- **164 jest + 116 vitest**, tsc, build, `audit:chords` y CI OK.
+
+---
+
 **Estado: LISTO PARA CONTINUAR** ✅

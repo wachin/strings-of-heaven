@@ -8348,7 +8348,7 @@
     {
       "key": "C#",
       "suffix": "major",
-      "displayName": "Csharp major",
+      "displayName": "C# major",
       "positions": [
         {
           "frets": [
@@ -8476,7 +8476,7 @@
     {
       "key": "C#",
       "suffix": "minor",
-      "displayName": "Csharp minor",
+      "displayName": "C# minor",
       "positions": [
         {
           "frets": [
@@ -8600,7 +8600,7 @@
     {
       "key": "C#",
       "suffix": "dim",
-      "displayName": "Csharp dim",
+      "displayName": "C# dim",
       "positions": [
         {
           "frets": [
@@ -8710,7 +8710,7 @@
     {
       "key": "C#",
       "suffix": "dim7",
-      "displayName": "Csharp dim7",
+      "displayName": "C# dim7",
       "positions": [
         {
           "frets": [
@@ -8827,7 +8827,7 @@
     {
       "key": "C#",
       "suffix": "sus",
-      "displayName": "Csharp sus",
+      "displayName": "C# sus",
       "positions": [
         {
           "frets": [
@@ -8956,7 +8956,7 @@
     {
       "key": "C#",
       "suffix": "sus2",
-      "displayName": "Csharp sus2",
+      "displayName": "C# sus2",
       "positions": [
         {
           "frets": [
@@ -9085,7 +9085,7 @@
     {
       "key": "C#",
       "suffix": "sus4",
-      "displayName": "Csharp sus4",
+      "displayName": "C# sus4",
       "positions": [
         {
           "frets": [
@@ -9207,7 +9207,7 @@
     {
       "key": "C#",
       "suffix": "sus2sus4",
-      "displayName": "Csharp sus2sus4",
+      "displayName": "C# sus2sus4",
       "positions": [
         {
           "frets": [
@@ -9275,7 +9275,7 @@
     {
       "key": "C#",
       "suffix": "7sus4",
-      "displayName": "Csharp 7sus4",
+      "displayName": "C# 7sus4",
       "positions": [
         {
           "frets": [
@@ -9399,7 +9399,7 @@
     {
       "key": "C#",
       "suffix": "alt",
-      "displayName": "Csharp alt",
+      "displayName": "C# alt",
       "positions": [
         {
           "frets": [
@@ -9512,7 +9512,7 @@
     {
       "key": "C#",
       "suffix": "aug",
-      "displayName": "Csharp aug",
+      "displayName": "C# aug",
       "positions": [
         {
           "frets": [
@@ -9640,7 +9640,7 @@
     {
       "key": "C#",
       "suffix": "5",
-      "displayName": "Csharp 5",
+      "displayName": "C# 5",
       "positions": [
         {
           "frets": [
@@ -9720,7 +9720,7 @@
     {
       "key": "C#",
       "suffix": "6",
-      "displayName": "Csharp 6",
+      "displayName": "C# 6",
       "positions": [
         {
           "frets": [
@@ -9843,7 +9843,7 @@
     {
       "key": "C#",
       "suffix": "69",
-      "displayName": "Csharp 69",
+      "displayName": "C# 69",
       "positions": [
         {
           "frets": [
@@ -9967,7 +9967,7 @@
     {
       "key": "C#",
       "suffix": "7",
-      "displayName": "Csharp 7",
+      "displayName": "C# 7",
       "positions": [
         {
           "frets": [
@@ -10092,7 +10092,7 @@
     {
       "key": "C#",
       "suffix": "7b5",
-      "displayName": "Csharp 7b5",
+      "displayName": "C# 7b5",
       "positions": [
         {
           "frets": [
@@ -10207,7 +10207,7 @@
     {
       "key": "C#",
       "suffix": "aug7",
-      "displayName": "Csharp aug7",
+      "displayName": "C# aug7",
       "positions": [
         {
           "frets": [
@@ -10324,7 +10324,7 @@
     {
       "key": "C#",
       "suffix": "9",
-      "displayName": "Csharp 9",
+      "displayName": "C# 9",
       "positions": [
         {
           "frets": [
@@ -10444,7 +10444,7 @@
     {
       "key": "C#",
       "suffix": "9b5",
-      "displayName": "Csharp 9b5",
+      "displayName": "C# 9b5",
       "positions": [
         {
           "frets": [
@@ -10539,7 +10539,7 @@
     {
       "key": "C#",
       "suffix": "aug9",
-      "displayName": "Csharp aug9",
+      "displayName": "C# aug9",
       "positions": [
         {
           "frets": [
@@ -10663,7 +10663,7 @@
     {
       "key": "C#",
       "suffix": "7b9",
-      "displayName": "Csharp 7b9",
+      "displayName": "C# 7b9",
       "positions": [
         {
           "frets": [
@@ -10780,7 +10780,7 @@
     {
       "key": "C#",
       "suffix": "7#9",
-      "displayName": "Csharp 7#9",
+      "displayName": "C# 7#9",
       "positions": [
         {
           "frets": [
@@ -10900,7 +10900,7 @@
     {
       "key": "C#",
       "suffix": "11",
-      "displayName": "Csharp 11",
+      "displayName": "C# 11",
       "positions": [
         {
           "frets": [
@@ -11026,7 +11026,7 @@
     {
       "key": "C#",
       "suffix": "9#11",
-      "displayName": "Csharp 9#11",
+      "displayName": "C# 9#11",
       "positions": [
         {
           "frets": [
@@ -11152,7 +11152,7 @@
     {
       "key": "C#",
       "suffix": "13",
-      "displayName": "Csharp 13",
+      "displayName": "C# 13",
       "positions": [
         {
           "frets": [
@@ -11278,7 +11278,7 @@
     {
       "key": "C#",
       "suffix": "maj7",
-      "displayName": "Csharp maj7",
+      "displayName": "C# maj7",
       "positions": [
         {
           "frets": [
@@ -11399,7 +11399,7 @@
     {
       "key": "C#",
       "suffix": "maj7b5",
-      "displayName": "Csharp maj7b5",
+      "displayName": "C# maj7b5",
       "positions": [
         {
           "frets": [
@@ -11519,7 +11519,7 @@
     {
       "key": "C#",
       "suffix": "maj7#5",
-      "displayName": "Csharp maj7#5",
+      "displayName": "C# maj7#5",
       "positions": [
         {
           "frets": [
@@ -11635,7 +11635,7 @@
     {
       "key": "C#",
       "suffix": "maj7sus2",
-      "displayName": "Csharp maj7sus2",
+      "displayName": "C# maj7sus2",
       "positions": [
         {
           "frets": [
@@ -11759,7 +11759,7 @@
     {
       "key": "C#",
       "suffix": "maj9",
-      "displayName": "Csharp maj9",
+      "displayName": "C# maj9",
       "positions": [
         {
           "frets": [
@@ -11879,7 +11879,7 @@
     {
       "key": "C#",
       "suffix": "maj11",
-      "displayName": "Csharp maj11",
+      "displayName": "C# maj11",
       "positions": [
         {
           "frets": [
@@ -12004,7 +12004,7 @@
     {
       "key": "C#",
       "suffix": "maj13",
-      "displayName": "Csharp maj13",
+      "displayName": "C# maj13",
       "positions": [
         {
           "frets": [
@@ -12130,7 +12130,7 @@
     {
       "key": "C#",
       "suffix": "m6",
-      "displayName": "Csharp m6",
+      "displayName": "C# m6",
       "positions": [
         {
           "frets": [
@@ -12250,7 +12250,7 @@
     {
       "key": "C#",
       "suffix": "m7",
-      "displayName": "Csharp m7",
+      "displayName": "C# m7",
       "positions": [
         {
           "frets": [
@@ -12396,7 +12396,7 @@
     {
       "key": "C#",
       "suffix": "m7b5",
-      "displayName": "Csharp m7b5",
+      "displayName": "C# m7b5",
       "positions": [
         {
           "frets": [
@@ -12512,7 +12512,7 @@
     {
       "key": "C#",
       "suffix": "m9",
-      "displayName": "Csharp m9",
+      "displayName": "C# m9",
       "positions": [
         {
           "frets": [
@@ -12637,7 +12637,7 @@
     {
       "key": "C#",
       "suffix": "m69",
-      "displayName": "Csharp m69",
+      "displayName": "C# m69",
       "positions": [
         {
           "frets": [
@@ -12753,7 +12753,7 @@
     {
       "key": "C#",
       "suffix": "m11",
-      "displayName": "Csharp m11",
+      "displayName": "C# m11",
       "positions": [
         {
           "frets": [
@@ -12880,7 +12880,7 @@
     {
       "key": "C#",
       "suffix": "mmaj7",
-      "displayName": "Csharp mmaj7",
+      "displayName": "C# mmaj7",
       "positions": [
         {
           "frets": [
@@ -13007,7 +13007,7 @@
     {
       "key": "C#",
       "suffix": "mmaj7b5",
-      "displayName": "Csharp mmaj7b5",
+      "displayName": "C# mmaj7b5",
       "positions": [
         {
           "frets": [
@@ -13123,7 +13123,7 @@
     {
       "key": "C#",
       "suffix": "mmaj9",
-      "displayName": "Csharp mmaj9",
+      "displayName": "C# mmaj9",
       "positions": [
         {
           "frets": [
@@ -13248,7 +13248,7 @@
     {
       "key": "C#",
       "suffix": "mmaj11",
-      "displayName": "Csharp mmaj11",
+      "displayName": "C# mmaj11",
       "positions": [
         {
           "frets": [
@@ -13376,7 +13376,7 @@
     {
       "key": "C#",
       "suffix": "add9",
-      "displayName": "Csharp add9",
+      "displayName": "C# add9",
       "positions": [
         {
           "frets": [
@@ -13491,7 +13491,7 @@
     {
       "key": "C#",
       "suffix": "add11",
-      "displayName": "Csharp add11",
+      "displayName": "C# add11",
       "positions": [
         {
           "frets": [
@@ -13585,7 +13585,7 @@
     {
       "key": "C#",
       "suffix": "madd9",
-      "displayName": "Csharp madd9",
+      "displayName": "C# madd9",
       "positions": [
         {
           "frets": [
@@ -13701,7 +13701,7 @@
     {
       "key": "C#",
       "suffix": "m9/B",
-      "displayName": "Csharpm9/B",
+      "displayName": "C#m9/B",
       "positions": [
         {
           "frets": [
@@ -13830,7 +13830,7 @@
     {
       "key": "C#",
       "suffix": "m9/E",
-      "displayName": "Csharpm9/E",
+      "displayName": "C#m9/E",
       "positions": [
         {
           "frets": [
@@ -13898,7 +13898,7 @@
     {
       "key": "C#",
       "suffix": "m/A",
-      "displayName": "Csharpm/A",
+      "displayName": "C#m/A",
       "positions": [
         {
           "frets": [
@@ -14014,7 +14014,7 @@
     {
       "key": "C#",
       "suffix": "m/G#",
-      "displayName": "Csharpm/G#",
+      "displayName": "C#m/G#",
       "positions": [
         {
           "frets": [
@@ -14136,7 +14136,7 @@
     {
       "key": "C#",
       "suffix": "m/B",
-      "displayName": "Csharpm/B",
+      "displayName": "C#m/B",
       "positions": [
         {
           "frets": [
@@ -14254,7 +14254,7 @@
     {
       "key": "C#",
       "suffix": "m/Bb",
-      "displayName": "Csharpm/Bb",
+      "displayName": "C#m/Bb",
       "positions": [
         {
           "frets": [
@@ -14378,7 +14378,7 @@
     {
       "key": "C#",
       "suffix": "m/C",
-      "displayName": "Csharpm/C",
+      "displayName": "C#m/C",
       "positions": [
         {
           "frets": [
@@ -14502,7 +14502,7 @@
     {
       "key": "C#",
       "suffix": "m/D",
-      "displayName": "Csharpm/D",
+      "displayName": "C#m/D",
       "positions": [
         {
           "frets": [
@@ -14620,7 +14620,7 @@
     {
       "key": "C#",
       "suffix": "m/E",
-      "displayName": "Csharpm/E",
+      "displayName": "C#m/E",
       "positions": [
         {
           "frets": [
@@ -14743,7 +14743,7 @@
     {
       "key": "C#",
       "suffix": "m/D#",
-      "displayName": "Csharpm/D#",
+      "displayName": "C#m/D#",
       "positions": [
         {
           "frets": [
@@ -14868,7 +14868,7 @@
     {
       "key": "C#",
       "suffix": "m/F",
-      "displayName": "Csharpm/F",
+      "displayName": "C#m/F",
       "positions": [
         {
           "frets": [
@@ -14985,7 +14985,7 @@
     {
       "key": "C#",
       "suffix": "m/F#",
-      "displayName": "Csharpm/F#",
+      "displayName": "C#m/F#",
       "positions": [
         {
           "frets": [
@@ -15107,7 +15107,7 @@
     {
       "key": "C#",
       "suffix": "m/G",
-      "displayName": "Csharpm/G",
+      "displayName": "C#m/G",
       "positions": [
         {
           "frets": [
@@ -15229,7 +15229,7 @@
     {
       "key": "C#",
       "suffix": "/A",
-      "displayName": "Csharp/A",
+      "displayName": "C#/A",
       "positions": [
         {
           "frets": [
@@ -15345,7 +15345,7 @@
     {
       "key": "C#",
       "suffix": "/G#",
-      "displayName": "Csharp/G#",
+      "displayName": "C#/G#",
       "positions": [
         {
           "frets": [
@@ -15468,7 +15468,7 @@
     {
       "key": "C#",
       "suffix": "/B",
-      "displayName": "Csharp/B",
+      "displayName": "C#/B",
       "positions": [
         {
           "frets": [
@@ -15596,7 +15596,7 @@
     {
       "key": "C#",
       "suffix": "/Bb",
-      "displayName": "Csharp/Bb",
+      "displayName": "C#/Bb",
       "positions": [
         {
           "frets": [
@@ -15725,7 +15725,7 @@
     {
       "key": "C#",
       "suffix": "/C",
-      "displayName": "Csharp/C",
+      "displayName": "C#/C",
       "positions": [
         {
           "frets": [
@@ -15853,7 +15853,7 @@
     {
       "key": "C#",
       "suffix": "/D",
-      "displayName": "Csharp/D",
+      "displayName": "C#/D",
       "positions": [
         {
           "frets": [
@@ -15971,7 +15971,7 @@
     {
       "key": "C#",
       "suffix": "/E",
-      "displayName": "Csharp/E",
+      "displayName": "C#/E",
       "positions": [
         {
           "frets": [
@@ -16097,7 +16097,7 @@
     {
       "key": "C#",
       "suffix": "/D#",
-      "displayName": "Csharp/D#",
+      "displayName": "C#/D#",
       "positions": [
         {
           "frets": [
@@ -16223,7 +16223,7 @@
     {
       "key": "C#",
       "suffix": "/F",
-      "displayName": "Csharp/F",
+      "displayName": "C#/F",
       "positions": [
         {
           "frets": [
@@ -16345,7 +16345,7 @@
     {
       "key": "C#",
       "suffix": "/F#",
-      "displayName": "Csharp/F#",
+      "displayName": "C#/F#",
       "positions": [
         {
           "frets": [
@@ -16469,7 +16469,7 @@
     {
       "key": "C#",
       "suffix": "/G",
-      "displayName": "Csharp/G",
+      "displayName": "C#/G",
       "positions": [
         {
           "frets": [
@@ -49705,7 +49705,7 @@
     {
       "key": "F#",
       "suffix": "major",
-      "displayName": "Fsharp major",
+      "displayName": "F# major",
       "positions": [
         {
           "frets": [
@@ -49835,7 +49835,7 @@
     {
       "key": "F#",
       "suffix": "minor",
-      "displayName": "Fsharp minor",
+      "displayName": "F# minor",
       "positions": [
         {
           "frets": [
@@ -49960,7 +49960,7 @@
     {
       "key": "F#",
       "suffix": "dim",
-      "displayName": "Fsharp dim",
+      "displayName": "F# dim",
       "positions": [
         {
           "frets": [
@@ -50070,7 +50070,7 @@
     {
       "key": "F#",
       "suffix": "dim7",
-      "displayName": "Fsharp dim7",
+      "displayName": "F# dim7",
       "positions": [
         {
           "frets": [
@@ -50194,7 +50194,7 @@
     {
       "key": "F#",
       "suffix": "sus",
-      "displayName": "Fsharp sus",
+      "displayName": "F# sus",
       "positions": [
         {
           "frets": [
@@ -50320,7 +50320,7 @@
     {
       "key": "F#",
       "suffix": "sus2",
-      "displayName": "Fsharp sus2",
+      "displayName": "F# sus2",
       "positions": [
         {
           "frets": [
@@ -50445,7 +50445,7 @@
     {
       "key": "F#",
       "suffix": "sus4",
-      "displayName": "Fsharp sus4",
+      "displayName": "F# sus4",
       "positions": [
         {
           "frets": [
@@ -50573,7 +50573,7 @@
     {
       "key": "F#",
       "suffix": "sus2sus4",
-      "displayName": "Fsharp sus2sus4",
+      "displayName": "F# sus2sus4",
       "positions": [
         {
           "frets": [
@@ -50669,7 +50669,7 @@
     {
       "key": "F#",
       "suffix": "7sus4",
-      "displayName": "Fsharp 7sus4",
+      "displayName": "F# 7sus4",
       "positions": [
         {
           "frets": [
@@ -50794,7 +50794,7 @@
     {
       "key": "F#",
       "suffix": "alt",
-      "displayName": "Fsharp alt",
+      "displayName": "F# alt",
       "positions": [
         {
           "frets": [
@@ -50913,7 +50913,7 @@
     {
       "key": "F#",
       "suffix": "aug",
-      "displayName": "Fsharp aug",
+      "displayName": "F# aug",
       "positions": [
         {
           "frets": [
@@ -51033,7 +51033,7 @@
     {
       "key": "F#",
       "suffix": "5",
-      "displayName": "Fsharp 5",
+      "displayName": "F# 5",
       "positions": [
         {
           "frets": [
@@ -51113,7 +51113,7 @@
     {
       "key": "F#",
       "suffix": "6",
-      "displayName": "Fsharp 6",
+      "displayName": "F# 6",
       "positions": [
         {
           "frets": [
@@ -51235,7 +51235,7 @@
     {
       "key": "F#",
       "suffix": "69",
-      "displayName": "Fsharp 69",
+      "displayName": "F# 69",
       "positions": [
         {
           "frets": [
@@ -51359,7 +51359,7 @@
     {
       "key": "F#",
       "suffix": "7",
-      "displayName": "Fsharp 7",
+      "displayName": "F# 7",
       "positions": [
         {
           "frets": [
@@ -51484,7 +51484,7 @@
     {
       "key": "F#",
       "suffix": "7b5",
-      "displayName": "Fsharp 7b5",
+      "displayName": "F# 7b5",
       "positions": [
         {
           "frets": [
@@ -51602,7 +51602,7 @@
     {
       "key": "F#",
       "suffix": "aug7",
-      "displayName": "Fsharp aug7",
+      "displayName": "F# aug7",
       "positions": [
         {
           "frets": [
@@ -51718,7 +51718,7 @@
     {
       "key": "F#",
       "suffix": "9",
-      "displayName": "Fsharp 9",
+      "displayName": "F# 9",
       "positions": [
         {
           "frets": [
@@ -51842,7 +51842,7 @@
     {
       "key": "F#",
       "suffix": "9b5",
-      "displayName": "Fsharp 9b5",
+      "displayName": "F# 9b5",
       "positions": [
         {
           "frets": [
@@ -51970,7 +51970,7 @@
     {
       "key": "F#",
       "suffix": "aug9",
-      "displayName": "Fsharp aug9",
+      "displayName": "F# aug9",
       "positions": [
         {
           "frets": [
@@ -52090,7 +52090,7 @@
     {
       "key": "F#",
       "suffix": "7b9",
-      "displayName": "Fsharp 7b9",
+      "displayName": "F# 7b9",
       "positions": [
         {
           "frets": [
@@ -52210,7 +52210,7 @@
     {
       "key": "F#",
       "suffix": "7#9",
-      "displayName": "Fsharp 7#9",
+      "displayName": "F# 7#9",
       "positions": [
         {
           "frets": [
@@ -52330,7 +52330,7 @@
     {
       "key": "F#",
       "suffix": "11",
-      "displayName": "Fsharp 11",
+      "displayName": "F# 11",
       "positions": [
         {
           "frets": [
@@ -52456,7 +52456,7 @@
     {
       "key": "F#",
       "suffix": "9#11",
-      "displayName": "Fsharp 9#11",
+      "displayName": "F# 9#11",
       "positions": [
         {
           "frets": [
@@ -52580,7 +52580,7 @@
     {
       "key": "F#",
       "suffix": "13",
-      "displayName": "Fsharp 13",
+      "displayName": "F# 13",
       "positions": [
         {
           "frets": [
@@ -52704,7 +52704,7 @@
     {
       "key": "F#",
       "suffix": "maj7",
-      "displayName": "Fsharp maj7",
+      "displayName": "F# maj7",
       "positions": [
         {
           "frets": [
@@ -52833,7 +52833,7 @@
     {
       "key": "F#",
       "suffix": "maj7b5",
-      "displayName": "Fsharp maj7b5",
+      "displayName": "F# maj7b5",
       "positions": [
         {
           "frets": [
@@ -52953,7 +52953,7 @@
     {
       "key": "F#",
       "suffix": "maj7#5",
-      "displayName": "Fsharp maj7#5",
+      "displayName": "F# maj7#5",
       "positions": [
         {
           "frets": [
@@ -53072,7 +53072,7 @@
     {
       "key": "F#",
       "suffix": "maj7sus2",
-      "displayName": "Fsharp maj7sus2",
+      "displayName": "F# maj7sus2",
       "positions": [
         {
           "frets": [
@@ -53196,7 +53196,7 @@
     {
       "key": "F#",
       "suffix": "maj9",
-      "displayName": "Fsharp maj9",
+      "displayName": "F# maj9",
       "positions": [
         {
           "frets": [
@@ -53319,7 +53319,7 @@
     {
       "key": "F#",
       "suffix": "maj11",
-      "displayName": "Fsharp maj11",
+      "displayName": "F# maj11",
       "positions": [
         {
           "frets": [
@@ -53444,7 +53444,7 @@
     {
       "key": "F#",
       "suffix": "maj13",
-      "displayName": "Fsharp maj13",
+      "displayName": "F# maj13",
       "positions": [
         {
           "frets": [
@@ -53571,7 +53571,7 @@
     {
       "key": "F#",
       "suffix": "m6",
-      "displayName": "Fsharp m6",
+      "displayName": "F# m6",
       "positions": [
         {
           "frets": [
@@ -53693,7 +53693,7 @@
     {
       "key": "F#",
       "suffix": "m7",
-      "displayName": "Fsharp m7",
+      "displayName": "F# m7",
       "positions": [
         {
           "frets": [
@@ -53866,7 +53866,7 @@
     {
       "key": "F#",
       "suffix": "m7b5",
-      "displayName": "Fsharp m7b5",
+      "displayName": "F# m7b5",
       "positions": [
         {
           "frets": [
@@ -53984,7 +53984,7 @@
     {
       "key": "F#",
       "suffix": "m9",
-      "displayName": "Fsharp m9",
+      "displayName": "F# m9",
       "positions": [
         {
           "frets": [
@@ -54105,7 +54105,7 @@
     {
       "key": "F#",
       "suffix": "m69",
-      "displayName": "Fsharp m69",
+      "displayName": "F# m69",
       "positions": [
         {
           "frets": [
@@ -54229,7 +54229,7 @@
     {
       "key": "F#",
       "suffix": "m11",
-      "displayName": "Fsharp m11",
+      "displayName": "F# m11",
       "positions": [
         {
           "frets": [
@@ -54354,7 +54354,7 @@
     {
       "key": "F#",
       "suffix": "mmaj7",
-      "displayName": "Fsharp mmaj7",
+      "displayName": "F# mmaj7",
       "positions": [
         {
           "frets": [
@@ -54482,7 +54482,7 @@
     {
       "key": "F#",
       "suffix": "mmaj7b5",
-      "displayName": "Fsharp mmaj7b5",
+      "displayName": "F# mmaj7b5",
       "positions": [
         {
           "frets": [
@@ -54600,7 +54600,7 @@
     {
       "key": "F#",
       "suffix": "mmaj9",
-      "displayName": "Fsharp mmaj9",
+      "displayName": "F# mmaj9",
       "positions": [
         {
           "frets": [
@@ -54721,7 +54721,7 @@
     {
       "key": "F#",
       "suffix": "mmaj11",
-      "displayName": "Fsharp mmaj11",
+      "displayName": "F# mmaj11",
       "positions": [
         {
           "frets": [
@@ -54850,7 +54850,7 @@
     {
       "key": "F#",
       "suffix": "add9",
-      "displayName": "Fsharp add9",
+      "displayName": "F# add9",
       "positions": [
         {
           "frets": [
@@ -54968,7 +54968,7 @@
     {
       "key": "F#",
       "suffix": "add11",
-      "displayName": "Fsharp add11",
+      "displayName": "F# add11",
       "positions": [
         {
           "frets": [
@@ -55088,7 +55088,7 @@
     {
       "key": "F#",
       "suffix": "madd9",
-      "displayName": "Fsharp madd9",
+      "displayName": "F# madd9",
       "positions": [
         {
           "frets": [
@@ -55207,7 +55207,7 @@
     {
       "key": "F#",
       "suffix": "m9/E",
-      "displayName": "Fsharpm9/E",
+      "displayName": "F#m9/E",
       "positions": [
         {
           "frets": [
@@ -55335,7 +55335,7 @@
     {
       "key": "F#",
       "suffix": "m9/A",
-      "displayName": "Fsharpm9/A",
+      "displayName": "F#m9/A",
       "positions": [
         {
           "frets": [
@@ -55403,7 +55403,7 @@
     {
       "key": "F#",
       "suffix": "m/A",
-      "displayName": "Fsharpm/A",
+      "displayName": "F#m/A",
       "positions": [
         {
           "frets": [
@@ -55526,7 +55526,7 @@
     {
       "key": "F#",
       "suffix": "m/G#",
-      "displayName": "Fsharpm/G#",
+      "displayName": "F#m/G#",
       "positions": [
         {
           "frets": [
@@ -55651,7 +55651,7 @@
     {
       "key": "F#",
       "suffix": "m/B",
-      "displayName": "Fsharpm/B",
+      "displayName": "F#m/B",
       "positions": [
         {
           "frets": [
@@ -55776,7 +55776,7 @@
     {
       "key": "F#",
       "suffix": "m/Bb",
-      "displayName": "Fsharpm/Bb",
+      "displayName": "F#m/Bb",
       "positions": [
         {
           "frets": [
@@ -55893,7 +55893,7 @@
     {
       "key": "F#",
       "suffix": "m/C",
-      "displayName": "Fsharpm/C",
+      "displayName": "F#m/C",
       "positions": [
         {
           "frets": [
@@ -56015,7 +56015,7 @@
     {
       "key": "F#",
       "suffix": "m/C#",
-      "displayName": "Fsharpm/C#",
+      "displayName": "F#m/C#",
       "positions": [
         {
           "frets": [
@@ -56143,7 +56143,7 @@
     {
       "key": "F#",
       "suffix": "m/D",
-      "displayName": "Fsharpm/D",
+      "displayName": "F#m/D",
       "positions": [
         {
           "frets": [
@@ -56264,7 +56264,7 @@
     {
       "key": "F#",
       "suffix": "m/E",
-      "displayName": "Fsharpm/E",
+      "displayName": "F#m/E",
       "positions": [
         {
           "frets": [
@@ -56390,7 +56390,7 @@
     {
       "key": "F#",
       "suffix": "m/D#",
-      "displayName": "Fsharpm/D#",
+      "displayName": "F#m/D#",
       "positions": [
         {
           "frets": [
@@ -56516,7 +56516,7 @@
     {
       "key": "F#",
       "suffix": "m/F",
-      "displayName": "Fsharpm/F",
+      "displayName": "F#m/F",
       "positions": [
         {
           "frets": [
@@ -56639,7 +56639,7 @@
     {
       "key": "F#",
       "suffix": "m/G",
-      "displayName": "Fsharpm/G",
+      "displayName": "F#m/G",
       "positions": [
         {
           "frets": [
@@ -56765,7 +56765,7 @@
     {
       "key": "F#",
       "suffix": "/A",
-      "displayName": "Fsharp/A",
+      "displayName": "F#/A",
       "positions": [
         {
           "frets": [
@@ -56884,7 +56884,7 @@
     {
       "key": "F#",
       "suffix": "/G#",
-      "displayName": "Fsharp/G#",
+      "displayName": "F#/G#",
       "positions": [
         {
           "frets": [
@@ -57010,7 +57010,7 @@
     {
       "key": "F#",
       "suffix": "/B",
-      "displayName": "Fsharp/B",
+      "displayName": "F#/B",
       "positions": [
         {
           "frets": [
@@ -57134,7 +57134,7 @@
     {
       "key": "F#",
       "suffix": "/Bb",
-      "displayName": "Fsharp/Bb",
+      "displayName": "F#/Bb",
       "positions": [
         {
           "frets": [
@@ -57256,7 +57256,7 @@
     {
       "key": "F#",
       "suffix": "/C",
-      "displayName": "Fsharp/C",
+      "displayName": "F#/C",
       "positions": [
         {
           "frets": [
@@ -57374,7 +57374,7 @@
     {
       "key": "F#",
       "suffix": "/C#",
-      "displayName": "Fsharp/C#",
+      "displayName": "F#/C#",
       "positions": [
         {
           "frets": [
@@ -57498,7 +57498,7 @@
     {
       "key": "F#",
       "suffix": "/D",
-      "displayName": "Fsharp/D",
+      "displayName": "F#/D",
       "positions": [
         {
           "frets": [
@@ -57617,7 +57617,7 @@
     {
       "key": "F#",
       "suffix": "/E",
-      "displayName": "Fsharp/E",
+      "displayName": "F#/E",
       "positions": [
         {
           "frets": [
@@ -57743,7 +57743,7 @@
     {
       "key": "F#",
       "suffix": "/D#",
-      "displayName": "Fsharp/D#",
+      "displayName": "F#/D#",
       "positions": [
         {
           "frets": [
@@ -57867,7 +57867,7 @@
     {
       "key": "F#",
       "suffix": "/F",
-      "displayName": "Fsharp/F",
+      "displayName": "F#/F",
       "positions": [
         {
           "frets": [
@@ -57995,7 +57995,7 @@
     {
       "key": "F#",
       "suffix": "/G",
-      "displayName": "Fsharp/G",
+      "displayName": "F#/G",
       "positions": [
         {
           "frets": [
