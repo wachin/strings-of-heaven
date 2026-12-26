@@ -182,25 +182,25 @@ describe('SongViewPage — transpose controls', () => {
     renderAt('/song/song-1');
 
     await screen.findByRole('heading', { name: 'Como el ciervo' });
-    // Default: flats, so "Em" stays "Em" but sharp chords would become flat.
+    // At 0 semitones the song is shown as written (Em stays Em).
     expect(screen.getByRole('link', { name: 'Em' })).toHaveAttribute('href', '/chord/E/minor');
 
     const up = screen.getByRole('button', { name: 'Up one semitone' });
     await user.click(up);
     await user.click(up);
 
-    // G -> A, Em -> F# (flat spelling: Gbm) — body and panel both.
+    // Default is sharps: G -> A, Em -> F#m — body and panel both.
     expect(screen.getByRole('link', { name: 'A' })).toHaveAttribute('href', '/chord/A/major');
-    expect(screen.getAllByRole('link', { name: 'Gbm' })[0]).toHaveAttribute('href', '/chord/Gb/minor');
-    // The chords panel shows the transposed label too (its popover label is "Gbm").
-    expect(screen.getAllByText('Gbm').length).toBeGreaterThan(0);
+    expect(screen.getAllByRole('link', { name: 'F#m' })[0]).toHaveAttribute('href', '/chord/F%23/minor');
+    // The chords panel shows the transposed label too (its popover label is "F#m").
+    expect(screen.getAllByText('F#m').length).toBeGreaterThan(0);
     // The key chip follows the transposition too.
     const chips = Array.from(document.querySelectorAll('span')).map((s) => s.textContent);
     expect(chips).toContain('Key: A');
 
-    // Switch to sharps: Gbm is spelled F#m.
-    await user.click(screen.getByRole('button', { name: 'Show sharps (♯)' }));
-    expect(screen.getAllByRole('link', { name: 'F#m' })[0]).toHaveAttribute('href', '/chord/F%23/minor');
+    // Switch to flats: F#m is spelled Gbm.
+    await user.click(screen.getByRole('button', { name: 'Show flats (♭)' }));
+    expect(screen.getAllByRole('link', { name: 'Gbm' })[0]).toHaveAttribute('href', '/chord/Gb/minor');
 
     // Back to 0 semitones: original chords.
     const down = screen.getByRole('button', { name: 'Down one semitone' });

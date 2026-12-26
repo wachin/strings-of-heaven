@@ -11,7 +11,7 @@ export const MAX_SPEED_PERCENT = 99;
 export interface SongControlsState {
   /** Semitone offset, MIN_SEMITONES..MAX_SEMITONES. */
   semitones: number;
-  /** Spell accidentals as sharps (♯) instead of flats (♭). */
+  /** Spell accidentals as sharps (♯) instead of flats (♭). Default: sharps. */
   useSharps: boolean;
   /** Auto-scroll speed in percent: 0 = stopped, 0..99 in steps of 3. */
   speed: number;
@@ -27,7 +27,7 @@ export interface SongControlsState {
 
 const initialState: SongControlsState = {
   semitones: 0,
-  useSharps: false,
+  useSharps: true,
   speed: 0,
   paused: false,
   stuck: false,

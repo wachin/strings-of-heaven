@@ -2406,4 +2406,20 @@ están escritas** y el ♭/♯ solo decide la grafía de los acordes al transpon
 
 ---
 
+## 59. ♯ por defecto (26 dic 2026)
+
+Pedido: dejar activado por defecto el **sostenido** (♯) en vez del bemol (♭).
+
+- **`shared/store/songControlsSlice.ts`**: `useSharps: false` → **`true`** en el
+  estado inicial (el botón muestra ♯ y su etiqueta es «Mostrar bemoles (♭)»).
+- **Tests**: `SongControls.test` (arranca en ♯; el cambio ♯→♭) y
+  `SongViewPage.test` (+2 por defecto → `F#m` sostenidos; tras pulsar ♭ →
+  `Gbm`). **158 jest + 115 vitest**.
+- Sigue vigente §58: a 0 semitonos las canciones se ven tal cual están escritas;
+  el ♯/♭ solo afecta a los acordes transpuestos.
+- Verificado en Chrome: modo inicial ♯, +2 → `D#m, C#, F#, G#m, B`; tras pulsar
+  ♭ → `Ebm, Db, Gb, Abm, B`.
+
+---
+
 **Estado: LISTO PARA CONTINUAR** ✅

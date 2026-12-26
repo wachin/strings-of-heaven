@@ -16,12 +16,12 @@ function renderControls() {
 const value = (label: string) => screen.getByText(label);
 
 describe('SongControls', () => {
-  it('starts at 0 semitones, 0% scroll and flats', () => {
+  it('starts at 0 semitones, 0% scroll and sharps', () => {
     renderControls();
     expect(screen.getByRole('group', { name: 'Transpose, auto-scroll and accidentals' })).toBeInTheDocument();
     expect(value('0')).toBeInTheDocument();
     expect(value('0%')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Show sharps (♯)' })).toHaveTextContent('♭');
+    expect(screen.getByRole('button', { name: 'Show flats (♭)' })).toHaveTextContent('♯');
     expect(screen.getByRole('button', { name: 'Down one semitone' })).toBeEnabled();
     expect(screen.getByRole('button', { name: 'Slower scroll' })).toBeDisabled();
   });
@@ -69,9 +69,10 @@ describe('SongControls', () => {
     const user = userEvent.setup();
     renderControls();
 
-    const flat = screen.getByRole('button', { name: 'Show sharps (♯)' });
-    await user.click(flat);
-    expect(screen.getByRole('button', { name: 'Show flats (♭)' })).toHaveTextContent('♯');
+    // Default: sharps; clicking switches to flats.
+    const sharp = screen.getByRole('button', { name: 'Show flats (♭)' });
+    await user.click(sharp);
+    expect(screen.getByRole('button', { name: 'Show sharps (♯)' })).toHaveTextContent('♭');
   });
 });
 
