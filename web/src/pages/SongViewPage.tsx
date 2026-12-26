@@ -101,13 +101,18 @@ export function SongViewPage() {
 
     const apply = (p: number) => {
       const whole = Math.floor(p);
-      const frac = p - whole;
       if (whole !== wholeScroll) {
         wholeScroll = whole;
         window.scrollTo(0, whole);
       }
       const el = bodyRef.current;
-      if (el) el.style.transform = frac > 0 ? `translateY(${-frac}px)` : '';
+      if (el) {
+        // Android Chrome reports fractional scrollY (snapped to device pixels),
+        // so the offset is measured against the real scroll position, not the
+        // integer we asked for.
+        const offset = p - window.scrollY;
+        el.style.transform = offset > 0.0001 ? `translateY(${-offset}px)` : '';
+      }
     };
 
     const resetTransform = () => {
@@ -120,7 +125,10 @@ export function SongViewPage() {
       last = now;
 
       // Someone scrolled by hand: continue from where the page really is.
-      if (window.scrollY !== wholeScroll) {
+      // A tolerance is needed because mobile Chrome snaps the scroll to device
+      // pixels and reports fractions (311.24 instead of 311) — that is our own
+      // scroll, not the user's.
+      if (Math.abs(window.scrollY - wholeScroll) > 1.5) {
         wholeScroll = window.scrollY;
         pos = wholeScroll;
       }

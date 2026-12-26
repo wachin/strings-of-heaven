@@ -2257,4 +2257,26 @@ era movimiento continuo.
 
 ---
 
+## 53. Scroll automático en móvil: resync con `scrollY` decimal (26 dic 2026)
+
+Reporte: el scroll automático funcionaba en escritorio pero **no en el móvil**.
+
+- **Causa**: en Android Chrome `window.scrollY` puede ser **decimal** (el
+  compositor ajusta el scroll a píxeles de pantalla; p. ej. 311.24 en lugar de
+  311). El resync del bucle (`if (window.scrollY !== wholeScroll)`) lo
+  interpretaba como scroll manual **en cada fotograma**, reiniciaba `pos` y el
+  `Math.floor(pos)` nunca avanzaba → no se movía. En escritorio `scrollY` es
+  entero, por eso sí funcionaba.
+- **Arreglo** (`SongViewPage.tsx`):
+  - resync con **tolerancia**: solo si `|window.scrollY − wholeScroll| > 1.5`
+    (un scroll manual real), no por el redondeo de ±0.24;
+  - el `transform` se calcula contra el **scroll real**: `offset = pos −
+    window.scrollY` (en vez de `pos − floor(pos)`), así el desplazamiento visual
+    total es exactamente `pos` aunque `scrollY` venga decimal.
+- Verificado en Chrome a 360×780 (táctil): caso normal y caso simulado
+  `scrollY + 0.24` → ambos avanzan 325 px en 1,4 s y el transform se limpia al
+  parar. **158 jest + 113 vitest**, tsc y build OK.
+
+---
+
 **Estado: LISTO PARA CONTINUAR** ✅
