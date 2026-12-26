@@ -15,6 +15,8 @@ export interface SongControlsState {
   useSharps: boolean;
   /** Auto-scroll speed in percent: 0 = stopped, 0..99 in steps of 3. */
   speed: number;
+  /** True while the auto-scroll is paused with the chevron button (keeps the %). */
+  paused: boolean;
   /**
    * True while the controls bar has replaced the header search box (scrolling
    * down past it).  Lives here so the header (App) and the song page can share
@@ -27,6 +29,7 @@ const initialState: SongControlsState = {
   semitones: 0,
   useSharps: false,
   speed: 0,
+  paused: false,
   stuck: false,
 };
 
@@ -51,6 +54,11 @@ const songControlsSlice = createSlice({
         0,
         Math.min(MAX_SPEED_PERCENT, state.speed + action.payload),
       );
+      // At 0% there is nothing to pause any more.
+      if (state.speed === 0) state.paused = false;
+    },
+    togglePaused(state) {
+      state.paused = !state.paused;
     },
     setStuck(state, action: PayloadAction<boolean>) {
       state.stuck = action.payload;
@@ -66,6 +74,7 @@ export const {
   setUseSharps,
   toggleAccidentals,
   speedBy,
+  togglePaused,
   setStuck,
   resetSongControls,
 } = songControlsSlice.actions;

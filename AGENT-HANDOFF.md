@@ -2354,4 +2354,30 @@ fluida».
 
 ---
 
+## 57. Pausar / reanudar el scroll con el botón de chevrones (26 dic 2026)
+
+Pedido: que al pulsar el botón «︾» del grupo de scroll se pause, y al pulsar
+otra vez continúe.
+
+- **`shared/store/songControlsSlice.ts`**: estado `paused` (por defecto false) y
+  acción `togglePaused`; `speedBy` limpia `paused` si la velocidad llega a 0
+  (ya no hay nada que pausar). `resetSongControls` lo resetea.
+- **`SongControls.tsx`**: el icono de chevrones pasa de `<span>` a un `<button>`
+  con `aria-pressed`, `aria-label` «Pausar scroll» / «Reanudar scroll» (ES) y
+  `title`; deshabilitado con 0%; al pausar muestra un **triángulo de play**
+  (`PlayIcon` nuevo en `ControlIcons.tsx`, propio) y se resalta en indigo. La
+  velocidad (%) se conserva al pausar.
+- **`SongViewPage.tsx`**: el efecto del autoscroll sale antes si
+  `controls.paused` y lo añade a las dependencias → al pausar se cancela el rAF
+  y se limpia el transform subpíxel; al reanudar arranca de nuevo desde la
+  posición actual.
+- **`messages.ts`**: `controls.pause` / `controls.resume` (ES/EN).
+- **Tests** (`SongControls.test.tsx`, 2 nuevos): botón deshabilitado a 0%,
+  pausa/reanudación con `aria-pressed` y % conservado, y que bajar a 0% quita
+  la pausa. **158 jest + 115 vitest**.
+- Verificado en Chrome: a 6% `scrollY` 19→20, pausa → se queda en 20 durante
+  0,9 s (`aria-pressed=true`, «Reanudar scroll»), reanudar → 20→45 en 1 s.
+
+---
+
 **Estado: LISTO PARA CONTINUAR** ✅

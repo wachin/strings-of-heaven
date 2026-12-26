@@ -6,6 +6,7 @@ import {
   selectSongControls,
   speedBy,
   toggleAccidentals,
+  togglePaused,
   transposeBy,
 } from '@shared/store';
 import { useAppDispatch, useAppSelector } from '../hooks';
@@ -14,6 +15,7 @@ import {
   DoubleChevronDownIcon,
   EighthNoteIcon,
   MinusCircleIcon,
+  PlayIcon,
   PlusCircleIcon,
 } from './ControlIcons';
 
@@ -33,7 +35,7 @@ const DIVIDER = 'w-1 shrink-0 rounded-full bg-slate-300 dark:bg-slate-600';
 export function SongControls({ variant = 'bar' }: { variant?: 'bar' | 'header' }) {
   const { t } = useI18n();
   const dispatch = useAppDispatch();
-  const { semitones, useSharps, speed } = useAppSelector(selectSongControls);
+  const { semitones, useSharps, speed, paused } = useAppSelector(selectSongControls);
   const header = variant === 'header';
   const accidentalLabel = useSharps ? t('controls.useFlat') : t('controls.useSharp');
 
@@ -94,9 +96,17 @@ export function SongControls({ variant = 'bar' }: { variant?: 'bar' | 'header' }
         >
           <MinusCircleIcon className={icon} />
         </button>
-        <span aria-hidden="true" className="inline-flex">
-          <DoubleChevronDownIcon className={icon} />
-        </span>
+        <button
+          type="button"
+          aria-label={paused ? t('controls.resume') : t('controls.pause')}
+          title={paused ? t('controls.resume') : t('controls.pause')}
+          aria-pressed={paused}
+          disabled={speed <= 0}
+          onClick={() => dispatch(togglePaused())}
+          className={`${STEP} ${paused ? 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300' : ''}`}
+        >
+          {paused ? <PlayIcon className={icon} /> : <DoubleChevronDownIcon className={icon} />}
+        </button>
         <span className={`${VALUE} ${valueWidth} ${valueSize}`} aria-live="polite">
           {speed}%
         </span>

@@ -92,7 +92,7 @@ export function SongViewPage() {
   // transform — the compositor renders fractions, so the text glides instead
   // of jumping.
   useEffect(() => {
-    if (!song || controls.speed <= 0) return;
+    if (!song || controls.speed <= 0 || controls.paused) return;
     const pxPerSecond = controls.speed * 4.2;
     let raf = 0;
     let last = performance.now();
@@ -155,7 +155,7 @@ export function SongViewPage() {
       resetTransform();
       if (wholeScroll !== window.scrollY) window.scrollTo(0, wholeScroll);
     };
-  }, [song, controls.speed, dispatch]);
+  }, [song, controls.speed, controls.paused, dispatch]);
 
   // ── Swap the search box for the controls bar ────────────────────────────────
   // The bar sits before the body in the flow. Once it scrolls under the sticky

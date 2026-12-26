@@ -74,3 +74,39 @@ describe('SongControls', () => {
     expect(screen.getByRole('button', { name: 'Show flats (♭)' })).toHaveTextContent('♯');
   });
 });
+
+describe('SongControls — pause / resume', () => {
+  it('pauses and resumes with the chevron button, keeping the speed', async () => {
+    const user = userEvent.setup();
+    renderControls();
+
+    // At 0% there is nothing to pause.
+    expect(screen.getByRole('button', { name: 'Pause scrolling' })).toBeDisabled();
+
+    await user.click(screen.getByRole('button', { name: 'Faster scroll' }));
+    expect(value('3%')).toBeInTheDocument();
+    const pause = screen.getByRole('button', { name: 'Pause scrolling' });
+    expect(pause).toBeEnabled();
+
+    await user.click(pause);
+    const resume = screen.getByRole('button', { name: 'Resume scrolling' });
+    expect(resume).toHaveAttribute('aria-pressed', 'true');
+    expect(value('3%')).toBeInTheDocument();
+
+    await user.click(resume);
+    expect(screen.getByRole('button', { name: 'Pause scrolling' })).toHaveAttribute('aria-pressed', 'false');
+    expect(value('3%')).toBeInTheDocument();
+  });
+
+  it('clears the pause when the speed drops to 0%', async () => {
+    const user = userEvent.setup();
+    renderControls();
+    await user.click(screen.getByRole('button', { name: 'Faster scroll' }));
+    await user.click(screen.getByRole('button', { name: 'Pause scrolling' }));
+    expect(screen.getByRole('button', { name: 'Resume scrolling' })).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Slower scroll' }));
+    expect(value('0%')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Pause scrolling' })).toBeDisabled();
+  });
+});

@@ -59,3 +59,12 @@ export function DoubleChevronDownIcon({ className }: IconProps) {
     </svg>
   );
 }
+
+/** Play triangle, shown in the scroll group while the auto-scroll is paused. */
+export function PlayIcon({ className }: IconProps) {
+  return (
+    <svg {...BASE} className={className}>
+      <path d="M8.4 5.6v12.8L19 12 8.4 5.6Z" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
