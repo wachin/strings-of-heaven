@@ -2729,4 +2729,43 @@ DOCX (allí las secciones llevaban `00A0FC`).
 
 ---
 
+## 70. Word (.docx) con el tamaño, márgenes y 2 columnas del selector (26 dic 2026)
+
+Pedido: que el botón **Word** respete lo que hay en la barra: tamaño de papel
+(A4 o 6,30 × 11,0 cm), márgenes (para A4) y la casilla «2 columnas».
+
+- `web/src/lib/songExport.ts`:
+  - se movieron aquí los presets de márgenes (`PRINT_MARGINS`, pulgadas),
+    constantes de página (`A4_WIDTH_MM`, `SMALL_PAGE_*`, `PRINT_COLUMN_GAP_MM`,
+    `PT_TO_MM`, `CHAR_EM`) y `fitFontPt` (antes en `SongActions`), que ahora se
+    importan en la barra (misma lógica para imprimir y exportar);
+  - `songDocumentXml(song, options)`, `songDocx(song, options)`,
+    `songDocxBlob(song, options)` con `SongDocxOptions { paper?: 'small'|'a4';
+    marginTopBottomMm?; marginLeftRightMm?; twoColumns? }` (por defecto
+    **small**, como antes);
+  - **A4**: `pgSz 11906 × 16838` twips; `pgMar` = presets (Normal: 1440/1800,
+    Estrecho 720/720, Moderado 1440/1080, Ancho 1440/2880); con 2 columnas
+    `w:cols w:num="2" w:space="680"`; título 14 pt / intérprete 10 pt; cuerpo y
+    secciones al tamaño ajustado a la línea más larga con el ancho de columna
+    (misma `fitFontPt`, tope 10 pt → p. ej. 6,6 pt con una línea de 48 car. a 2
+    columnas); colores rojo/azul como el pequeño.
+  - **small**: sin cambios (63 × 110 mm, 3 mm, 7,5/6,5/6,5 pt).
+  - `rpr()` genera las propiedades de run con tamaño variable (antes constantes
+    `RPR_*`).
+- `SongActions.tsx`: `handleWord` pasa `paper`, márgenes en mm
+  (`PRESET × 25,4`) y `twoColumns`; los selectores ya estaban deshabilitados
+  para el tamaño pequeño.
+- **Tests**: `songExport.test` (+3: A4 Normal 1440/1800 y título 28; preset
+  Ancho 2880 + `<w:cols w:num="2" w:space="680"/>`; ajuste de fuente a 6 pt con
+  una línea de 80 car. a 2 columnas) y `SongActions.test` (+1: el botón Word
+  usa A4/Normal por defecto, Ancho + 2 columnas, y 6,30 × 11,0 al elegir
+  pequeño; se lee el blob con `FileReader` porque jsdom no tiene `Blob.text`).
+  **164 jest + 140 vitest**, tsc, build y CI.
+- **Verificado**: docx A4 (Normal, 2 col.) generado con esbuild+node →
+  `unzip -t` OK → LibreOffice: 1 página A4, texto en x 31,8 mm (= margen
+  Normal), dentro de la 1ª columna (límite 99 mm); `w:sectPr` con
+  `pgSz 11906×16838`, `pgMar 1440/1800`, `cols num=2 space=680`.
+
+---
+
 **Estado: LISTO PARA CONTINUAR** ✅

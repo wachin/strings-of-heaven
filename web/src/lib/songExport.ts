@@ -40,6 +40,44 @@ export function songPlainText(song: SongExportInput): string {
   return `${head.join('\n')}\n\n${body}`;
 }
 
+// ── Print margins & font fitting (shared with SongActions) ─────────────────
+
+export const MM_PER_INCH = 25.4;
+/** Same margin presets as the browser's print dialog, in inches. */
+export const PRINT_MARGINS = {
+  normal: { topBottom: 1, leftRight: 1.25 },
+  narrow: { topBottom: 0.5, leftRight: 0.5 },
+  moderate: { topBottom: 1, leftRight: 0.75 },
+  wide: { topBottom: 1, leftRight: 2 },
+} as const;
+export type PrintMarginId = keyof typeof PRINT_MARGINS;
+
+export const A4_WIDTH_MM = 210;
+export const A4_HEIGHT_MM = 297;
+/** The small "phone" page: 6.30 × 11.0 cm with 0.30 cm margins. */
+export const SMALL_PAGE_WIDTH_MM = 63;
+export const SMALL_PAGE_HEIGHT_MM = 110;
+export const SMALL_PAGE_MARGIN_MM = 3;
+export const PRINT_COLUMN_GAP_MM = 12;
+/** Monospace advance ≈ 0.6 em; 1 pt = 0.3528 mm. */
+export const PT_TO_MM = 0.3528;
+export const CHAR_EM = 0.6;
+
+/** Font size so the longest line fits `widthMm`, clamped to 6–maxPt. */
+export function fitFontPt(widthMm: number, longestLine: number, maxPt = 10): number {
+  const size = widthMm / (Math.max(1, longestLine) * CHAR_EM * PT_TO_MM);
+  return Math.min(maxPt, Math.max(6, size));
+}
+
+const longestLineOf = (body: string) =>
+  Math.max(
+    1,
+    ...body
+      .replace(/\r\n?/g, '\n')
+      .split('\n')
+      .map((line) => line.length),
+  );
+
 // ── Word (.docx) ───────────────────────────────────────────────────────────
 
 /** 63 mm × 110 mm in twips (1 mm = 56.6929 twips), margins 3 mm. */
@@ -47,21 +85,22 @@ export const DOCX_PAGE_WIDTH_TWIPS = 3572;
 export const DOCX_PAGE_HEIGHT_TWIPS = 6236;
 export const DOCX_MARGIN_TWIPS = 170;
 
+const TWIPS_PER_MM = 56.6929;
+const twips = (mm: number) => Math.round(mm * TWIPS_PER_MM);
+
 const FONT = '<w:rFonts w:ascii="Consolas" w:hAnsi="Consolas" w:cs="Consolas"/>';
 
-const RPR_TITLE =
-  '<w:rPr><w:b/><w:bCs/><w:color w:val="FF0000"/><w:sz w:val="15"/><w:szCs w:val="15"/></w:rPr>';
-const RPR_ARTIST =
-  '<w:rPr><w:color w:val="FF0000"/><w:sz w:val="13"/><w:szCs w:val="13"/></w:rPr>';
-const RPR_SECTION =
-  `<w:rPr>${FONT}<w:b/><w:bCs/><w:color w:val="00A0FC"/><w:sz w:val="13"/><w:szCs w:val="13"/></w:rPr>`;
-const RPR_BODY =
-  `<w:rPr>${FONT}<w:color w:val="000000"/><w:sz w:val="13"/><w:szCs w:val="13"/></w:rPr>`;
-const RPR_BODY_BOLD =
-  `<w:rPr>${FONT}<w:b/><w:bCs/><w:color w:val="000000"/><w:sz w:val="13"/><w:szCs w:val="13"/></w:rPr>`;
+/** Run properties: optional Consolas, optional bold, colour and size (pt). */
+const rpr = (opts: { bold?: boolean; color: string; sizePt: number; mono?: boolean }) => {
+  const sz = Math.round(opts.sizePt * 2);
+  return (
+    `<w:rPr>${opts.mono ? FONT : ''}${opts.bold ? '<w:b/><w:bCs/>' : ''}` +
+    `<w:color w:val="${opts.color}"/><w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/></w:rPr>`
+  );
+};
 
-const run = (text: string, rpr: string) =>
-  `<w:r>${rpr}<w:t xml:space="preserve">${xmlEscape(text)}</w:t></w:r>`;
+const run = (text: string, runProps: string) =>
+  `<w:r>${runProps}<w:t xml:space="preserve">${xmlEscape(text)}</w:t></w:r>`;
 
 const paragraph = (runs: string) =>
   `<w:p><w:pPr><w:pStyle w:val="Normal"/></w:pPr>${runs}</w:p>`;
@@ -69,31 +108,89 @@ const paragraph = (runs: string) =>
 const SECTION_RE = /^\[(.+)\]$/;
 const NOTE_RE = /^(Nota\s*:)/i;
 
+/** Font sizes (pt) for the parts of one export layout. */
+interface DocxSpec {
+  titlePt: number;
+  artistPt: number;
+  sectionPt: number;
+  bodyPt: number;
+}
+
 /** One body line → the runs of its paragraph. */
-function bodyLineRuns(line: string): string {
+function bodyLineRuns(line: string, spec: DocxSpec): string {
+  const sectionRpr = rpr({ bold: true, mono: true, color: '00A0FC', sizePt: spec.sectionPt });
+  const bodyRpr = rpr({ mono: true, color: '000000', sizePt: spec.bodyPt });
+  const bodyBoldRpr = rpr({ bold: true, mono: true, color: '000000', sizePt: spec.bodyPt });
+
   const trimmed = line.trim();
   if (SECTION_RE.test(trimmed)) {
-    return run(trimmed.slice(1, -1).trim().toUpperCase(), RPR_SECTION);
+    return run(trimmed.slice(1, -1).trim().toUpperCase(), sectionRpr);
   }
   // "Nota:" at the start of a line is bold, like in the desktop export.
   const note = NOTE_RE.exec(trimmed);
   if (note && trimmed.startsWith(note[1])) {
-    return run(note[1], RPR_BODY_BOLD) + run(trimmed.slice(note[1].length), RPR_BODY);
+    return run(note[1], bodyBoldRpr) + run(trimmed.slice(note[1].length), bodyRpr);
   }
-  return line.trim() === '' ? '' : run(line, RPR_BODY);
+  return line.trim() === '' ? '' : run(line, bodyRpr);
+}
+
+export interface SongDocxOptions {
+  /** 'small' (default) = the 6.30 × 11.0 cm phone page; 'a4' = 210 × 297 mm. */
+  paper?: 'small' | 'a4';
+  /** A4 margins in millimetres (defaults to the Normal preset: 25.4 / 31.75). */
+  marginTopBottomMm?: number;
+  marginLeftRightMm?: number;
+  /** A4 only: lay the body out in two columns, like the print option. */
+  twoColumns?: boolean;
 }
 
 /** word/document.xml for the song. */
-export function songDocumentXml(song: SongExportInput): string {
-  const paragraphs: string[] = [paragraph(run(song.title, RPR_TITLE))];
-  if (song.artist?.trim()) paragraphs.push(paragraph(run(song.artist.trim(), RPR_ARTIST)));
+export function songDocumentXml(song: SongExportInput, options: SongDocxOptions = {}): string {
+  const paper = options.paper ?? 'small';
+
+  let spec: DocxSpec;
+  let pageWidth: number;
+  let pageHeight: number;
+  let marginTopBottom: number;
+  let marginLeftRight: number;
+  let cols = '';
+
+  if (paper === 'a4') {
+    const twoColumns = Boolean(options.twoColumns);
+    const marginTbMm = options.marginTopBottomMm ?? PRINT_MARGINS.normal.topBottom * MM_PER_INCH;
+    const marginLrMm = options.marginLeftRightMm ?? PRINT_MARGINS.normal.leftRight * MM_PER_INCH;
+    const textWidth = A4_WIDTH_MM - 2 * marginLrMm;
+    const columnWidth = twoColumns ? (textWidth - PRINT_COLUMN_GAP_MM) / 2 : textWidth;
+    const bodyPt = fitFontPt(columnWidth, longestLineOf(song.body), 10);
+    spec = { titlePt: 14, artistPt: 10, sectionPt: bodyPt, bodyPt };
+    pageWidth = twips(A4_WIDTH_MM);
+    pageHeight = twips(A4_HEIGHT_MM);
+    marginTopBottom = twips(marginTbMm);
+    marginLeftRight = twips(marginLrMm);
+    if (twoColumns) {
+      cols = `<w:cols w:num="2" w:space="${twips(PRINT_COLUMN_GAP_MM)}"/>`;
+    }
+  } else {
+    spec = { titlePt: 7.5, artistPt: 6.5, sectionPt: 6.5, bodyPt: 6.5 };
+    pageWidth = DOCX_PAGE_WIDTH_TWIPS;
+    pageHeight = DOCX_PAGE_HEIGHT_TWIPS;
+    marginTopBottom = DOCX_MARGIN_TWIPS;
+    marginLeftRight = DOCX_MARGIN_TWIPS;
+  }
+
+  const titleRpr = rpr({ bold: true, color: 'FF0000', sizePt: spec.titlePt });
+  const artistRpr = rpr({ color: 'FF0000', sizePt: spec.artistPt });
+  const paragraphs: string[] = [paragraph(run(song.title, titleRpr))];
+  if (song.artist?.trim()) paragraphs.push(paragraph(run(song.artist.trim(), artistRpr)));
 
   const body = song.body.replace(/\r\n?/g, '\n').replace(/\s+$/, '');
-  for (const line of body.split('\n')) paragraphs.push(paragraph(bodyLineRuns(line)));
+  for (const line of body.split('\n')) paragraphs.push(paragraph(bodyLineRuns(line, spec)));
 
   const sectPr =
-    `<w:sectPr><w:pgSz w:w="${DOCX_PAGE_WIDTH_TWIPS}" w:h="${DOCX_PAGE_HEIGHT_TWIPS}"/>` +
-    `<w:pgMar w:top="${DOCX_MARGIN_TWIPS}" w:right="${DOCX_MARGIN_TWIPS}" w:bottom="${DOCX_MARGIN_TWIPS}" w:left="${DOCX_MARGIN_TWIPS}" w:header="0" w:footer="0" w:gutter="0"/></w:sectPr>`;
+    `<w:sectPr><w:pgSz w:w="${pageWidth}" w:h="${pageHeight}"/>` +
+    `<w:pgMar w:top="${marginTopBottom}" w:right="${marginLeftRight}" w:bottom="${marginTopBottom}" w:left="${marginLeftRight}" w:header="0" w:footer="0" w:gutter="0"/>` +
+    cols +
+    `</w:sectPr>`;
 
   return (
     '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
@@ -225,11 +322,11 @@ export function buildZip(entries: { name: string; data: string | Uint8Array }[])
 }
 
 /** The .docx bytes for the song. */
-export function songDocx(song: SongExportInput): Uint8Array {
+export function songDocx(song: SongExportInput, options: SongDocxOptions = {}): Uint8Array {
   return buildZip([
     { name: '[Content_Types].xml', data: CONTENT_TYPES_XML },
     { name: '_rels/.rels', data: ROOT_RELS_XML },
-    { name: 'word/document.xml', data: songDocumentXml(song) },
+    { name: 'word/document.xml', data: songDocumentXml(song, options) },
     { name: 'word/styles.xml', data: STYLES_XML },
     { name: 'word/_rels/document.xml.rels', data: DOC_RELS_XML },
   ]);
@@ -238,8 +335,8 @@ export function songDocx(song: SongExportInput): Uint8Array {
 export const DOCX_MIME =
   'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
 
-export function songDocxBlob(song: SongExportInput): Blob {
-  const bytes = songDocx(song);
+export function songDocxBlob(song: SongExportInput, options: SongDocxOptions = {}): Blob {
+  const bytes = songDocx(song, options);
   // songDocx returns a freshly built array, so its buffer is the whole file.
   return new Blob([bytes.buffer as ArrayBuffer], { type: DOCX_MIME });
 }

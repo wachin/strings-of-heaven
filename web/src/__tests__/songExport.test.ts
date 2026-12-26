@@ -88,6 +88,35 @@ describe('songDocumentXml', () => {
   });
 });
 
+describe('songDocumentXml — A4', () => {
+  it('uses A4 with the Normal margins (1 / 1.25 in) and larger type', () => {
+    const xml = songDocumentXml(SONG, { paper: 'a4' });
+    expect(xml).toContain('<w:pgSz w:w="11906" w:h="16838"/>');
+    // Normal: top/bottom 1 in = 1440 twips, left/right 1.25 in = 1800 twips.
+    expect(xml).toContain('w:top="1440" w:right="1800" w:bottom="1440" w:left="1800"');
+    expect(xml).toContain('<w:sz w:val="28"/>'); // title 14 pt
+    expect(xml).not.toContain('<w:cols');
+  });
+
+  it('accepts the other margin presets and two columns', () => {
+    const wide = songDocumentXml(SONG, {
+      paper: 'a4',
+      marginTopBottomMm: 25.4,
+      marginLeftRightMm: 50.8,
+    });
+    expect(wide).toContain('w:top="1440" w:right="2880" w:bottom="1440" w:left="2880"');
+
+    const two = songDocumentXml(SONG, { paper: 'a4', twoColumns: true });
+    expect(two).toContain('<w:cols w:num="2" w:space="680"/>');
+  });
+
+  it('fits the A4 body font to the longest line (two columns)', () => {
+    const long = songDocumentXml({ ...SONG, body: 'x'.repeat(80) }, { paper: 'a4', twoColumns: true });
+    // Column width (Normal, 2 cols) = (210 - 63.5 - 12) / 2 = 67.25 mm → 6 pt (clamped).
+    expect(long).toContain('<w:sz w:val="12"/>');
+  });
+});
+
 describe('songDocx (ZIP)', () => {
   const bytes = songDocx(SONG);
   const text = new TextDecoder().decode(bytes);

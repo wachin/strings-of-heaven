@@ -52,6 +52,48 @@ describe('SongActions', () => {
     );
   });
 
+  it('exports the Word document for the chosen paper, margins and columns', async () => {
+    const createObjectURL = vi.fn().mockReturnValue('blob:docx');
+    Object.defineProperty(URL, 'createObjectURL', { value: createObjectURL, configurable: true });
+    Object.defineProperty(URL, 'revokeObjectURL', { value: vi.fn(), configurable: true });
+    vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+    const user = userEvent.setup();
+    render(<SongActions {...SONG} songKey="B" />);
+    const word = screen.getByRole('button', {
+      name: 'Export the song to a Word document (.docx)',
+    });
+    // jsdom's Blob has no .text(), so read it with FileReader.
+    const lastDocx = () =>
+      new Promise<string>((resolve, reject) => {
+        const blob = createObjectURL.mock.calls.at(-1)[0] as Blob;
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result));
+        reader.onerror = () => reject(reader.error);
+        reader.readAsText(blob);
+      });
+
+    // Default: A4 + Normal margins + one column.
+    await user.click(word);
+    let text = await lastDocx();
+    expect(text).toContain('w:w="11906" w:h="16838"');
+    expect(text).toContain('w:right="1800"');
+    expect(text).not.toContain('<w:cols');
+
+    // Wide margins + two columns.
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Print margin size' }), 'wide');
+    await user.click(screen.getByRole('checkbox', { name: 'Print on A4 in two columns' }));
+    await user.click(word);
+    text = await lastDocx();
+    expect(text).toContain('w:left="2880"');
+    expect(text).toContain('<w:cols w:num="2" w:space="680"/>');
+
+    // 6.30 x 11.0 cm phone page.
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Paper size' }), 'small');
+    await user.click(word);
+    text = await lastDocx();
+    expect(text).toContain('w:w="3572" w:h="6236"');
+  });
+
   it('sets the two-column class on <body> only while printing', async () => {
     let seen: string[] = [];
     const print = vi.spyOn(window, 'print').mockImplementation(() => {

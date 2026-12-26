@@ -12,13 +12,22 @@
  */
 
 import { useEffect, useRef, useState } from 'react';
-import { useI18n } from '../i18n';
+import { useI18n, type MessageKey } from '../i18n';
 import {
+  A4_WIDTH_MM,
+  MM_PER_INCH,
+  PRINT_COLUMN_GAP_MM,
+  PRINT_MARGINS,
+  SMALL_PAGE_HEIGHT_MM,
+  SMALL_PAGE_MARGIN_MM,
+  SMALL_PAGE_WIDTH_MM,
   copyText,
   downloadBlob,
+  fitFontPt,
   songDocxBlob,
   songFileName,
   songPlainText,
+  type PrintMarginId,
   type SongExportInput,
 } from '../lib/songExport';
 
@@ -63,57 +72,20 @@ function PrinterIcon({ className = ICON }: { className?: string }) {
   );
 }
 
-/**
- * Print margins — the same presets the browser's print dialog offers (inches):
- *
- *   Normal    1 in top/bottom    1.25 in left/right
- *   Narrow    0.5 in everywhere
- *   Moderate  1 in top/bottom    0.75 in left/right
- *   Wide      1 in top/bottom    2 in left/right
- *
- * A fixed 5 mm padding on the print sheet (index.css) is part of these
- * totals: the @page rule gets the remainder. The padding is the safety net —
- * if the browser's print dialog is set to "Minimum"/"None", the CSS @page
- * margin is ignored, but the text still keeps 5 mm off the paper edge.
- */
-const MM_PER_INCH = 25.4;
-/** Inch values, exactly like the browser's margin presets. */
-const PRINT_MARGINS = {
-  normal: { topBottom: 1, leftRight: 1.25, label: 'songActions.marginNormal' },
-  narrow: { topBottom: 0.5, leftRight: 0.5, label: 'songActions.marginNarrow' },
-  moderate: { topBottom: 1, leftRight: 0.75, label: 'songActions.marginModerate' },
-  wide: { topBottom: 1, leftRight: 2, label: 'songActions.marginWide' },
-} as const;
-type PrintMargin = keyof typeof PRINT_MARGINS;
-
-const A4_WIDTH_MM = 210;
-/**
- * The small "phone" page (same size as the Word export): 6.30 × 11.0 cm with
- * 0.30 cm margins on every side.
- */
-const SMALL_PAGE_WIDTH_MM = 63;
-const SMALL_PAGE_HEIGHT_MM = 110;
-const SMALL_PAGE_MARGIN_MM = 3;
-const PAPER_SIZES = {
-  a4: { widthMm: A4_WIDTH_MM, label: 'songActions.paperA4' },
-  small: { widthMm: SMALL_PAGE_WIDTH_MM, label: 'songActions.paperSmall' },
-} as const;
-type PaperSize = keyof typeof PAPER_SIZES;
+/** Labels for the margin presets (the numbers live in songExport). */
+const MARGIN_LABELS: Record<PrintMarginId, MessageKey> = {
+  normal: 'songActions.marginNormal',
+  narrow: 'songActions.marginNarrow',
+  moderate: 'songActions.marginModerate',
+  wide: 'songActions.marginWide',
+};
 const PRINT_PADDING_MM = 5;
-const PRINT_COLUMN_GAP_MM = 12;
-/** Monospace advance ≈ 0.6 em; 1 pt = 0.3528 mm. */
-const PT_TO_MM = 0.3528;
-const CHAR_EM = 0.6;
-
-/**
- * Font size so that the longest body line fits in `widthMm`, clamped to a
- * readable range (6–10 pt). Longer margins narrow the columns, so the type has
- * to shrink a little to avoid broken chord lines.
- */
-function fitFontPt(widthMm: number, longestLine: number, maxPt = 10): number {
-  const size = widthMm / (Math.max(1, longestLine) * CHAR_EM * PT_TO_MM);
-  return Math.min(maxPt, Math.max(6, size));
-}
+/** Paper sizes offered by the selector. */
+const PAPER_SIZES: Record<'a4' | 'small', { label: MessageKey }> = {
+  a4: { label: 'songActions.paperA4' },
+  small: { label: 'songActions.paperSmall' },
+};
+type PaperSize = keyof typeof PAPER_SIZES;
 
 /**
  * Margin measures are shown in the unit of the page language: centimetres when
@@ -143,7 +115,7 @@ export function SongActions({ title, artist, body, songKey }: SongActionsProps) 
   const { t, lang } = useI18n();
   const [copied, setCopied] = useState(false);
   const [twoColumns, setTwoColumns] = useState(false);
-  const [margin, setMargin] = useState<PrintMargin>('normal');
+  const [margin, setMargin] = useState<PrintMarginId>('normal');
   const [paper, setPaper] = useState<PaperSize>('a4');
   const timer = useRef<number | null>(null);
   const song: SongExportInput = { title, artist, body, key: songKey };
@@ -165,7 +137,18 @@ export function SongActions({ title, artist, body, songKey }: SongActionsProps) 
   }
 
   function handleWord() {
-    downloadBlob(songDocxBlob(song), songFileName(song, 'docx'));
+    // The Word export follows the toolbar: paper size, margins (A4) and the
+    // two-column checkbox (A4).
+    const options =
+      paper === 'small'
+        ? { paper: 'small' as const }
+        : {
+            paper: 'a4' as const,
+            marginTopBottomMm: PRINT_MARGINS[margin].topBottom * MM_PER_INCH,
+            marginLeftRightMm: PRINT_MARGINS[margin].leftRight * MM_PER_INCH,
+            twoColumns,
+          };
+    downloadBlob(songDocxBlob(song, options), songFileName(song, 'docx'));
   }
 
   function handlePrint() {
@@ -294,14 +277,14 @@ export function SongActions({ title, artist, body, songKey }: SongActionsProps) 
         title={t('songActions.marginAria')}
         value={margin}
         disabled={paper === 'small'}
-        onChange={(event) => setMargin(event.target.value as PrintMargin)}
+        onChange={(event) => setMargin(event.target.value as PrintMarginId)}
         className="rounded-md border border-slate-300 bg-white px-1 py-0.5 text-[11px] leading-tight text-slate-700 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
       >
-        {(Object.keys(PRINT_MARGINS) as PrintMargin[]).map((id) => {
+        {(Object.keys(PRINT_MARGINS) as PrintMarginId[]).map((id) => {
           const preset = PRINT_MARGINS[id];
           return (
             <option key={id} value={id}>
-              {t(preset.label)} · {formatMeasure(preset.topBottom, preset.leftRight, lang)}
+              {t(MARGIN_LABELS[id])} · {formatMeasure(preset.topBottom, preset.leftRight, lang)}
             </option>
           );
         })}
