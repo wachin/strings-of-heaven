@@ -2588,4 +2588,34 @@ margen extra).
 
 ---
 
+## 65. Impresión: márgenes configurables y colchón interior (26 dic 2026)
+
+Reporte con captura de la impresión en 2 columnas: «los márgenes están mínimos
+y si en la configuración de la impresión le pongo margen mínimo el margen se
+elimina; falta que estén mejor configurados los márgenes y la disponibilidad
+del tamaño de los márgenes disponibles».
+
+- Medición: el CSS aplicaba `@page { margin: 12mm }` (PDF: izq 11,9 mm, sup
+  13,5 mm) pero, si el diálogo de Chrome se pone en «Mínimo/Ninguno», Chrome
+  ignora el margen CSS y el texto queda a ras del papel.
+- **`SongActions.tsx`**: nuevo **selector de márgenes** `Estrechos · 10 mm` /
+  `Normales · 15 mm` (por defecto) / `Amplios · 20 mm`; al imprimir inserta un
+  `<style id="song-print-margin">@page { size: A4 portrait; margin: 5|10|15mm }</style>`
+  (eliminado tras imprimir, como las clases de 2 columnas). Valores
+  `PRINT_MARGIN_MM` (5/10/15) y totales mostrados (10/15/20).
+- **`index.css`**: `@page` por defecto `margin: 10mm`; la hoja
+  `.song-print-area` lleva **`padding: 5mm`** → el margen total es
+  @page + 5 mm (15 mm por defecto) y, aunque el diálogo del navegador ponga
+  «Mínimo/Ninguno», el texto conserva 5 mm (el colchón interior). A dos
+  columnas el ancho útil es 180 mm (84 mm por columna) y siguen cabiendo las
+  canciones (la de la captura tiene máx. 28 caracteres por línea).
+- **Verificado** (`printToPDF`, canción «Cuan grande es Dios, El (A#)», 2
+  columnas, 1 página en los tres casos): Estrechos izq 9,7 mm / sup 11,4 mm;
+  Normales 14,8 / 16,5; Amplios 19,9 / 21,6 (≈ @page + 5 mm).
+- **Tests**: `SongActions.test` (+1: textos de las opciones, valor por defecto,
+  estilo `@page` inyectado con 15 mm para «Amplios» y eliminado después).
+  **164 jest + 134 vitest**, tsc, build y CI.
+
+---
+
 **Estado: LISTO PARA CONTINUAR** ✅

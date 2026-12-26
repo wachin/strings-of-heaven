@@ -37,7 +37,9 @@
 
 @page {
   size: A4 portrait;
-  margin: 12mm;
+  /* Default margins; SongActions overrides this @page rule for the chosen
+     size (5/10/15 mm) and adds a 5 mm inner padding as a safety net. */
+  margin: 10mm;
 }
 
 @media print {
@@ -53,6 +55,7 @@
 
   body.song-print .song-print-area {
     display: block;
+    padding: 5mm;
     color: #000;
   }
 

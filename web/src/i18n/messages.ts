@@ -172,6 +172,10 @@ export const en = {
   'songActions.printAria': 'Print on A4 (one column)',
   'songActions.twoColumns': '2 columns',
   'songActions.twoColumnsAria': 'Print on A4 in two columns',
+  'songActions.marginAria': 'Print margin size',
+  'songActions.marginNarrow': 'Narrow',
+  'songActions.marginNormal': 'Normal',
+  'songActions.marginWide': 'Wide',
 
   // ── Submit / edit / suggest form ────────────────────────────────────────
   'submit.titleNew': 'Submit a song',
@@ -588,6 +592,10 @@ export const es: Record<MessageKey, string> = {
   'songActions.printAria': 'Imprimir en A4 (una columna)',
   'songActions.twoColumns': '2 columnas',
   'songActions.twoColumnsAria': 'Imprimir en A4 en dos columnas',
+  'songActions.marginAria': 'Tamaño de los márgenes de impresión',
+  'songActions.marginNarrow': 'Estrechos',
+  'songActions.marginNormal': 'Normales',
+  'songActions.marginWide': 'Amplios',
 
   // ── Submit / edit / suggest form ────────────────────────────────────────
   'submit.titleNew': 'Enviar una canción',

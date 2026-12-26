@@ -67,6 +67,32 @@ describe('SongActions', () => {
     expect(document.body.classList.contains('song-print-twocols')).toBe(false);
   });
 
+  it('prints with the chosen margin size and cleans the @page override', async () => {
+    let styleDuring: string | null = null;
+    const print = vi.spyOn(window, 'print').mockImplementation(() => {
+      styleDuring = document.getElementById('song-print-margin')?.textContent ?? null;
+    });
+    const user = userEvent.setup();
+    render(<SongActions {...SONG} />);
+
+    // The selector shows the three totals and starts at "Normal · 15 mm".
+    const select = screen.getByRole('combobox', { name: 'Print margin size' });
+    expect(select).toHaveValue('normal');
+    expect(Array.from((select as HTMLSelectElement).options).map((o) => o.textContent)).toEqual([
+      'Narrow · 10 mm',
+      'Normal · 15 mm',
+      'Wide · 20 mm',
+    ]);
+
+    await user.selectOptions(select, 'wide');
+    await user.click(screen.getByRole('button', { name: 'Print on A4 (one column)' }));
+
+    expect(print).toHaveBeenCalledTimes(1);
+    expect(styleDuring).toBe('@page { size: A4 portrait; margin: 15mm; }');
+    // The override only lives while printing.
+    expect(document.getElementById('song-print-margin')).toBeNull();
+  });
+
   it('prints one column when the checkbox is off', async () => {
     let seen: string[] = [];
     const print = vi.spyOn(window, 'print').mockImplementation(() => {
