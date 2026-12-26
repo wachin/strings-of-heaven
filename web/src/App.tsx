@@ -238,7 +238,7 @@ export default function App() {
           className={`mx-auto flex items-center gap-2 px-2.5 py-2.5 md:px-4 ${containerWidth} ${
             // Song pages: align the brand + search box with the centred 928px
             // content column (the nav stays at the right edge, like the mock-up).
-            isSongView ? 'md:pl-[max(0px,calc((100%_-_928px)/2))]' : ''
+            isSongView ? 'md:pl-[max(16px,calc((100%_-_928px)/2))]' : ''
           }`}
         >
           {/* Brand: icon only; the name shows on hover / tap */}

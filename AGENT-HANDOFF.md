@@ -2328,4 +2328,30 @@ peso de la fuente (se mantiene 400, 14 px mono, 7,7 px/carácter).
 
 ---
 
+## 56. Barra de controles bajo el buscador (escritorio) (26 dic 2026)
+
+Con una captura y una flecha, el dueño pidió que en escritorio la barra de
+transposición/scroll/♭/♯ quede **justo debajo de la barra de búsqueda**, con su
+mismo tamaño, «para que al bajar se intercambie exactamente y la transición sea
+fluida».
+
+- **`SongControls.tsx`**: la variante de página es responsiva: en móvil queda
+  como antes (barra a todo lo ancho, `flex-wrap`); desde `md` es la **misma caja
+  compacta de 320 px** que usa la cabecera (`md:max-w-xs`, `rounded-lg`,
+  `px-2 py-1.5`, `gap-1.5`, borde slate-300). Se renderiza **una sola
+  instancia** en la página (antes se duplicaba con `md:hidden`/`hidden md:block`).
+- **`SongViewPage.tsx`**: el envoltorio de la barra lleva `md:pl-[36px]` (= ancho
+  del icono de marca 28 + gap 8) → la barra arranca donde arranca el campo de
+  búsqueda.
+- **`App.tsx`**: el padding izquierdo de la cabecera en canciones pasa a
+  `md:pl-[max(16px,calc((100%_-_928px)/2))]` — antes, con ventanas entre 928 y
+  960 px, daba menos de 16 y desalineaba la marca respecto al contenido.
+- Medido: a **1358** barra 244..564 = buscador 244..564; a **944** 52..372 =
+  buscador 52..372; a **360** la barra sigue 16..344 (a todo lo ancho) y el
+  intercambio con el buscador al bajar funciona igual. `stuck` en 1358: cabecera
+  con la barra en 244..564 (mismo sitio).
+- **158 jest + 113 vitest**, tsc y build OK.
+
+---
+
 **Estado: LISTO PARA CONTINUAR** ✅

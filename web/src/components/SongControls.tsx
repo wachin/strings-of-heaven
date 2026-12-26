@@ -39,7 +39,10 @@ export function SongControls({ variant = 'bar' }: { variant?: 'bar' | 'header' }
 
   const container = header
     ? 'flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-2 py-1.5 dark:border-slate-700 dark:bg-slate-900 md:max-w-xs'
-    : 'flex flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-xl border border-slate-200 bg-white px-2.5 py-2 dark:border-slate-800 dark:bg-slate-900';
+    : // In the page flow: full-width bar on phones; from md up it becomes the
+      // same compact 320px box as the header copy, so scrolling swaps them in
+      // place (the page also offsets it under the search box).
+      'flex flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-xl border border-slate-200 bg-white px-2.5 py-2 dark:border-slate-800 dark:bg-slate-900 md:max-w-xs md:flex-nowrap md:justify-center md:gap-1.5 md:rounded-lg md:border-slate-300 md:px-2 md:py-1.5 md:dark:border-slate-700';
 
   const icon = 'h-[22px] w-[22px]';
   const valueWidth = 'min-w-[1.5rem]';

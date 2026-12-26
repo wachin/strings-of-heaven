@@ -336,8 +336,11 @@ export function SongViewPage() {
       )}
 
       {/* Transpose / auto-scroll / accidentals — a copy replaces the header
-          search box while scrolling down past it. */}
-      <div ref={barRef}>
+          search box while scrolling down past it.
+          On desktop the in-flow bar is the same compact box as the header copy
+          and sits right under the search box (same x, same 320px width), so the
+          swap is seamless; on phones it stays full width like before. */}
+      <div ref={barRef} className="md:pl-[36px]">
         <SongControls />
       </div>
 
