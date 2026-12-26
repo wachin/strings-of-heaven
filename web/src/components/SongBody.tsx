@@ -239,15 +239,17 @@ export function SongBody({ body, className = '', instrument: forcedInstrument }:
   }
 
   return (
-    <div className={`font-mono text-sm leading-relaxed ${className}`}>
+    <div className={`font-mono text-sm leading-tight ${className}`}>
       {lines.map((line, i) => {
         if (line.type === 'blank') {
-          return <div key={i} className="h-3" aria-hidden="true" />;
+          // One full line, like the reference layout (chords sit close to
+          // their lyrics; blank lines keep the same pitch).
+          return <div key={i} className="h-[1.25em]" aria-hidden="true" />;
         }
 
         if (line.type === 'header') {
           return (
-            <div key={i} className="mt-3 font-semibold text-indigo-600 dark:text-indigo-400">
+            <div key={i} className="font-semibold text-indigo-600 dark:text-indigo-400">
               {line.raw}
             </div>
           );

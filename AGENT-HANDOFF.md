@@ -2567,4 +2567,25 @@ dos columnas.
 
 ---
 
+## 64. Interlineado del cuerpo más compacto (26 dic 2026)
+
+Pedido: que las letras y los acordes del cuerpo estén más juntos, como en una
+captura de su app (medida: paso ≈13,5 px con letra ≈11 px → ratio ≈1,2; las
+líneas en blanco ocupan una línea completa y las cabeceras de sección no tienen
+margen extra).
+
+- `web/src/components/SongBody.tsx`:
+  - raíz: `leading-relaxed` (1,625 → 22,75 px) → **`leading-tight`** (1,25 →
+    **17,5 px** con `text-sm` de 14 px);
+  - línea en blanco: `h-3` (12 px) → **`h-[1.25em]`** (una línea completa,
+    17,5 px) — como en la captura;
+  - cabecera de sección: se quita el `mt-3` (12 px) que la separaba de más.
+- Medido en Chrome: `lineHeight` 17,5 px, hijos de 18 px, línea en blanco 18 px,
+  cabeceras `margin-top: 0`. Captura revisada: el acorde queda justo sobre su
+  letra y los bloques mantienen la línea en blanco.
+- No afecta a la impresión A4 ni al DOCX (usan su propio CSS/XML). Tests:
+  **164 jest + 133 vitest**, tsc, build y CI.
+
+---
+
 **Estado: LISTO PARA CONTINUAR** ✅
