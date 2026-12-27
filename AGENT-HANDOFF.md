@@ -3059,4 +3059,38 @@ El dueño pidió que al escribir corchetes se cree automáticamente el de cierre
 
 ---
 
+## 81. Editor: renombrar el archivo de la canción y recordar el último archivo (27 dic 2026)
+
+Dos peticiones: poder editar el nombre del `.json` de una canción y que al
+abrir el editor recuerde el último archivo que estaba editando.
+
+- `tools/song-editor/main.py`:
+  - **Renombrar**: botón **Rename file…** en el panel izquierdo (habilitado solo
+    con una canción publicada abierta; `_update_delete_button` habilita/deshabilita
+    también este). `rename_file()`: `QInputDialog.getText` con el nombre actual
+    (añade `.json` si falta, rechaza carpetas, no pisa un archivo existente con
+    aviso), escribe el JSON con `"id" = nuevo stem` (el nombre de archivo es el
+    id / URL `/song/<id>`), `updatedAt` y `version+1`, y borra el antiguo;
+    actualiza `current_path`, `current_meta`, refresca la lista, vuelve a
+    seleccionar el archivo, actualiza el label destino, recuerda el archivo y
+    avisa «✓ Renamed … — commit and push to publish it.». Conserva los cambios
+    sin guardar del formulario (`dirty`).
+  - **Memoria**: `QSettings("StringsOfHeaven", "CatalogEditor")` (en el config
+    del usuario). `_remember_last_file()` al abrir (`open_catalog_file`), al
+    guardar (`save_song`) y al renombrar; `delete_song` quita `lastFile`.
+    `_restore_last_file()` al final de `__init__`: si el archivo recordado sigue
+    existiendo y en `CATALOG_DIR`, lo abre y resalta su fila (si no, queda el
+    comportamiento anterior de abrir la primera).
+  - `QInputDialog` y `QSettings` importados.
+- **Verificado** en `offscreen` con catálogo temporal y `QSettings` aislado
+  (IniFormat en un dir temporal): arranque sin memoria → abre la 1.ª; abrir `b`
+  → `lastFile=b.json`; nueva instancia → abre `b` (fila 1); renombrar `b` →
+  `renombrada.json` con `id="renombrada"` (v12→v13), `b.json` ya no existe,
+  `current_path` y fila correctos; nombre existente → aviso y sin cambios;
+  nombre con carpeta → aviso; borrar → `lastFile` vacío y nueva instancia abre
+  la 1.ª.
+- `tools/song-editor/README.md`: sección "Remembered song and file name".
+
+---
+
 **Estado: LISTO PARA CONTINUAR** ✅

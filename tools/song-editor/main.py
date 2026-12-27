@@ -22,7 +22,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from PyQt6.QtCore import Qt, QTimer
+from PyQt6.QtCore import QSettings, Qt, QTimer
 from PyQt6.QtGui import QAction, QFont, QFontDatabase, QFontInfo, QIcon, QKeySequence, QTextCursor
 from PyQt6.QtWidgets import (
     QApplication,
@@ -31,6 +31,7 @@ from PyQt6.QtWidgets import (
     QFormLayout,
     QGroupBox,
     QHBoxLayout,
+    QInputDialog,
     QLabel,
     QLineEdit,
     QListWidget,
@@ -259,6 +260,8 @@ class SongEditor(QMainWindow):
         self.current_path: Path | None = None
         self.current_meta: dict[str, Any] = {}
         self.dirty = False
+        # Remembers the last song opened between sessions (user config dir).
+        self.settings = QSettings("StringsOfHeaven", "CatalogEditor")
 
         self.setWindowTitle("Strings of Heaven — Catalog editor")
         self.setWindowIcon(app_icon())
@@ -274,6 +277,9 @@ class SongEditor(QMainWindow):
 
         self.refresh_catalog_list()
         self._refresh_live()
+        # Reopen the song that was being edited the last time, when it still
+        # exists; otherwise the list keeps its default (the first one).
+        self._restore_last_file()
 
     # ── UI construction ──────────────────────────────────────────────────────
 
@@ -295,6 +301,9 @@ class SongEditor(QMainWindow):
         self.delete_button = QPushButton("Delete song file…")
         self.delete_button.setEnabled(False)
         self.delete_button.clicked.connect(self.delete_song)
+        self.rename_button = QPushButton("Rename file…")
+        self.rename_button.setEnabled(False)
+        self.rename_button.clicked.connect(self.rename_file)
 
         left = QWidget()
         left_layout = QVBoxLayout(left)
@@ -307,6 +316,7 @@ class SongEditor(QMainWindow):
         left_layout.addWidget(import_button)
         left_layout.addWidget(export_button)
         left_layout.addWidget(refresh_button)
+        left_layout.addWidget(self.rename_button)
         left_layout.addWidget(self.delete_button)
 
         # Right — metadata form.
@@ -584,6 +594,7 @@ class SongEditor(QMainWindow):
         self.current_path = path
         self.dirty = False
         self._update_delete_button()
+        self._remember_last_file()
         self.status.setStyleSheet(STATUS_OK)
         self.status.setText(f"Opened {path.name}")
         self._refresh_live()
@@ -698,6 +709,7 @@ class SongEditor(QMainWindow):
         self.current_meta = entry
         self.dirty = False
         self._update_delete_button()
+        self._remember_last_file()
         self.refresh_catalog_list()
         self._select_path(target)
         self._update_target_label()
@@ -788,6 +800,91 @@ class SongEditor(QMainWindow):
 
     def _update_delete_button(self) -> None:
         self.delete_button.setEnabled(self.current_path is not None)
+        self.rename_button.setEnabled(self.current_path is not None)
+
+    # ── Remember the last file / rename ──────────────────────────────────────
+
+    def _remember_last_file(self) -> None:
+        if self.current_path is not None:
+            self.settings.setValue("lastFile", str(self.current_path))
+            self.settings.sync()
+
+    def _restore_last_file(self) -> bool:
+        """Open the song edited last time, if it is still in the catalog."""
+        value = self.settings.value("lastFile", "")
+        if not value:
+            return False
+        path = Path(str(value))
+        try:
+            if path.parent.resolve() != CATALOG_DIR.resolve() or not path.exists():
+                return False
+        except OSError:
+            return False
+        self.open_catalog_file(path)
+        self._select_path(path)
+        return True
+
+    def rename_file(self) -> None:
+        """Change the JSON file name of the song that is open.
+
+        The file name is the song id (the /song/<id> URL), so the "id" inside
+        the JSON is updated too.
+        """
+        if self.current_path is None:
+            return
+        old = self.current_path
+        new_name, ok = QInputDialog.getText(
+            self,
+            "Rename song file",
+            "New file name (the .json suffix is added if missing):",
+            text=old.name,
+        )
+        if not ok:
+            return
+        name = new_name.strip()
+        if not name or name == old.name:
+            return
+        if not name.lower().endswith(".json"):
+            name += ".json"
+        if name == ".json" or "/" in name or "\\" in name:
+            QMessageBox.warning(self, "Invalid name", "Write just a file name, without folders.")
+            return
+        target = old.parent / name
+        if target.exists():
+            QMessageBox.warning(
+                self, "Already exists", f"{name} already exists in the catalog."
+            )
+            return
+
+        try:
+            entry = json.loads(old.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as error:
+            QMessageBox.critical(self, "Cannot rename", f"{old.name}\n\n{error}")
+            return
+        now = datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+        entry["id"] = target.stem
+        entry["updatedAt"] = now
+        entry["version"] = int(entry.get("version") or 1) + 1
+        try:
+            target.write_text(
+                json.dumps(entry, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+            )
+            old.unlink()
+        except OSError as error:
+            QMessageBox.critical(self, "Cannot rename", f"{old}\n\n{error}")
+            return
+
+        self.current_path = target
+        self.current_meta = entry
+        self.refresh_catalog_list()
+        self._select_path(target)
+        self._update_target_label()
+        self._update_delete_button()
+        self._remember_last_file()
+        self.status.setStyleSheet(STATUS_OK)
+        self.status.setText(
+            f"✓ Renamed {old.name} → {target.name} — commit and push to publish it."
+        )
 
     def delete_song(self) -> None:
         """Delete the song file currently open (it is not pushed)."""
@@ -821,6 +918,8 @@ class SongEditor(QMainWindow):
             return
 
         self.current_path = None
+        self.settings.remove("lastFile")
+        self.settings.sync()
         self.load_draft({"title": "", "artist": "", "body": ""})
         self.debounce.stop()
         self.dirty = False

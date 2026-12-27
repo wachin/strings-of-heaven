@@ -62,6 +62,19 @@ PyQt6 — the system package `python3-pyqt6` or a pip install — even when anot
 `python3` (uv, conda, pyenv…) comes first in the `PATH`, checks Node and the
 npm/esbuild dependency, and shows a dialog if something is missing.
 
+## Remembered song and file name
+
+The editor remembers (in the user config dir, `QSettings`
+`StringsOfHeaven/CatalogEditor`) the last song it opened and reopens it next
+time, instead of always starting on the first one; the list highlights it. If
+that file was deleted, it falls back to the first song.
+
+**Rename file…** changes the JSON file name of the open song: it asks for the
+new name (`.json` is added if missing, folders are rejected, existing files are
+never overwritten), renames the file and updates the `id` inside the JSON to
+match — the file name is the song id (`/song/<id>`). The form keeps your
+unsaved edits; a later Save writes them to the new file.
+
 ## Exporting to .txt
 
 **Export all songs to .txt…** (left panel) asks for a destination folder and
