@@ -23,7 +23,7 @@ from pathlib import Path
 from typing import Any
 
 from PyQt6.QtCore import Qt, QTimer
-from PyQt6.QtGui import QAction, QFont, QFontDatabase, QFontInfo, QIcon, QKeySequence
+from PyQt6.QtGui import QAction, QFont, QFontDatabase, QFontInfo, QIcon, QKeySequence, QTextCursor
 from PyQt6.QtWidgets import (
     QApplication,
     QComboBox,
@@ -207,6 +207,47 @@ def build_preview_html(lines: list[dict[str, Any]]) -> str:
     return "".join(blocks)
 
 
+# ── Plain-text editor with auto-closing brackets ─────────────────────────────
+
+
+class AutoClosePlainTextEdit(QPlainTextEdit):
+    """Inserts the closing "]" when "[" is typed, and skips over a "]" ahead.
+
+    Section headers are written as [Verso I], [Coro]… Typing "[" produces "[]"
+    with the cursor between the brackets; typing "]" while the cursor sits
+    right before an auto-inserted "]" moves past it instead of adding another.
+    """
+
+    def keyPressEvent(self, event) -> None:  # noqa: N802 - Qt naming
+        text = event.text()
+        if self.isReadOnly():
+            super().keyPressEvent(event)
+            return
+        cursor = self.textCursor()
+        if text == "[":
+            if cursor.hasSelection():
+                # Wrap the selection: "Verso" -> "[Verso]" (still selected).
+                selected = cursor.selectedText()
+                cursor.insertText(f"[{selected}]")
+                cursor.setPosition(cursor.position() - 1 - len(selected))
+                cursor.setPosition(
+                    cursor.position() + len(selected), QTextCursor.MoveMode.KeepAnchor
+                )
+            else:
+                cursor.insertText("[]")
+                cursor.movePosition(QTextCursor.MoveOperation.Left)
+            self.setTextCursor(cursor)
+            event.accept()
+            return
+        if text == "]" and not cursor.hasSelection():
+            if self.document().characterAt(cursor.position()) == "]":
+                cursor.movePosition(QTextCursor.MoveOperation.Right)
+                self.setTextCursor(cursor)
+                event.accept()
+                return
+        super().keyPressEvent(event)
+
+
 # ── Main window ──────────────────────────────────────────────────────────────
 
 
@@ -309,7 +350,7 @@ class SongEditor(QMainWindow):
         meta.addRow("Performance notes", self.desc_edit)
 
         # Right — body editor.
-        self.body_edit = QPlainTextEdit()
+        self.body_edit = AutoClosePlainTextEdit()
         self.body_edit.setFont(mono)
         self.body_edit.setTabStopDistance(4 * self.body_edit.fontMetrics().horizontalAdvance(" "))
         self.body_edit.setPlaceholderText(

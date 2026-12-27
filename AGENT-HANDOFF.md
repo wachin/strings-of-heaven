@@ -3031,4 +3031,32 @@ El dueño pidió una opción para exportar todas las canciones a `.txt`.
 
 ---
 
+## 80. Editor: autocierre de corchetes en el cuerpo (27 dic 2026)
+
+El dueño pidió que al escribir corchetes se cree automáticamente el de cierre
+(las cabeceras son `[Verso I]`, `[Coro]`…).
+
+- `tools/song-editor/main.py`: nueva clase **`AutoClosePlainTextEdit`**
+  (`QPlainTextEdit`):
+  - `[` sin selección → inserta `[]` y deja el cursor entre ellos;
+  - `[` con selección → la **envuelve**: `Coro x2` → `[Coro x2]` (el texto
+    queda seleccionado dentro);
+  - `]` justo antes de un `]` existente → mueve el cursor sobre él (no añade
+    otro);
+  - el resto de teclas va a `super().keyPressEvent`; si el editor es de solo
+    lectura, también.
+  - `self.body_edit` ahora es `AutoClosePlainTextEdit()`; `QTextCursor`
+    importado de `PyQt6.QtGui`.
+- **Verificado** en `offscreen` con `QKeyEvent`: `[` → `[]` cursor 1; escribir
+  `Verso I` y pulsar `]` → `[Verso I]` (cursor 9, sin duplicar); selección
+  `Coro x2` + `[` → `[Coro x2]` con `Coro x2` seleccionado; tecla normal `b`
+  sigue insertando.
+- `tools/song-editor/README.md`: sección "Brackets in the body editor".
+- Nota: el árbol de trabajo tiene además ediciones del dueño (a-ti v12,
+  abre-mis-ojos-danilo-montero v2 y el borrado de
+  abre-mis-ojos-oh-cristo-v2-vertical.json hecho con el botón nuevo); no se
+  tocan en este commit.
+
+---
+
 **Estado: LISTO PARA CONTINUAR** ✅

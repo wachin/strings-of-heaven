@@ -71,6 +71,13 @@ line, artist line, blank line, body — named `Title - Artist (Key).txt` (a
 destination already has files with those names, it asks before overwriting.
 The files can be read back with **Import from Catalogo/*.txt…**.
 
+## Brackets in the body editor
+
+Typing `[` in the **Song body** editor inserts the closing `]` and leaves the
+cursor between them (`[|]`), so writing `[Verso I]` needs one bracket key.
+With text selected, `[` wraps the selection (`[Verso I]`); a `]` typed right
+before an existing `]` just moves past it instead of adding another.
+
 ## Deleting a song
 
 With a catalog song open, **Delete song file…** (left panel) removes its JSON
