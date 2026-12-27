@@ -62,6 +62,14 @@ PyQt6 — the system package `python3-pyqt6` or a pip install — even when anot
 `python3` (uv, conda, pyenv…) comes first in the `PATH`, checks Node and the
 npm/esbuild dependency, and shows a dialog if something is missing.
 
+## Unsaved changes
+
+When you switch to another song (or press New / Import / close the window) with
+unsaved edits, the editor asks **Save / Discard / Cancel**: Save writes the
+song and then continues, Discard opens the other song, and Cancel stays on the
+current song with your edits intact (the list highlight goes back to it, so
+the prompt does not come back until you try to leave again).
+
 ## The window
 
 The body editor and the live preview use a **real monospaced font**

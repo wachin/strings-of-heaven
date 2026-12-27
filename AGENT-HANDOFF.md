@@ -2930,4 +2930,42 @@ previa salían en proporcional.
 
 ---
 
+## 77. Editor: diálogo de cambios sin guardar con Guardar / Descartar / Cancelar y fin del bucle (27 dic 2026)
+
+El dueño editó una canción, no guardó y al pulsar otra le salía una y otra vez
+«This song has unsaved changes. Discard them?»; al pulsar «No» reaparecía y no
+había forma de guardar.
+
+- **Causa**: `_on_catalog_selected` → `_confirm_discard()` (solo Sí/No) y, con
+  «No», llamaba a `refresh_catalog_list()`, que vacía y rehace la lista → se
+  queda **sin selección** → al volver a pulsar la canción el diálogo salía
+  otra vez. Nunca se ofrecía guardar.
+- **Arreglo** (`tools/song-editor/main.py`):
+  - `_resolve_unsaved_changes()` → `QMessageBox` con **Save** (por defecto) /
+    **Discard** / **Cancel** (cerrar = cancel); devuelve
+    `save` / `discard` / `cancel`, o `clean` si no hay cambios.
+  - `_leave_current_song()` centraliza: cancelar → no salir; guardar →
+    `save_song()` y solo continúa si devolvió `True`.
+  - `save_song()` ahora devuelve `bool` (True si escribió el JSON; False si la
+    validación falla, si se cancela el sobrescrito o si falla la escritura).
+  - `_on_catalog_selected`: captura la ruta clicada, si no se puede salir
+    restaura el resaltado con `_restore_selection()` (sin señales, **sin
+    reconstruir la lista** → sin bucle); si se guarda/descarta, abre la ruta
+    clicada.
+  - `new_song`, `import_legacy` (ahora resuelve los cambios **antes** de abrir
+    el diálogo de archivo) y `closeEvent` usan el mismo trío. `new_song` e
+    `import_legacy` limpian la selección con `_clear_catalog_selection()`
+    (`setCurrentRow(-1)` con señales bloqueadas).
+  - Se eliminó `_confirm_discard`.
+- **Verificado** en `offscreen` (catálogo temporal de 2 JSON, para no tocar el
+  real): el diálogo devuelve save/discard/cancel/clean; cancelar → 1 diálogo
+  por clic, sigue en la canción, fila resaltada de vuelta, cambios intactos;
+  descartar → abre la otra y la primera queda sin guardar; guardar → escribe el
+  JSON (título con EDIT) y abre la otra; New → `current_path=None` y fila -1.
+- `tools/song-editor/README.md`: sección "Unsaved changes".
+- Los JSON del catálogo que el dueño había guardado (`a-ti-marcos-witt.json`
+  v12, `abre-mis-ojos-danilo-montero.json` v2) **no** entran en este commit.
+
+---
+
 **Estado: LISTO PARA CONTINUAR** ✅

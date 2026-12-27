@@ -391,11 +391,11 @@ class SongEditor(QMainWindow):
         self.body_edit.setPlainText(draft.get("body", ""))
 
     def new_song(self) -> None:
-        if not self._confirm_discard():
+        if not self._leave_current_song():
             return
         self.current_path = None
         self.load_draft({"title": "", "artist": "", "body": ""})
-        self.catalog_list.clearSelection()
+        self._clear_catalog_selection()
         self.title_edit.setFocus()
         self._refresh_live()
 
@@ -477,10 +477,15 @@ class SongEditor(QMainWindow):
     def _on_catalog_selected(self, current: QListWidgetItem | None, _previous=None) -> None:
         if current is None:
             return
-        if not self._confirm_discard():
-            self.refresh_catalog_list()
+        path = Path(current.data(Qt.ItemDataRole.UserRole))
+        if path == self.current_path:
             return
-        self.open_catalog_file(Path(current.data(Qt.ItemDataRole.UserRole)))
+        if not self._leave_current_song():
+            # Bring the highlight back to the song being edited, without
+            # rebuilding the list (that used to re-trigger this handler).
+            self._restore_selection()
+            return
+        self.open_catalog_file(path)
 
     def open_catalog_file(self, path: Path) -> None:
         try:
@@ -499,13 +504,13 @@ class SongEditor(QMainWindow):
     # ── Legacy import ────────────────────────────────────────────────────────
 
     def import_legacy(self) -> None:
+        if not self._leave_current_song():
+            return
         start_dir = str(LEGACY_DIR if LEGACY_DIR.exists() else REPO_ROOT)
         file_name, _ = QFileDialog.getOpenFileName(
             self, "Open a Catalogo/*.txt file", start_dir, "Text files (*.txt)"
         )
         if not file_name:
-            return
-        if not self._confirm_discard():
             return
 
         path = Path(file_name)
@@ -523,6 +528,7 @@ class SongEditor(QMainWindow):
 
         self.current_path = None
         self.load_draft(result.get("draft", {}))
+        self._clear_catalog_selection()
         self.dirty = True
 
         warnings = result.get("warnings") or []
@@ -537,19 +543,20 @@ class SongEditor(QMainWindow):
 
     # ── Saving ───────────────────────────────────────────────────────────────
 
-    def save_song(self, then_new: bool = False) -> None:
+    def save_song(self, then_new: bool = False) -> bool:
+        """Validate and write the song. Returns True when the file was saved."""
         draft = self.current_draft()
 
         try:
             report = self.engine.validate(draft)
         except EngineError as error:
             QMessageBox.critical(self, "Engine error", str(error))
-            return
+            return False
 
         if not report.get("valid"):
             problems = "\n".join(f"• {m}" for m in (report.get("errors") or {}).values())
             QMessageBox.warning(self, "Fix these first", problems)
-            return
+            return False
 
         if self.current_path is not None:
             target = self.current_path
@@ -558,7 +565,7 @@ class SongEditor(QMainWindow):
                 info = self.engine.slug(draft["title"], draft["artist"])
             except EngineError as error:
                 QMessageBox.critical(self, "Engine error", str(error))
-                return
+                return False
             target = CATALOG_DIR / info.get("fileName", "song.json")
 
         if self.current_path is None and target.exists():
@@ -569,7 +576,7 @@ class SongEditor(QMainWindow):
                 QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
             )
             if answer != QMessageBox.StandardButton.Yes:
-                return
+                return False
 
         now = datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
         entry = {
@@ -597,7 +604,7 @@ class SongEditor(QMainWindow):
             )
         except OSError as error:
             QMessageBox.critical(self, "Cannot write", f"{target}\n\n{error}")
-            return
+            return False
 
         self.current_path = target
         self.current_meta = entry
@@ -612,6 +619,7 @@ class SongEditor(QMainWindow):
 
         if then_new:
             self.new_song()
+        return True
 
     def _select_path(self, path: Path) -> None:
         for row in range(self.catalog_list.count()):
@@ -622,23 +630,68 @@ class SongEditor(QMainWindow):
                 self.catalog_list.blockSignals(False)
                 return
 
-    def _confirm_discard(self) -> bool:
+    def _resolve_unsaved_changes(self) -> str:
+        """Ask what to do with the unsaved edits.
+
+        Returns 'save', 'discard', 'cancel', or 'clean' when there is nothing
+        unsaved. Closing the dialog counts as cancel.
+        """
         if not self.dirty:
-            return True
-        answer = QMessageBox.question(
-            self,
-            "Unsaved changes",
-            "This song has unsaved changes.\n\nDiscard them?",
-            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
-        )
-        return answer == QMessageBox.StandardButton.Yes
+            return "clean"
+        box = QMessageBox(self)
+        box.setWindowTitle("Unsaved changes")
+        box.setIcon(QMessageBox.Icon.Warning)
+        box.setText("This song has unsaved changes.")
+        box.setInformativeText("Do you want to save them before continuing?")
+        save_button = box.addButton("Save", QMessageBox.ButtonRole.AcceptRole)
+        box.setDefaultButton(save_button)
+        box.addButton("Discard", QMessageBox.ButtonRole.DestructiveRole)
+        box.addButton("Cancel", QMessageBox.ButtonRole.RejectRole)
+        box.exec()
+        clicked = box.clickedButton()
+        if clicked is save_button:
+            return "save"
+        if clicked is not None and clicked.text() == "Discard":
+            return "discard"
+        return "cancel"
+
+    def _leave_current_song(self) -> bool:
+        """Save / discard / cancel before leaving the song being edited."""
+        action = self._resolve_unsaved_changes()
+        if action == "cancel":
+            return False
+        if action == "save" and not self.save_song():
+            # Validation failed (or the user vetoed the overwrite): stay here.
+            return False
+        return True
+
+    def _clear_catalog_selection(self) -> None:
+        """No song in the list is current (e.g. a new or imported draft)."""
+        self.catalog_list.blockSignals(True)
+        self.catalog_list.clearSelection()
+        self.catalog_list.setCurrentRow(-1)
+        self.catalog_list.blockSignals(False)
+
+    def _restore_selection(self) -> None:
+        """Highlight the song being edited again, without emitting signals."""
+        self.catalog_list.blockSignals(True)
+        if self.current_path is None:
+            self.catalog_list.clearSelection()
+            self.catalog_list.setCurrentRow(-1)
+        else:
+            for row in range(self.catalog_list.count()):
+                item = self.catalog_list.item(row)
+                if item and item.data(Qt.ItemDataRole.UserRole) == str(self.current_path):
+                    self.catalog_list.setCurrentItem(item)
+                    break
+        self.catalog_list.blockSignals(False)
 
     def closeEvent(self, event) -> None:  # noqa: N802 - Qt naming
-        if self._confirm_discard():
-            self.engine.close()
-            event.accept()
-        else:
+        if not self._leave_current_song():
             event.ignore()
+            return
+        self.engine.close()
+        event.accept()
 
 
 def main() -> int:
