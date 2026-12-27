@@ -2998,4 +2998,37 @@ El dueño pidió una opción para eliminar archivos de canciones.
 
 ---
 
+## 79. Editor: exportar todas las canciones a .txt (27 dic 2026)
+
+El dueño pidió una opción para exportar todas las canciones a `.txt`.
+
+- `tools/song-editor/main.py`:
+  - Botón **Export all songs to .txt…** en el panel izquierdo (entre Import y
+    Refresh list). `export_all_txt()`: pide una carpeta destino
+    (`QFileDialog.getExistingDirectory`, empieza en `Catalogo/` si existe) y
+    escribe **un `.txt` por canción** del catálogo en el formato heredado:
+    línea de título, línea de intérprete, línea en blanco y cuerpo
+    (`_song_txt()`).
+  - Nombres al estilo de `Catalogo/`: `Título - Intérprete (Tonalidad).txt`
+    (`_export_txt_name()`; sin tonalidad si está vacía; caracteres no válidos
+    para archivo sustituidos, `_file_safe()`), con sufijo ` (2)`, ` (3)`… si
+    dos canciones coinciden.
+  - Si en la carpeta ya hay archivos con esos nombres, pregunta
+    «Overwrite files?» (Yes/No) antes de escribir. Al terminar muestra
+    `Exported N song(s) to …` (o los fallos con `warning`) y el estado
+    «✓ Exported N song(s) to …».
+  - `import re` añadido; helpers `_file_safe`, `_export_txt_name`, `_song_txt`.
+- **Verificado** en `offscreen` con un catálogo temporal (3 JSON, uno
+  duplicado): salen
+  `A quién iré - Luis Enrrique Espinosa (D).txt`, `A ti - Marcos Witt.txt` y
+  `A ti - Marcos Witt (2).txt`; el contenido empieza por título/intérprete y
+  el cuerpo; el parser del Import (`engine.import_catalog`) recupera título,
+  intérprete y **cuerpo idéntico**; la segunda exportación con archivos
+  existentes muestra el aviso de sobrescritura y, aceptándolo, reescribe.
+- `tools/song-editor/README.md`: sección "Exporting to .txt".
+- Los JSON del catálogo del dueño (`a-ti-marcos-witt.json`,
+  `abre-mis-ojos-danilo-montero.json`) siguen sin commitear.
+
+---
+
 **Estado: LISTO PARA CONTINUAR** ✅

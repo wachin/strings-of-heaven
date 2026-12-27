@@ -62,6 +62,15 @@ PyQt6 — the system package `python3-pyqt6` or a pip install — even when anot
 `python3` (uv, conda, pyenv…) comes first in the `PATH`, checks Node and the
 npm/esbuild dependency, and shows a dialog if something is missing.
 
+## Exporting to .txt
+
+**Export all songs to .txt…** (left panel) asks for a destination folder and
+writes one `.txt` per published song in the legacy `Catalogo/` format — title
+line, artist line, blank line, body — named `Title - Artist (Key).txt` (a
+` (2)` suffix is added when two songs would get the same name). If the
+destination already has files with those names, it asks before overwriting.
+The files can be read back with **Import from Catalogo/*.txt…**.
+
 ## Deleting a song
 
 With a catalog song open, **Delete song file…** (left panel) removes its JSON

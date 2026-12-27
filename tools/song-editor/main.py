@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import html
 import json
+import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -127,6 +128,42 @@ def _display(path: Path) -> str:
         return str(path)
 
 
+_INVALID_FILE_CHARS = re.compile(r'[\\/:*?"<>|\r\n\t]+')
+
+
+def _file_safe(text: str) -> str:
+    """Text usable in a file name (no separators or Windows-forbidden chars)."""
+    return re.sub(r"\s+", " ", _INVALID_FILE_CHARS.sub(" ", text)).strip(" .-")
+
+
+def _export_txt_name(entry: dict[str, Any], source: Path, used: set[str]) -> str:
+    """Legacy-style name: "Title - Artist (Key).txt" (unique inside the export)."""
+    title = _file_safe(str(entry.get("title") or source.stem)) or source.stem
+    artist = _file_safe(str(entry.get("artist") or ""))
+    key = _file_safe(str(entry.get("key") or ""))
+    base = title
+    if artist:
+        base += f" - {artist}"
+    if key:
+        base += f" ({key})"
+    base = base[:150].strip() or source.stem
+    name = f"{base}.txt"
+    n = 2
+    while name.lower() in used:
+        name = f"{base} ({n}).txt"
+        n += 1
+    return name
+
+
+def _song_txt(entry: dict[str, Any]) -> str:
+    """The legacy Catalogo format: title, artist, blank line, body."""
+    title = str(entry.get("title") or "").strip()
+    artist = str(entry.get("artist") or "").strip()
+    body = str(entry.get("body") or "").replace("\r\n", "\n").replace("\r", "\n").strip("\n")
+    head = f"{title}\n{artist}" if artist else title
+    return f"{head}\n\n{body}\n"
+
+
 def _spaced(text: str) -> str:
     """Escape text and keep every space visible in Qt's rich text."""
     return _esc(text).replace(" ", "&nbsp;")
@@ -210,6 +247,8 @@ class SongEditor(QMainWindow):
         new_button.clicked.connect(self.new_song)
         import_button = QPushButton("Import from Catalogo/*.txt…")
         import_button.clicked.connect(self.import_legacy)
+        export_button = QPushButton("Export all songs to .txt…")
+        export_button.clicked.connect(self.export_all_txt)
         refresh_button = QPushButton("Refresh list")
         refresh_button.clicked.connect(self.refresh_catalog_list)
         self.delete_button = QPushButton("Delete song file…")
@@ -225,6 +264,7 @@ class SongEditor(QMainWindow):
         left_layout.addWidget(self.catalog_list, 1)
         left_layout.addWidget(new_button)
         left_layout.addWidget(import_button)
+        left_layout.addWidget(export_button)
         left_layout.addWidget(refresh_button)
         left_layout.addWidget(self.delete_button)
 
@@ -637,6 +677,71 @@ class SongEditor(QMainWindow):
                 self.catalog_list.setCurrentItem(item)
                 self.catalog_list.blockSignals(False)
                 return
+
+    # ── Export to .txt ───────────────────────────────────────────────────────
+
+    def export_all_txt(self) -> None:
+        """Write every published song to a .txt in the legacy Catalogo format."""
+        files = sorted(CATALOG_DIR.glob("*.json"))
+        if not files:
+            QMessageBox.information(self, "Nothing to export", "The catalog is empty.")
+            return
+        start = REPO_ROOT / "Catalogo" if (REPO_ROOT / "Catalogo").exists() else REPO_ROOT
+        folder = QFileDialog.getExistingDirectory(
+            self, "Export all songs to .txt (one file per song)", str(start)
+        )
+        if not folder:
+            return
+        dest = Path(folder)
+
+        entries: list[tuple[Path, dict[str, Any]]] = []
+        failed: list[str] = []
+        for path in files:
+            try:
+                entries.append((path, json.loads(path.read_text(encoding="utf-8"))))
+            except (OSError, json.JSONDecodeError) as error:
+                failed.append(f"{path.name}: {error}")
+
+        used: set[str] = set()
+        plan: list[tuple[str, Path, dict[str, Any]]] = []
+        for path, entry in entries:
+            name = _export_txt_name(entry, path, used)
+            used.add(name.lower())
+            plan.append((name, path, entry))
+
+        clashes = [name for name, _, _ in plan if (dest / name).exists()]
+        if clashes:
+            answer = QMessageBox.question(
+                self,
+                "Overwrite files?",
+                f"{len(clashes)} file(s) already exist in:\n{folder}\n\nOverwrite them?",
+                QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            )
+            if answer != QMessageBox.StandardButton.Yes:
+                return
+
+        written = 0
+        for name, path, entry in plan:
+            try:
+                (dest / name).write_text(_song_txt(entry), encoding="utf-8")
+                written += 1
+            except OSError as error:
+                failed.append(f"{path.name}: {error}")
+
+        if failed:
+            QMessageBox.warning(
+                self,
+                "Export finished with problems",
+                f"Exported {written} song(s) to {folder}.\n\nCould not export:\n"
+                + "\n".join(failed[:10])
+                + ("\n…" if len(failed) > 10 else ""),
+            )
+        else:
+            QMessageBox.information(
+                self, "Export finished", f"Exported {written} song(s) to {folder}."
+            )
+        self.status.setStyleSheet(STATUS_OK)
+        self.status.setText(f"✓ Exported {written} song(s) to {folder}.")
 
     # ── Deleting ─────────────────────────────────────────────────────────────
 
