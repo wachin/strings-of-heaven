@@ -2968,4 +2968,34 @@ había forma de guardar.
 
 ---
 
+## 78. Editor: eliminar canciones del catálogo (27 dic 2026)
+
+El dueño pidió una opción para eliminar archivos de canciones.
+
+- `tools/song-editor/main.py`:
+  - Botón **Delete song file…** en el panel izquierdo (debajo de Refresh list),
+    deshabilitado si no hay una canción publicada abierta
+    (`_update_delete_button()`: habilitado cuando `current_path` no es None;
+    se actualiza en `open_catalog_file`, `save_song`, `new_song`,
+    `import_legacy` y al borrar).
+  - `delete_song()`: `QMessageBox` con **Delete** (DestructiveRole) y
+    **Cancel** (por defecto; cerrar = cancelar). Si hay cambios sin guardar lo
+    advierte en el texto. Borra `path.unlink()`, vacía el formulario
+    (`current_path=None`, `load_draft` vacío, `debounce.stop()`, `dirty=False`),
+    limpia la selección (`_clear_catalog_selection()`), refresca la lista,
+    actualiza el botón y el estado: «🗑 Deleted <archivo> — commit and push to
+    publish the removal.»
+  - No hace commit ni push: el JSON se va del árbol de trabajo y git puede
+    restaurarlo.
+- **Verificado** en `offscreen` con un catálogo temporal (2 JSON): botón
+  habilitado con la canción abierta; Cancelar no borra; Delete quita el
+  archivo, deja `current_path=None`, botón deshabilitado, lista con 1 fila,
+  fila actual -1, `dirty=False`, estado «🗑 Deleted …»; `New song` deja el botón
+  deshabilitado.
+- `tools/song-editor/README.md`: sección "Deleting a song".
+- Los JSON del catálogo del dueño (`a-ti-marcos-witt.json` v12,
+  `abre-mis-ojos-danilo-montero.json` v2) siguen sin commitear.
+
+---
+
 **Estado: LISTO PARA CONTINUAR** ✅

@@ -212,6 +212,9 @@ class SongEditor(QMainWindow):
         import_button.clicked.connect(self.import_legacy)
         refresh_button = QPushButton("Refresh list")
         refresh_button.clicked.connect(self.refresh_catalog_list)
+        self.delete_button = QPushButton("Delete song file…")
+        self.delete_button.setEnabled(False)
+        self.delete_button.clicked.connect(self.delete_song)
 
         left = QWidget()
         left_layout = QVBoxLayout(left)
@@ -223,6 +226,7 @@ class SongEditor(QMainWindow):
         left_layout.addWidget(new_button)
         left_layout.addWidget(import_button)
         left_layout.addWidget(refresh_button)
+        left_layout.addWidget(self.delete_button)
 
         # Right — metadata form.
         self.title_edit = QLineEdit()
@@ -396,6 +400,7 @@ class SongEditor(QMainWindow):
         self.current_path = None
         self.load_draft({"title": "", "artist": "", "body": ""})
         self._clear_catalog_selection()
+        self._update_delete_button()
         self.title_edit.setFocus()
         self._refresh_live()
 
@@ -497,6 +502,7 @@ class SongEditor(QMainWindow):
         self.load_draft(entry, meta=entry)
         self.current_path = path
         self.dirty = False
+        self._update_delete_button()
         self.status.setStyleSheet(STATUS_OK)
         self.status.setText(f"Opened {path.name}")
         self._refresh_live()
@@ -529,6 +535,7 @@ class SongEditor(QMainWindow):
         self.current_path = None
         self.load_draft(result.get("draft", {}))
         self._clear_catalog_selection()
+        self._update_delete_button()
         self.dirty = True
 
         warnings = result.get("warnings") or []
@@ -609,6 +616,7 @@ class SongEditor(QMainWindow):
         self.current_path = target
         self.current_meta = entry
         self.dirty = False
+        self._update_delete_button()
         self.refresh_catalog_list()
         self._select_path(target)
         self._update_target_label()
@@ -629,6 +637,55 @@ class SongEditor(QMainWindow):
                 self.catalog_list.setCurrentItem(item)
                 self.catalog_list.blockSignals(False)
                 return
+
+    # ── Deleting ─────────────────────────────────────────────────────────────
+
+    def _update_delete_button(self) -> None:
+        self.delete_button.setEnabled(self.current_path is not None)
+
+    def delete_song(self) -> None:
+        """Delete the song file currently open (it is not pushed)."""
+        if self.current_path is None:
+            return
+        path = self.current_path
+        title = self.title_edit.text().strip() or path.stem
+        box = QMessageBox(self)
+        box.setWindowTitle("Delete song file")
+        box.setIcon(QMessageBox.Icon.Warning)
+        box.setText(f"Delete \u201c{title}\u201d?")
+        info = (
+            f"This removes the file {_display(path)} from the catalog.\n\n"
+            "Nothing is pushed: commit and push to publish the removal "
+            "(git can restore the file)."
+        )
+        if self.dirty:
+            info += "\n\nThe unsaved changes of this song will be lost."
+        box.setInformativeText(info)
+        delete_button = box.addButton("Delete", QMessageBox.ButtonRole.DestructiveRole)
+        cancel_button = box.addButton("Cancel", QMessageBox.ButtonRole.RejectRole)
+        box.setDefaultButton(cancel_button)
+        box.exec()
+        if box.clickedButton() is not delete_button:
+            return
+
+        try:
+            path.unlink()
+        except OSError as error:
+            QMessageBox.critical(self, "Cannot delete", f"{path}\n\n{error}")
+            return
+
+        self.current_path = None
+        self.load_draft({"title": "", "artist": "", "body": ""})
+        self.debounce.stop()
+        self.dirty = False
+        self._clear_catalog_selection()
+        self.refresh_catalog_list()
+        self._update_delete_button()
+        self._refresh_live()
+        self.status.setStyleSheet(STATUS_WARN)
+        self.status.setText(
+            f"\U0001f5d1 Deleted {_display(path)} — commit and push to publish the removal."
+        )
 
     def _resolve_unsaved_changes(self) -> str:
         """Ask what to do with the unsaved edits.

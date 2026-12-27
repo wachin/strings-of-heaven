@@ -62,6 +62,13 @@ PyQt6 — the system package `python3-pyqt6` or a pip install — even when anot
 `python3` (uv, conda, pyenv…) comes first in the `PATH`, checks Node and the
 npm/esbuild dependency, and shows a dialog if something is missing.
 
+## Deleting a song
+
+With a catalog song open, **Delete song file…** (left panel) removes its JSON
+from `shared/data/catalog/` after a confirmation. The button is disabled when
+nothing published is open (new or imported drafts). The removal is not pushed:
+commit and push to publish it, and `git` can restore the file if needed.
+
 ## Unsaved changes
 
 When you switch to another song (or press New / Import / close the window) with
