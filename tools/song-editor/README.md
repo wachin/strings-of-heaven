@@ -93,10 +93,17 @@ before an existing `]` just moves past it instead of adding another.
 
 ## Deleting a song
 
-With a catalog song open, **Delete song file…** (left panel) removes its JSON
-from `shared/data/catalog/` after a confirmation. The button is disabled when
+With a catalog song open, **Delete song file…** (left panel) asks for
+confirmation and moves its JSON from `shared/data/catalog/` to the trash folder
+`shared/data/catalog/.trash/` (created when needed, hidden from the list and
+git-ignored; a timestamp is added if a file with that name is already there).
+The song can be brought back from the trash folder. The button is disabled when
 nothing published is open (new or imported drafts). The removal is not pushed:
-commit and push to publish it, and `git` can restore the file if needed.
+commit and push to publish it (git also keeps the old file).
+
+Right-click a song in the list for the same **Rename file…** and **Delete song
+file…** actions (the clicked song is opened first, asking about unsaved
+changes).
 
 ## Unsaved changes
 

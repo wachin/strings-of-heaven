@@ -3093,4 +3093,36 @@ abrir el editor recuerde el último archivo que estaba editando.
 
 ---
 
+## 82. Editor: clic derecho, papelera y botones compactos (27 dic 2026)
+
+Tres peticiones del dueño:
+
+- **Menú contextual**: `catalog_list` con `CustomContextMenu` →
+  `_show_catalog_menu(pos)`: `QMenu` con **Rename file…** y **Delete song
+  file…**. Si la canción pulsada no es la abierta, primero la abre
+  (`setCurrentItem` → flujo normal con diálogo de cambios sin guardar); si el
+  usuario cancela, no hace nada. Luego llama a `rename_file()` / `delete_song()`.
+- **Papelera**: `delete_song()` ya no hace `unlink()`: crea
+  `shared/data/catalog/.trash/` si falta (oculta para la lista, el glob de la
+  web es `*` no recursivo) y **mueve** el JSON allí; si el nombre ya existe usa
+  `<stem>.<AAAAMMDD-HHMMSS>.json`. El diálogo dice «Move “X” to the trash?» con
+  botón **Move to trash** (por defecto Cancelar) y explica que se puede
+  recuperar; el estado queda «🗑 Moved <archivo> to the trash — commit and push
+  to publish the removal.» `.gitignore`: `shared/data/catalog/.trash/`.
+- **Botones compactos** del panel izquierdo (New, Import, Export, Refresh,
+  Rename, Delete): fuente una talla menor (`pointSize - 1`, 8 pt en este
+  escritorio), `setStyleSheet("QPushButton { padding: 2px 6px; }")` y
+  `left_layout.setSpacing(3)` → los seis botones miden 21 px de alto (antes
+  ~32). La lista gana ese espacio.
+- **Verificado** en `offscreen` con catálogo temporal: botones de 21 px y 8 pt;
+  clic derecho sobre b (menú parcheado para devolver la acción) → abre b y lo
+  renombra a `b-renamed.json` (con `id`); clic derecho sobre c → «Move to
+  trash» → `c.json` ya no está en el catálogo y sí en `.trash/c.json`, la lista
+  queda con 2 canciones y el estado es el esperado. Captura revisada.
+- El dueño tenía cambios de catálogo sin commitear (renombrados con el editor:
+  4 borrados + 3 archivos nuevos, y 3 canciones modificadas); no entran en este
+  commit.
+
+---
+
 **Estado: LISTO PARA CONTINUAR** ✅

@@ -37,6 +37,7 @@ from PyQt6.QtWidgets import (
     QListWidget,
     QListWidgetItem,
     QMainWindow,
+    QMenu,
     QMessageBox,
     QPlainTextEdit,
     QPushButton,
@@ -289,6 +290,8 @@ class SongEditor(QMainWindow):
         # Left: the catalog already in the repository.
         self.catalog_list = QListWidget()
         self.catalog_list.currentItemChanged.connect(self._on_catalog_selected)
+        self.catalog_list.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
+        self.catalog_list.customContextMenuRequested.connect(self._show_catalog_menu)
 
         new_button = QPushButton("＋ New song")
         new_button.clicked.connect(self.new_song)
@@ -305,8 +308,24 @@ class SongEditor(QMainWindow):
         self.rename_button.setEnabled(False)
         self.rename_button.clicked.connect(self.rename_file)
 
+        # The buttons take little room: one point smaller and tight padding,
+        # so the list (the important part) gets the space.
+        compact_font = new_button.font()
+        compact_font.setPointSize(max(7, compact_font.pointSize() - 1))
+        for button in (
+            new_button,
+            import_button,
+            export_button,
+            refresh_button,
+            self.rename_button,
+            self.delete_button,
+        ):
+            button.setFont(compact_font)
+            button.setStyleSheet("QPushButton { padding: 2px 6px; }")
+
         left = QWidget()
         left_layout = QVBoxLayout(left)
+        left_layout.setSpacing(3)
         left_layout.addWidget(QLabel("<b>Published catalog</b>"))
         left_layout.addWidget(
             QLabel(f"<small>{_display(CATALOG_DIR)}</small>")
@@ -886,25 +905,49 @@ class SongEditor(QMainWindow):
             f"✓ Renamed {old.name} → {target.name} — commit and push to publish it."
         )
 
+    def _show_catalog_menu(self, pos) -> None:
+        """Right-click menu on a song: rename its file or delete it."""
+        item = self.catalog_list.itemAt(pos)
+        if item is None:
+            return
+        path = Path(item.data(Qt.ItemDataRole.UserRole))
+        menu = QMenu(self)
+        rename_action = menu.addAction("Rename file…")
+        delete_action = menu.addAction("Delete song file…")
+        chosen = menu.exec(self.catalog_list.viewport().mapToGlobal(pos))
+        if chosen is None:
+            return
+        # Act on the clicked song: open it first (asks about unsaved changes).
+        if self.current_path != path:
+            self.catalog_list.setCurrentItem(item)
+            if self.current_path != path:
+                return
+        if chosen is rename_action:
+            self.rename_file()
+        elif chosen is delete_action:
+            self.delete_song()
+
     def delete_song(self) -> None:
-        """Delete the song file currently open (it is not pushed)."""
+        """Move the open song's file to the catalog trash (not pushed)."""
         if self.current_path is None:
             return
         path = self.current_path
+        trash = path.parent / ".trash"
         title = self.title_edit.text().strip() or path.stem
         box = QMessageBox(self)
         box.setWindowTitle("Delete song file")
         box.setIcon(QMessageBox.Icon.Warning)
-        box.setText(f"Delete \u201c{title}\u201d?")
+        box.setText(f"Move \u201c{title}\u201d to the trash?")
         info = (
-            f"This removes the file {_display(path)} from the catalog.\n\n"
-            "Nothing is pushed: commit and push to publish the removal "
-            "(git can restore the file)."
+            f"This removes the file from the catalog, moving it to\n"
+            f"{_display(trash)}.\n\n"
+            "Nothing is pushed: commit and push to publish the removal. "
+            "The song can be brought back from the trash folder."
         )
         if self.dirty:
             info += "\n\nThe unsaved changes of this song will be lost."
         box.setInformativeText(info)
-        delete_button = box.addButton("Delete", QMessageBox.ButtonRole.DestructiveRole)
+        delete_button = box.addButton("Move to trash", QMessageBox.ButtonRole.DestructiveRole)
         cancel_button = box.addButton("Cancel", QMessageBox.ButtonRole.RejectRole)
         box.setDefaultButton(cancel_button)
         box.exec()
@@ -912,7 +955,12 @@ class SongEditor(QMainWindow):
             return
 
         try:
-            path.unlink()
+            trash.mkdir(parents=True, exist_ok=True)
+            destination = trash / path.name
+            if destination.exists():
+                stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
+                destination = trash / f"{path.stem}.{stamp}{path.suffix}"
+            path.rename(destination)
         except OSError as error:
             QMessageBox.critical(self, "Cannot delete", f"{path}\n\n{error}")
             return
@@ -929,7 +977,7 @@ class SongEditor(QMainWindow):
         self._refresh_live()
         self.status.setStyleSheet(STATUS_WARN)
         self.status.setText(
-            f"\U0001f5d1 Deleted {_display(path)} — commit and push to publish the removal."
+            f"\U0001f5d1 Moved {path.name} to the trash — commit and push to publish the removal."
         )
 
     def _resolve_unsaved_changes(self) -> str:
