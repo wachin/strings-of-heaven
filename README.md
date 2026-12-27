@@ -8,7 +8,7 @@ Strings Of Heaven lets musicians look up chord diagrams, explore scales, learn m
 |---|---|
 | **Live site** | <https://wachin.github.io/strings-of-heaven/> |
 | **Run it locally** | `cd web && npm run dev` → <http://127.0.0.1:5173/> |
-| **Add songs to the catalog** | `python tools/song-editor/main.py` → see [Desktop catalog editor](#desktop-catalog-editor-pyqt6) |
+| **Add songs to the catalog** | `python tools/song-editor/main.py` (or double-click `lanzar-editor-acordes.sh`) → see [Desktop catalog editor](#desktop-catalog-editor-pyqt6) |
 
 ---
 
@@ -157,9 +157,14 @@ into `shared/data/catalog/`, so songs can be reviewed one at a time and then
 published for every device.
 
 ```bash
-pip install -r tools/song-editor/requirements.txt   # needs PyQt6
+pip install -r tools/song-editor/requirements.txt   # needs PyQt6 (or the system package python3-pyqt6)
 python3 tools/song-editor/main.py
 ```
+
+Or double-click **`lanzar-editor-acordes.sh`** in the repository root: it finds
+a Python that can import PyQt6 (the system `python3-pyqt6` package or a pip
+install, even if the first `python3` on the `PATH` is another one), checks Node
+and the npm dependencies, and shows a dialog explaining what is missing.
 
 Review the song, press **Save JSON**, then publish it yourself:
 

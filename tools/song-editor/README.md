@@ -56,6 +56,12 @@ pip install -r tools/song-editor/requirements.txt
 python tools/song-editor/main.py
 ```
 
+Or double-click **`lanzar-editor-acordes.sh`** in the repository root (it also
+works with `./lanzar-editor-acordes.sh`). The launcher finds a Python that has
+PyQt6 — the system package `python3-pyqt6` or a pip install — even when another
+`python3` (uv, conda, pyenv…) comes first in the `PATH`, checks Node and the
+npm/esbuild dependency, and shows a dialog if something is missing.
+
 ## The workflow
 
 1. **New song** — fill the form (or **Import from Catalogo/\*.txt…** to start from

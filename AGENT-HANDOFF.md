@@ -2831,4 +2831,30 @@ contenido está también en inglés.
 
 ---
 
+## 73. Lanzador de doble clic del editor de acordes (26 dic 2026)
+
+El dueño pidió un `.sh` en la raíz para abrir con doble clic el editor
+(`tools/song-editor/main.py`): **`lanzar-editor-acordes.sh`** (`chmod +x`).
+
+- Va a la carpeta del script (`SCRIPT_DIR` con `$0`, compatible sh/bash), y
+  lanza `exec "$PYTHON_BIN" tools/song-editor/main.py "$@"`.
+- **Busca un Python con PyQt6** (`find_python`): prueba `$PYTHON`, `python3`,
+  `/usr/bin/python3`, `python3.14`…`python3.10`, `python` y se queda con el
+  primero que hace `import PyQt6`. Motivo: el dueño vio el mensaje de «falta
+  PyQt6» con doble clic aunque tiene el paquete del sistema `python3-pyqt6`
+  (aquí hay otros Python, p. ej. los de uv 3.14, y `/usr/local/bin/launch-python`);
+  la primera versión comprobaba solo el `python3` del `PATH`.
+- Mensajes (también sin terminal) con `zenity` / `kdialog` / `xmessage`;
+  sugiere primero `sudo apt install python3-pyqt6` y luego pip.
+- Comprueba también `node` y `esbuild` (`node_modules/.bin` o
+  `web/node_modules/.bin`) con mensaje propio.
+- **Probado**: `bash -n` y `sh -n`; con un `python3` falso sin PyQt6 primero en
+  el PATH → elige `/usr/bin/python3` y arranca (`QT_QPA_PLATFORM=offscreen`);
+  con `sh` y desde otra carpeta también; el caso de error sale con 1 y muestra
+  el texto.
+- Docs: README (sección del editor + tabla) y `tools/song-editor/README.md`
+  (Run). El editor en sí no cambia.
+
+---
+
 **Estado: LISTO PARA CONTINUAR** ✅
