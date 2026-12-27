@@ -64,6 +64,11 @@ npm/esbuild dependency, and shows a dialog if something is missing.
 
 ## The window
 
+The body editor and the live preview use a **real monospaced font**
+(`DejaVu Sans Mono`, or the first installed fixed-width family from a short
+list), chosen by the editor itself — not the theme's "fixed" font, which
+qt5ct/qt6ct may set to a proportional one.
+
 It opens maximized. The window (and its dialogs) use the web page's favicon
 (`web/public/favicon-16/32/48.png`, `apple-touch-icon.png`) as their icon.
 Under the title bar the right side has two tabs:

@@ -2904,4 +2904,30 @@ El editor no tenía icono de ventana; se le puso el mismo de la página web.
 
 ---
 
+## 76. Fuente monoespaciada de verdad en el editor de acordes (27 dic 2026)
+
+El dueño pidió que el editor use una fuente monoespaciada para alinear bien los
+acordes encima de las letras. El código ya llamaba a
+`QFontDatabase.systemFont(FixedFont)`, pero **eso sigue el tema del
+escritorio**: en su sesión `~/.config/qt5ct/qt5ct.conf` tiene
+`fixed="DejaVu Sans,8,…"` y `~/.config/qt6ct/qt6ct.conf`
+`fixed="Sans Serif,8,…"` — ambas proporcionales — así que el cuerpo y la vista
+previa salían en proporcional.
+
+- `tools/song-editor/main.py`: `monospace_font(point_size=10)`; recorre
+  `MONOSPACE_FAMILIES` (`DejaVu Sans Mono`, `Liberation Mono`, `Noto Sans Mono`,
+  `Noto Mono`, `Ubuntu Mono`, `JetBrains Mono`, `Hack`, `Cascadia Mono`,
+  `Consolas`, `Courier New`), se queda con la primera instalada
+  (`QFontDatabase.families()`) que `QFontInfo(...).fixedPitch()` confirme, con
+  `QFont.StyleHint.Monospace`. Respaldo: la fuente fija del tema con hint
+  Monospace y `setFixedPitch(True)`.
+- `_build_ui`: `mono = monospace_font(10)` para `body_edit` y `preview`; el
+  `setTabStopDistance` sigue tomando las métricas de esa fuente.
+- **Verificado** en `offscreen`: cuerpo y vista previa →
+  `DejaVu Sans Mono`, 10 pt, `fixedPitch` True; avances de `I`, `n`, `W`, `G`
+  todos 8 px.
+- `tools/song-editor/README.md`: nota sobre la fuente monoespaciada.
+
+---
+
 **Estado: LISTO PARA CONTINUAR** ✅

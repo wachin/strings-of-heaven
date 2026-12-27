@@ -22,7 +22,7 @@ from pathlib import Path
 from typing import Any
 
 from PyQt6.QtCore import Qt, QTimer
-from PyQt6.QtGui import QAction, QFont, QFontDatabase, QIcon, QKeySequence
+from PyQt6.QtGui import QAction, QFont, QFontDatabase, QFontInfo, QIcon, QKeySequence
 from PyQt6.QtWidgets import (
     QApplication,
     QComboBox,
@@ -50,6 +50,43 @@ from bridge import REPO_ROOT, EngineBridge, EngineError
 
 CATALOG_DIR = REPO_ROOT / "shared" / "data" / "catalog"
 LEGACY_DIR = REPO_ROOT / "Catalogo"
+
+# Fixed-width families to try, in order. The system "fixed" font from the
+# desktop theme cannot be trusted: qt5ct/qt6ct often set it to a proportional
+# family (e.g. "DejaVu Sans" / "Sans Serif").
+MONOSPACE_FAMILIES = (
+    "DejaVu Sans Mono",
+    "Liberation Mono",
+    "Noto Sans Mono",
+    "Noto Mono",
+    "Ubuntu Mono",
+    "JetBrains Mono",
+    "Hack",
+    "Cascadia Mono",
+    "Consolas",
+    "Courier New",
+)
+
+
+def monospace_font(point_size: int = 10) -> QFont:
+    """A font that really is monospaced, for the chord/lyric editor."""
+    available = set(QFontDatabase.families())
+    for family in MONOSPACE_FAMILIES:
+        if family not in available:
+            continue
+        font = QFont(family)
+        font.setPointSize(point_size)
+        font.setStyleHint(QFont.StyleHint.Monospace)
+        if QFontInfo(font).fixedPitch():
+            return font
+    # Last resort: the theme's fixed font, forcing the monospace hints.
+    font = QFontDatabase.systemFont(QFontDatabase.SystemFont.FixedFont)
+    font.setStyleHint(QFont.StyleHint.Monospace, QFont.StyleStrategy.PreferMatch)
+    font.setFixedPitch(True)
+    if font.pointSize() <= 0:
+        font.setPointSize(point_size)
+    return font
+
 
 # The web page's icon (same brand mark), at every PNG size it ships.
 ICON_FILES = (
@@ -163,7 +200,7 @@ class SongEditor(QMainWindow):
     # ── UI construction ──────────────────────────────────────────────────────
 
     def _build_ui(self) -> None:
-        mono = QFontDatabase.systemFont(QFontDatabase.SystemFont.FixedFont)
+        mono = monospace_font(10)
 
         # Left: the catalog already in the repository.
         self.catalog_list = QListWidget()
