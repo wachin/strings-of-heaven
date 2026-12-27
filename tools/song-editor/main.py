@@ -40,6 +40,7 @@ from PyQt6.QtWidgets import (
     QPushButton,
     QSpinBox,
     QSplitter,
+    QTabWidget,
     QTextEdit,
     QVBoxLayout,
     QWidget,
@@ -193,8 +194,10 @@ class SongEditor(QMainWindow):
             for value, label in self.labels[key].items():
                 combo.addItem(label, value)
 
-        meta_group = QGroupBox("Song info & musical settings")
-        meta = QFormLayout(meta_group)
+        # Tab 1 — the song's metadata and musical settings.
+        meta_tab = QWidget()
+        meta = QFormLayout(meta_tab)
+        meta.setContentsMargins(12, 12, 12, 12)
         meta.addRow("Title *", self.title_edit)
         meta.addRow("Artist *", self.artist_edit)
         meta.addRow("Content type", self.type_combo)
@@ -236,10 +239,17 @@ class SongEditor(QMainWindow):
         editor_split.addWidget(preview_group)
         editor_split.setSizes([520, 480])
 
-        right_split = QSplitter(Qt.Orientation.Vertical)
-        right_split.addWidget(meta_group)
-        right_split.addWidget(editor_split)
-        right_split.setSizes([330, 480])
+        # Tab 2 — the body editor with its live preview.
+        body_tab = QWidget()
+        body_tab_layout = QVBoxLayout(body_tab)
+        body_tab_layout.setContentsMargins(8, 8, 8, 8)
+        body_tab_layout.addWidget(editor_split)
+
+        # Two tabs under the title bar: metadata, and body + preview.
+        self.tabs = QTabWidget()
+        # "&&" so Qt shows a literal "&" instead of a mnemonic underline.
+        self.tabs.addTab(meta_tab, "Song info && musical settings")
+        self.tabs.addTab(body_tab, "Song body && Live preview")
 
         # Bottom — actions and status.
         self.save_button = QPushButton("Save JSON")
@@ -262,7 +272,7 @@ class SongEditor(QMainWindow):
 
         right = QWidget()
         right_layout = QVBoxLayout(right)
-        right_layout.addWidget(right_split, 1)
+        right_layout.addWidget(self.tabs, 1)
         right_layout.addLayout(actions)
         right_layout.addWidget(self.status)
 
@@ -590,7 +600,7 @@ def main() -> int:
         return 1
 
     window = SongEditor(engine, labels)
-    window.show()
+    window.showMaximized()
     return app.exec()
 
 

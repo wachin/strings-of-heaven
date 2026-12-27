@@ -62,6 +62,14 @@ PyQt6 — the system package `python3-pyqt6` or a pip install — even when anot
 `python3` (uv, conda, pyenv…) comes first in the `PATH`, checks Node and the
 npm/esbuild dependency, and shows a dialog if something is missing.
 
+## The window
+
+It opens maximized. Under the title bar the right side has two tabs:
+**Song info & musical settings** (title, artist, key, capo, BPM…) and
+**Song body & Live preview** (the body editor beside the live chord preview).
+The catalog list stays on the left and the target file / Save buttons stay at
+the bottom in both tabs.
+
 ## The workflow
 
 1. **New song** — fill the form (or **Import from Catalogo/\*.txt…** to start from

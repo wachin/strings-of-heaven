@@ -2857,4 +2857,35 @@ El dueño pidió un `.sh` en la raíz para abrir con doble clic el editor
 
 ---
 
+## 74. Editor de acordes: ventana maximizada y dos pestañas (26 dic 2026)
+
+El dueño pidió que el editor abra siempre maximizado y que el panel derecho se
+divida en dos pestañas (faltaba espacio vertical para el cuerpo y la vista
+previa):
+
+- `tools/song-editor/main.py`: `window.showMaximized()` en `main()` (se
+  mantiene `resize(1280, 860)` como tamaño de restauración).
+- `_build_ui`: el `QSplitter` vertical (metadatos arriba / editor abajo) se
+  cambió por un `QTabWidget` en el panel derecho:
+  1. **Song info & musical settings** — el formulario (ya sin `QGroupBox`
+     con ese título: la pestaña hace de encabezado).
+  2. **Song body & Live preview** — el split horizontal `Song body *` |
+     `Live preview` a todo el alto de la pestaña.
+  - El catálogo (izquierda) y la fila de archivo destino + `Save JSON` /
+    `Save & new` + estado (abajo) siguen visibles en ambas pestañas.
+  - Las etiquetas usan `&&` para que Qt muestre el «&» literal (si no,
+    aparece subrayado de atajo).
+- **Verificado** con Qt en `offscreen`: `isMaximized()` True, 2 pestañas
+  `['Song info && musical settings', 'Song body && Live preview']`,
+  `title_edit` dentro de la 1.ª, `body_edit` y `preview` dentro de la 2.ª,
+  botones fuera de las pestañas; capturas de ambas pestañas revisadas.
+  Nota: en este entorno `QT_QPA_PLATFORMTHEME=qt5ct` cuelga el plugin
+  `offscreen`; hubo que vaciarlo (`QT_QPA_PLATFORMTHEME=`) para probar.
+  La app real no cambia (funciona con el tema del escritorio).
+- `tools/song-editor/README.md`: sección "The window" (pestañas y maximizado).
+  El editor no tiene tests automáticos; los del resto (164 jest + 143 vitest)
+  no se tocan.
+
+---
+
 **Estado: LISTO PARA CONTINUAR** ✅
