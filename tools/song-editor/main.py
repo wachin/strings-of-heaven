@@ -22,7 +22,7 @@ from pathlib import Path
 from typing import Any
 
 from PyQt6.QtCore import Qt, QTimer
-from PyQt6.QtGui import QAction, QFont, QFontDatabase, QKeySequence
+from PyQt6.QtGui import QAction, QFont, QFontDatabase, QIcon, QKeySequence
 from PyQt6.QtWidgets import (
     QApplication,
     QComboBox,
@@ -50,6 +50,23 @@ from bridge import REPO_ROOT, EngineBridge, EngineError
 
 CATALOG_DIR = REPO_ROOT / "shared" / "data" / "catalog"
 LEGACY_DIR = REPO_ROOT / "Catalogo"
+
+# The web page's icon (same brand mark), at every PNG size it ships.
+ICON_FILES = (
+    "web/public/favicon-16.png",
+    "web/public/favicon-32.png",
+    "web/public/favicon-48.png",
+    "web/public/apple-touch-icon.png",
+)
+
+
+def app_icon() -> QIcon:
+    icon = QIcon()
+    for rel in ICON_FILES:
+        path = REPO_ROOT / rel
+        if path.exists():
+            icon.addFile(str(path))
+    return icon
 
 DEBOUNCE_MS = 250
 
@@ -129,6 +146,7 @@ class SongEditor(QMainWindow):
         self.dirty = False
 
         self.setWindowTitle("Strings of Heaven — Catalog editor")
+        self.setWindowIcon(app_icon())
         self.resize(1280, 860)
 
         self._build_ui()
@@ -589,6 +607,7 @@ class SongEditor(QMainWindow):
 def main() -> int:
     app = QApplication(sys.argv)
     app.setApplicationName("Strings of Heaven — Catalog editor")
+    app.setWindowIcon(app_icon())
     app.setFont(QFont(app.font().family(), 10))
 
     engine = EngineBridge()

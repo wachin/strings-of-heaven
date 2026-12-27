@@ -64,7 +64,9 @@ npm/esbuild dependency, and shows a dialog if something is missing.
 
 ## The window
 
-It opens maximized. Under the title bar the right side has two tabs:
+It opens maximized. The window (and its dialogs) use the web page's favicon
+(`web/public/favicon-16/32/48.png`, `apple-touch-icon.png`) as their icon.
+Under the title bar the right side has two tabs:
 **Song info & musical settings** (title, artist, key, capo, BPM…) and
 **Song body & Live preview** (the body editor beside the live chord preview).
 The catalog list stays on the left and the target file / Save buttons stay at

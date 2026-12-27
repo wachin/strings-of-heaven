@@ -2888,4 +2888,20 @@ previa):
 
 ---
 
+## 75. Icono de la web en el editor de acordes (26 dic 2026)
+
+El editor no tenía icono de ventana; se le puso el mismo de la página web.
+
+- `tools/song-editor/main.py`: `QIcon` con los PNG del favicon de la web
+  (`web/public/favicon-16.png`, `favicon-32.png`, `favicon-48.png`,
+  `apple-touch-icon.png` 180 px) mediante `app_icon()`; se aplica con
+  `self.setWindowIcon(app_icon())` en `SongEditor` y `app.setWindowIcon(...)`
+  en `main()` (así los diálogos `QMessageBox` también lo llevan).
+- **Verificado** en `offscreen`: la ventana tiene icono con tamaños
+  16/32/48/180 y el `pixmap(32,32)` no es nulo; el de la app, puesto como en
+  `main()`, también (16/32/48/180).
+- `tools/song-editor/README.md`: sección "The window" menciona el icono.
+
+---
+
 **Estado: LISTO PARA CONTINUAR** ✅
