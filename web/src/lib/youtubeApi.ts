@@ -16,8 +16,16 @@ export interface YouTubePlayerOptions {
   };
 }
 
+export interface YouTubeVideoData {
+  video_id?: string;
+  title?: string;
+  author?: string;
+}
+
 export interface YouTubePlayer {
   playVideo?: () => void;
+  /** The loaded video's title and channel, as the player itself knows them. */
+  getVideoData?: () => YouTubeVideoData | undefined;
   destroy: () => void;
 }
 

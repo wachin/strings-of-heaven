@@ -5,6 +5,7 @@ import {
   youtubeWatchUrl,
 } from '@shared/song/youtube';
 import { loadYouTubeApi, type YouTubePlayer } from '../lib/youtubeApi';
+import { fetchYouTubeInfo, type YouTubeInfo } from '../lib/youtubeInfo';
 import { useI18n } from '../i18n';
 
 /**
@@ -15,6 +16,17 @@ import { useI18n } from '../i18n';
  * whose rights holder blocks embedding, for instance — the player is replaced
  * by a clean card: the video can only be watched on YouTube or in its app.
  */
+/** Keeps the first title/author known: oEmbed and the player fill different gaps. */
+function mergeVideoInfo(
+  previous: YouTubeInfo | null,
+  next: Partial<YouTubeInfo>,
+): YouTubeInfo | null {
+  const title = next.title || previous?.title || '';
+  const author = next.author || previous?.author || '';
+  if (!title && !author) return previous;
+  return { title, author };
+}
+
 function YouTubeCard({ id }: { id: string }) {
   const { t, lang } = useI18n();
   const host = useRef<HTMLDivElement>(null);
@@ -23,6 +35,7 @@ function YouTubeCard({ id }: { id: string }) {
   const wantPlay = useRef(false);
   const [failed, setFailed] = useState(false);
   const [playing, setPlaying] = useState(false);
+  const [info, setInfo] = useState<YouTubeInfo | null>(null);
   const [errorCode, setErrorCode] = useState<number | null>(null);
   const [showMessage, setShowMessage] = useState(false);
 
@@ -30,6 +43,7 @@ function YouTubeCard({ id }: { id: string }) {
     let cancelled = false;
     setFailed(false);
     setPlaying(false);
+    setInfo(null);
     setErrorCode(null);
     setShowMessage(false);
     ready.current = false;
@@ -38,6 +52,11 @@ function YouTubeCard({ id }: { id: string }) {
     if (!element) return;
     const target = document.createElement('div');
     element.appendChild(target);
+
+    // The player only knows the title; oEmbed also names the channel.
+    fetchYouTubeInfo(id).then((result) => {
+      if (!cancelled && result) setInfo((current) => mergeVideoInfo(current, result));
+    });
 
     loadYouTubeApi()
       .then((api) => {
@@ -53,6 +72,14 @@ function YouTubeCard({ id }: { id: string }) {
             onReady: () => {
               if (cancelled) return;
               ready.current = true;
+              // The player knows the video's title and channel; the facade
+              // shows them so the reader still sees what the video is.
+              const data = player.current?.getVideoData?.();
+              if (data?.title) {
+                setInfo((current) =>
+                  mergeVideoInfo(current, { title: data.title, author: data.author }),
+                );
+              }
               if (wantPlay.current) {
                 wantPlay.current = false;
                 player.current?.playVideo?.();
@@ -124,6 +151,18 @@ function YouTubeCard({ id }: { id: string }) {
                   <path d="M8 5v14l11-7z" />
                 </svg>
               </span>
+              {info && (
+                <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent px-3 pb-2.5 pt-10 text-left text-white">
+                  <span className="line-clamp-2 text-sm font-semibold leading-snug drop-shadow">
+                    {info.title}
+                  </span>
+                  {info.author && (
+                    <span className="mt-0.5 block truncate text-xs text-white/85">
+                      {info.author}
+                    </span>
+                  )}
+                </span>
+              )}
             </button>
           )}
         </div>

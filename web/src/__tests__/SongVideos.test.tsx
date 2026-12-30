@@ -13,6 +13,11 @@ const mocks = vi.hoisted(() => ({
     onReady?: () => void;
   }[],
   played: [] as string[],
+  info: { title: 'Renuévame', author: 'Marcos Witt' } as { title: string; author: string } | null,
+}));
+
+vi.mock('../lib/youtubeInfo', () => ({
+  fetchYouTubeInfo: async () => mocks.info,
 }));
 
 vi.mock('../lib/youtubeApi', () => ({
@@ -42,6 +47,10 @@ vi.mock('../lib/youtubeApi', () => ({
       }
       playVideo() {
         mocks.played.push(this.videoId);
+      }
+      getVideoData() {
+        // Like the real embed: the title is there, the channel is not.
+        return { video_id: this.videoId, title: 'Título del reproductor', author: '' };
       }
       destroy() {}
     },
@@ -116,6 +125,31 @@ describe('SongVideos', () => {
     expect(mocks.played).toEqual(['dQw4w9WgXcQ']);
     // The thumbnail is gone and the player is on show.
     expect(screen.queryByRole('button', { name: 'Play video' })).not.toBeInTheDocument();
+  });
+
+  it('shows the video title and channel on the facade from YouTube\'s oEmbed data', async () => {
+    mocks.info = { title: 'Renuévame', author: 'Marcos Witt' };
+    renderVideos(['https://www.youtube.com/watch?v=dQw4w9WgXcQ']);
+    await screen.findByTitle(/YouTube video/);
+
+    expect(await screen.findByText('Renuévame')).toBeInTheDocument();
+    expect(screen.getByText('Marcos Witt')).toBeInTheDocument();
+    // Still behind the play button: the player has not been started.
+    expect(screen.getByRole('button', { name: 'Play video' })).toBeInTheDocument();
+  });
+
+  it('falls back to the player\'s own title when oEmbed does not answer', async () => {
+    mocks.players.length = 0;
+    mocks.info = null;
+    renderVideos(['https://www.youtube.com/watch?v=dQw4w9WgXcQ']);
+    await screen.findByTitle(/YouTube video/);
+
+    act(() => {
+      mocks.players[0].onReady?.();
+    });
+
+    expect(await screen.findByText('Título del reproductor')).toBeInTheDocument();
+    mocks.info = { title: 'Renuévame', author: 'Marcos Witt' };
   });
 
   it('plays at once when the player is already ready', async () => {
