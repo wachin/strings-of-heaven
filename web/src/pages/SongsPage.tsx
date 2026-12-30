@@ -13,7 +13,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import type { SongEntry } from '@shared/types/song';
-import { mergeSongs, type SongWithSource } from '@shared/song/catalog';
+import { mergeSongs, songMatchesQuery, type SongWithSource } from '@shared/song/catalog';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { useI18n } from '../i18n';
 import type { MessageKey } from '../i18n';
@@ -149,9 +149,8 @@ export function SongsPage() {
 
   const all = useMemo(() => mergeSongs(songs, publishedCatalog), [songs, publishedCatalog]);
 
-  const q = query.trim().toLowerCase();
-  const matches = (song: SongEntry) =>
-    !q || song.title.toLowerCase().includes(q) || song.artist.toLowerCase().includes(q);
+  // Case- and accent-insensitive: "renuevame" also finds "Renúevame".
+  const matches = (song: SongEntry) => songMatchesQuery(song, query);
 
   const local = all.filter((entry) => entry.source === 'local' && matches(entry.song));
   const catalog = all.filter((entry) => entry.source === 'catalog' && matches(entry.song));

@@ -1,6 +1,7 @@
 import { useState, useCallback } from 'react';
 import { SongEntry } from '@shared/types';
 import type { SongDraft } from '@shared/types/song';
+import { normalizeSearchText } from '@shared/song/catalog';
 import { config, storage } from '@shared/config';
 
 /**
@@ -129,11 +130,11 @@ export function useSongStorage(): UseSongStorageReturn {
     
     if (!query.trim()) return allSongs;
     
-    const lowercaseQuery = query.toLowerCase();
-    return allSongs.filter(song => 
-      song.title.toLowerCase().includes(lowercaseQuery) ||
-      song.artist.toLowerCase().includes(lowercaseQuery) ||
-      song.body.toLowerCase().includes(lowercaseQuery)
+    const needle = normalizeSearchText(query);
+    return allSongs.filter(song =>
+      normalizeSearchText(song.title).includes(needle) ||
+      normalizeSearchText(song.artist).includes(needle) ||
+      normalizeSearchText(song.body).includes(needle)
     );
   }, []);
 

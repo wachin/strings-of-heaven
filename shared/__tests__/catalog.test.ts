@@ -1,6 +1,6 @@
 import type { SongEntry } from '../types/song';
 import { emptySongEntry } from '../types/song';
-import { findCatalogSong, mergeSongs, sortCatalogSongs } from '../song/catalog';
+import { findCatalogSong, mergeSongs, sortCatalogSongs, normalizeSearchText, songMatchesQuery, } from '../song/catalog';
 
 function song(id: string, title: string, artist = 'Artist'): SongEntry {
   return {
@@ -69,5 +69,25 @@ describe('findCatalogSong', () => {
 
   it('returns undefined for an id that is not published', () => {
     expect(findCatalogSong(catalog, 'nope')).toBeUndefined();
+  });
+});
+
+describe('normalizeSearchText', () => {
+  it('lowercases and removes the accents', () => {
+    expect(normalizeSearchText('Renúevame')).toBe('renuevame');
+    expect(normalizeSearchText('CANCIÓN')).toBe('cancion');
+    expect(normalizeSearchText('A quién iré')).toBe('a quien ire');
+  });
+});
+
+describe('songMatchesQuery', () => {
+  const song = { title: 'Renúevame', artist: 'Marcos Witt' };
+
+  it('matches without accents or capitalisation', () => {
+    expect(songMatchesQuery(song, 'Renuevame')).toBe(true);
+    expect(songMatchesQuery(song, 'renue')).toBe(true);
+    expect(songMatchesQuery(song, 'MARCOS')).toBe(true);
+    expect(songMatchesQuery(song, '  ')).toBe(true);
+    expect(songMatchesQuery(song, 'otra cosa')).toBe(false);
   });
 });

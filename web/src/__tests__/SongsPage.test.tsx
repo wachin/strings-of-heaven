@@ -140,6 +140,25 @@ describe('SongsPage — catalog and local songs', () => {
     expect(screen.getByText('No songs match your search.')).toBeInTheDocument();
   });
 
+  it('finds a song when the user types its title without the accents', async () => {
+    seed([
+      LOCAL,
+      { ...LOCAL, id: 'local-2', title: 'Renúevame', artist: 'Marcos Witt' },
+    ]);
+    renderPage('/songs?q=Renuevame');
+
+    expect(await screen.findByText('Renúevame')).toBeInTheDocument();
+    expect(screen.queryByText('Como el ciervo')).not.toBeInTheDocument();
+    expect(screen.queryByText('A quién iré')).not.toBeInTheDocument();
+  });
+
+  it('ignores the accents of a catalog song title', async () => {
+    renderPage('/songs?q=a quien ire');
+
+    expect(await screen.findByText('A quién iré')).toBeInTheDocument();
+    expect(screen.queryByText('Como el ciervo')).not.toBeInTheDocument();
+  });
+
   it('opens filtered by the artist in ?q=', async () => {
     renderPage('/songs?q=Espinosa');
 

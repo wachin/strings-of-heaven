@@ -3206,4 +3206,26 @@ El dueño pidió que los usuarios con cuenta puedan añadir videos desde la web
 
 ---
 
+## 85. Buscador de canciones sin acentos (29 dic 2026)
+
+El dueño buscó «Renuevame» y no apareció la canción «Renuévame» (Marcos Witt,
+`renuevame-marcos-witt.json`); con «renuévame» sí. El buscador era sensible a
+los acentos.
+
+- `shared/song/catalog.ts`: `normalizeSearchText()` (NFD, quita las marcas
+  combinantes U+0300–U+036F y pasa a minúsculas) y `songMatchesQuery(song,
+  query)` (título o artista, vacío = todo).
+- `web/src/pages/SongsPage.tsx`: el filtro de la lista (catálogo + canciones
+  locales) usa `songMatchesQuery()` en vez de `toLowerCase().includes()`.
+- `web/src/hooks/useSongStorage.ts` (`searchLocalStorage`): normaliza la
+  consulta, el título, el artista y el cuerpo.
+- **Tests**: `shared/__tests__/catalog.test.ts` (+2: normalización y
+  coincidencias); `SongsPage.test` (+2: una canción local «Renúevame» se
+  encuentra con `?q=Renuevame`; la del catálogo «A quién iré» con
+  `?q=a quien ire`). **173 jest + 154 vitest**, tsc, build y CI.
+- Comprobado con el catálogo real: normalizando «Renuévame» → «renuevame».
+- Los cambios de catálogo pendientes del dueño no entran en el commit.
+
+---
+
 **Estado: LISTO PARA CONTINUAR** ✅

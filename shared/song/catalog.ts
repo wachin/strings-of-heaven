@@ -46,3 +46,32 @@ export function mergeSongs(local: SongEntry[], catalog: SongEntry[]): SongWithSo
 export function findCatalogSong(catalog: SongEntry[], id: string): SongEntry | undefined {
   return catalog.find((song) => song.id === id);
 }
+
+// ── Search ───────────────────────────────────────────────────────────────────
+
+/**
+ * Text prepared for searching: lowercase and without accents, so typing
+ * "renuevame" finds "Renúevame" and "cancion" finds "Canción".
+ */
+export function normalizeSearchText(value: string): string {
+  return String(value ?? '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+}
+
+/**
+ * True when the song's title or artist contains the query, ignoring case and
+ * accents. An empty query matches everything.
+ */
+export function songMatchesQuery(
+  song: Pick<SongEntry, 'title' | 'artist'>,
+  query: string,
+): boolean {
+  const q = normalizeSearchText(query.trim());
+  if (!q) return true;
+  return (
+    normalizeSearchText(song.title).includes(q) ||
+    normalizeSearchText(song.artist).includes(q)
+  );
+}
