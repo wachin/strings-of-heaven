@@ -2,10 +2,13 @@ import { Link } from 'react-router-dom';
 import {
   selectAllSuffixes,
   selectChordKey,
+  selectCurrentPositionIndex,
+  selectInstrument,
   selectSelectedChord,
   selectSelectedKey,
   selectSelectedSuffix,
   selectSuffix,
+  setPositionIndex,
 } from '@shared/store';
 import { useAppDispatch, useAppSelector } from '../hooks';
 import { useI18n } from '../i18n';
@@ -29,6 +32,10 @@ export function ChordsPage() {
   const selectedSuffix = useAppSelector(selectSelectedSuffix);
   const suffixes = useAppSelector(selectAllSuffixes);
   const chord = useAppSelector(selectSelectedChord);
+  const instrument = useAppSelector(selectInstrument);
+  const positionIndex = useAppSelector(selectCurrentPositionIndex);
+  const positions = chord?.positions ?? [];
+  const safeIndex = positions.length > 0 ? Math.min(positionIndex, positions.length - 1) : 0;
 
   const cards = [
     { to: '/explore', title: t('chords.cardExploreTitle'), text: t('chords.cardExploreText') },
@@ -53,16 +60,47 @@ export function ChordsPage() {
           selected={selectedSuffix}
           onSelect={(suffix) => dispatch(selectSuffix(suffix))}
         />
-        {chord && <ChordDiagram chordKey={chord.key} suffix={chord.suffix} />}
         {chord && (
-          <div className="text-center">
-            <Link
-              to={`/chord/${encodeURIComponent(chord.key)}/${encodeURIComponent(chord.suffix)}`}
-              className="text-sm font-medium text-indigo-700 hover:underline dark:text-indigo-300"
-            >
-              {t('chords.allPositions', { name: chordName(chord.key, chord.suffix) })}
-            </Link>
-          </div>
+          <>
+            {/* Half size for the fretted instruments: the card does not need a
+                full-width diagram, and the positions below use the same scale. */}
+            <div className={instrument === 'piano' ? undefined : 'mx-auto w-1/2'}>
+              <ChordDiagram
+                chordKey={chord.key}
+                suffix={chord.suffix}
+                positionIndex={safeIndex}
+              />
+            </div>
+            {positions.length > 1 && (
+              <>
+                <p className="text-center text-xs font-medium text-slate-600 dark:text-slate-300">
+                  {t('chords.allPositions', { name: chordName(chord.key, chord.suffix) })}
+                </p>
+                <div className="grid grid-cols-2 gap-3">
+                  {positions.map((_, i) => (
+                    <button
+                      key={i}
+                      type="button"
+                      onClick={() => dispatch(setPositionIndex(i))}
+                      aria-label={t('chord.showVoicing', { n: i + 1 })}
+                      aria-pressed={i === safeIndex}
+                      className={`rounded-xl border p-2 ${
+                        i === safeIndex
+                          ? 'border-indigo-500 dark:border-indigo-400'
+                          : 'border-slate-200 dark:border-slate-800'
+                      }`}
+                    >
+                      <ChordDiagram
+                        chordKey={chord.key}
+                        suffix={chord.suffix}
+                        positionIndex={i}
+                      />
+                    </button>
+                  ))}
+                </div>
+              </>
+            )}
+          </>
         )}
       </div>
 
