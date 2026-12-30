@@ -3486,6 +3486,31 @@ demás.
   406×128; rejilla de 4 posiciones (179×193) y el clic cambia el principal
   («position at fret 3»).
 
+
+---
+
+## 95. Sin diagrama repetido en el explorador de acordes (30 dic 2026)
+
+El dueño: en `/chords` el primer diagrama salía dos veces (principal y rejilla);
+en la referencia de react-chords se ven solo las 4 posiciones.
+
+- `web/src/pages/ChordsPage.tsx`:
+  - Con más de una posición ya no hay diagrama principal: la rejilla de 2
+    columnas ES la lista (Do mayor en guitarra → 4 diagramas únicos). El texto
+    «Todas las posiciones de {nombre}» queda como encabezado.
+  - Las celdas pasaron de `<button>` a `<div>`: en esta página ya no se
+    selecciona posición (`setPositionIndex`/`selectCurrentPositionIndex`
+    fuera); `/chord/…` conserva su diagrama grande y su selección.
+  - Con una sola posición (p. ej. Do 11 en ukelele) se muestra un único
+    diagrama de medio ancho; el piano (una posición) sigue a ancho completo.
+- **Tests**: `ChordsPage.test.tsx` actualizado: Do mayor → 4 diagramas con 4
+  etiquetas distintas, sin botones de posición ni enlace, con `grid-cols-2` y
+  sin `w-1/2`; ukelele Do 11 → un diagrama con `w-1/2`; piano → 1 a ancho
+  completo. **173 jest + 169 vitest**, tsc, build y CI.
+- **Verificado** con Chrome real: guitarra 4 diagramas de 179 px (4 etiquetas
+  distintas), 0 botones de posición y 0 enlaces de posiciones; piano 1 de
+  406 px.
+
 ---
 
 **Estado: LISTO PARA CONTINUAR** ✅
