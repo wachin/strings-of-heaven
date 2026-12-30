@@ -432,25 +432,29 @@ export default function App() {
           </nav>
         </div>
 
-        {/* Phone menu: every section, the account, the language and the theme */}
+        {/* Phone: the theme toggle sits directly under the ≡ button, outside
+            the menu, so it is always there without opening the dropdown. */}
+        <div
+          id="mobile-theme"
+          className={`mx-auto flex justify-end px-2.5 pb-2.5 md:hidden ${containerWidth}`}
+        >
+          <button
+            type="button"
+            onClick={() => dispatch(toggleTheme())}
+            aria-label={themeLabel}
+            title={themeLabel}
+            className={ICON_BUTTON}
+          >
+            {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
+          </button>
+        </div>
+
+        {/* Phone menu: every section, the account and the language */}
         {menuOpen && (
           <div
             id="mobile-menu"
             className="border-t border-slate-200 bg-slate-50 px-4 pb-4 pt-2 md:hidden dark:border-slate-800 dark:bg-slate-950"
           >
-            {/* Theme toggle first, right under the ≡ button. */}
-            <div className="mb-2 flex justify-end">
-              <button
-                type="button"
-                onClick={() => dispatch(toggleTheme())}
-                aria-label={themeLabel}
-                title={themeLabel}
-                className={ICON_BUTTON}
-              >
-                {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
-              </button>
-            </div>
-
             {/* Phone menu: the sections on the left, the music tools in a
                 right-hand column at the top (short labels: the full "Every
                 chord. Three instruments." does not fit on a phone). */}

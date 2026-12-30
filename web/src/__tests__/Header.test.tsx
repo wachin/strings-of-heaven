@@ -131,10 +131,27 @@ describe('Header', () => {
     );
     expect(within(menu).getByRole('link', { name: 'Sign in' })).toBeInTheDocument();
     expect(within(menu).getByRole('button', { name: 'Change language' })).toBeInTheDocument();
-    const theme = within(menu).getByRole('button', { name: 'Switch to dark mode' });
-    // The theme toggle sits right under the ≡ button, before the links.
-    const firstLink = within(menu).getByRole('link', { name: 'Home' });
-    expect(theme.compareDocumentPosition(firstLink) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    // The theme toggle is not in the menu: it lives under the ≡ button.
+    expect(within(menu).queryByRole('button', { name: /Switch to dark mode/ })).toBeNull();
+    const mobileTheme = document.getElementById('mobile-theme') as HTMLElement;
+    expect(mobileTheme).not.toBeNull();
+    expect(menu.contains(mobileTheme)).toBe(false);
+    expect(
+      within(mobileTheme).getByRole('button', { name: 'Switch to dark mode' }),
+    ).toBeInTheDocument();
+  });
+
+  it('changes the theme from the mobile header button too', async () => {
+    const user = userEvent.setup();
+    renderApp();
+    const mobileTheme = document.getElementById('mobile-theme') as HTMLElement;
+    const moon = within(mobileTheme).getByRole('button', { name: 'Switch to dark mode' });
+
+    await user.click(moon);
+
+    expect(
+      within(mobileTheme).getByRole('button', { name: 'Switch to light mode' }),
+    ).toBeInTheDocument();
   });
 
   it('translates the tools menu, its phone column and the footer into Spanish', async () => {
@@ -190,10 +207,11 @@ describe('Header', () => {
     renderApp();
 
     // The store starts in light mode, so the button offers to switch to dark.
-    const moon = screen.getByRole('button', { name: 'Switch to dark mode' });
+    const nav = screen.getByRole('navigation', { name: 'Main' });
+    const moon = within(nav).getByRole('button', { name: 'Switch to dark mode' });
     await user.click(moon);
 
-    expect(screen.getByRole('button', { name: 'Switch to light mode' })).toBeInTheDocument();
+    expect(within(nav).getByRole('button', { name: 'Switch to light mode' })).toBeInTheDocument();
   });
 
   it('searches songs from the header box', async () => {
