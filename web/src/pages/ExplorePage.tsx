@@ -14,6 +14,7 @@ import { useI18n } from '../i18n';
 import type { MessageKey } from '../i18n';
 import { ChordCard } from '../components/ChordCard';
 import { ChordTypeSelector } from '../components/ChordTypeSelector';
+import { InstrumentToggle } from '../components/InstrumentToggle';
 import { NoteSelector } from '../components/NoteSelector';
 
 export function ExplorePage() {
@@ -92,6 +93,9 @@ export function ExplorePage() {
       <h1 className="text-2xl font-bold">{t('explore.title')}</h1>
 
       <div className="space-y-3">
+        <div className="flex justify-center">
+          <InstrumentToggle />
+        </div>
         <NoteSelector selected={effectiveKey} onSelect={selectNote} title={t('explore.rootNote')} />
         <ChordTypeSelector
           suffixes={chords.map((chord) => chord.suffix)}

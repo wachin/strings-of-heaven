@@ -206,6 +206,27 @@ describe('ExplorePage — searching another note', () => {
   });
 });
 
+describe('ExplorePage — instrument tabs', () => {
+  it('switches the chord library between guitar, piano and ukulele', async () => {
+    const user = userEvent.setup();
+    renderExplore();
+
+    expect(screen.getByRole('button', { name: 'Guitar' })).toHaveAttribute('aria-pressed', 'true');
+    expect(countLine()).toContain('for C on Guitar');
+
+    await user.click(screen.getByRole('button', { name: 'Piano' }));
+    expect(screen.getByRole('button', { name: 'Piano' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', { name: 'Guitar' })).toHaveAttribute('aria-pressed', 'false');
+    expect(countLine()).toContain('for C on Piano');
+    expect(screen.getByRole('img', { name: /C Major chord on piano/ })).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Ukulele' }));
+    expect(screen.getByRole('button', { name: 'Ukulele' })).toHaveAttribute('aria-pressed', 'true');
+    expect(countLine()).toContain('for C on Ukulele');
+    expect(screen.getByRole('img', { name: /C Major chord on ukulele/ })).toBeInTheDocument();
+  });
+});
+
 describe('ExplorePage — telling the user the chord is clickable', () => {
   const search = () => screen.getByRole('searchbox', { name: 'Search chords' });
 
