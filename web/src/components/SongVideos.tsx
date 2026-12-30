@@ -1,5 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { youtubeVideoIds, youtubeWatchUrl } from '@shared/song/youtube';
+import {
+  youtubeThumbnailUrl,
+  youtubeVideoIds,
+  youtubeWatchUrl,
+} from '@shared/song/youtube';
 import { loadYouTubeApi, type YouTubePlayer } from '../lib/youtubeApi';
 import { useI18n } from '../i18n';
 
@@ -15,15 +19,21 @@ function YouTubeCard({ id }: { id: string }) {
   const { t, lang } = useI18n();
   const host = useRef<HTMLDivElement>(null);
   const player = useRef<YouTubePlayer | null>(null);
+  const ready = useRef(false);
+  const wantPlay = useRef(false);
   const [failed, setFailed] = useState(false);
+  const [playing, setPlaying] = useState(false);
   const [errorCode, setErrorCode] = useState<number | null>(null);
   const [showMessage, setShowMessage] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
     setFailed(false);
+    setPlaying(false);
     setErrorCode(null);
     setShowMessage(false);
+    ready.current = false;
+    wantPlay.current = false;
     const element = host.current;
     if (!element) return;
     const target = document.createElement('div');
@@ -34,8 +44,21 @@ function YouTubeCard({ id }: { id: string }) {
         if (cancelled) return;
         player.current = new api.Player(target, {
           videoId: id,
+          // The API creates its iframe at a fixed 640×360 unless told otherwise;
+          // 100% makes the player lay itself out at the card's real width.
+          width: '100%',
+          height: '100%',
           playerVars: { rel: 0 },
           events: {
+            onReady: () => {
+              if (cancelled) return;
+              ready.current = true;
+              if (wantPlay.current) {
+                wantPlay.current = false;
+                player.current?.playVideo?.();
+                setPlaying(true);
+              }
+            },
             onError: (event) => {
               if (cancelled) return;
               setErrorCode(typeof event?.data === 'number' ? event.data : null);
@@ -60,6 +83,20 @@ function YouTubeCard({ id }: { id: string }) {
     };
   }, [id]);
 
+  // YouTube's own poster does not always fit a small player (it is cropped on
+  // phones), so until the reader presses play the card shows the video's
+  // thumbnail fitted to the 16:9 frame. Play starts the player that is already
+  // loaded behind it; the iframe is only revealed once it actually plays.
+  function startPlayback() {
+    if (failed) return;
+    wantPlay.current = true;
+    if (ready.current) {
+      wantPlay.current = false;
+      player.current?.playVideo?.();
+      setPlaying(true);
+    }
+  }
+
   return (
     <figure className="min-w-0">
       <div className="overflow-hidden rounded-xl bg-black shadow-lg ring-1 ring-slate-900/10 dark:ring-white/10">
@@ -67,7 +104,27 @@ function YouTubeCard({ id }: { id: string }) {
           {failed ? (
             <BlockedCard id={id} />
           ) : (
-            <div ref={host} className="absolute inset-0 h-full w-full" />
+            <div ref={host} className="song-video-host absolute inset-0 h-full w-full" />
+          )}
+          {!failed && !playing && (
+            <button
+              type="button"
+              onClick={startPlayback}
+              aria-label={t('songVideos.play')}
+              className="absolute inset-0 flex h-full w-full cursor-pointer items-center justify-center"
+            >
+              <img
+                src={youtubeThumbnailUrl(id)}
+                alt=""
+                loading="lazy"
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+              <span className="relative flex h-14 w-14 items-center justify-center rounded-full bg-red-600 text-white shadow-lg transition-transform hover:scale-105">
+                <svg aria-hidden="true" viewBox="0 0 24 24" className="ml-1 h-7 w-7" fill="currentColor">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+              </span>
+            </button>
           )}
         </div>
       </div>

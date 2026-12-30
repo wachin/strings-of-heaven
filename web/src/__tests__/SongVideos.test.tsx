@@ -7,18 +7,41 @@ import { SongVideos } from '../components/SongVideos';
 // A stand-in for https://www.youtube.com/iframe_api: creates the iframe the
 // real API creates and remembers the error callback so a test can fire it.
 const mocks = vi.hoisted(() => ({
-  players: [] as { videoId: string; onError?: (event: { data: number }) => void }[],
+  players: [] as {
+    videoId: string;
+    onError?: (event: { data: number }) => void;
+    onReady?: () => void;
+  }[],
+  played: [] as string[],
 }));
 
 vi.mock('../lib/youtubeApi', () => ({
   loadYouTubeApi: async () => ({
     Player: class {
-      constructor(element: HTMLElement, options: { videoId: string; events?: { onError?: (event: { data: number }) => void } }) {
-        mocks.players.push({ videoId: options.videoId, onError: options.events?.onError });
+      private readonly videoId: string;
+      constructor(
+        element: HTMLElement,
+        options: {
+          videoId: string;
+          events?: {
+            onError?: (event: { data: number }) => void;
+            onReady?: () => void;
+          };
+        },
+      ) {
+        this.videoId = options.videoId;
+        mocks.players.push({
+          videoId: options.videoId,
+          onError: options.events?.onError,
+          onReady: options.events?.onReady,
+        });
         const frame = document.createElement('iframe');
         frame.src = `https://www.youtube.com/embed/${options.videoId}?rel=0`;
         frame.title = 'YouTube video player';
         element.appendChild(frame);
+      }
+      playVideo() {
+        mocks.played.push(this.videoId);
       }
       destroy() {}
     },
@@ -67,6 +90,48 @@ describe('SongVideos', () => {
 
     renderVideos(['aaaaaaaaaaa', 'bbbbbbbbbbb', 'ccccccccccc', 'ddddddddddd']);
     await waitFor(() => expect(screen.getAllByTitle(/YouTube video/)).toHaveLength(3));
+  });
+
+  it('shows the video thumbnail and plays it when the play button is pressed', async () => {
+    mocks.players.length = 0;
+    mocks.played.length = 0;
+    const user = userEvent.setup();
+    renderVideos(['https://www.youtube.com/watch?v=dQw4w9WgXcQ']);
+    await screen.findByTitle(/YouTube video/);
+
+    const play = screen.getByRole('button', { name: 'Play video' });
+    expect(play.querySelector('img')).toHaveAttribute(
+      'src',
+      'https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg',
+    );
+
+    // The player is not ready yet: the press is remembered for its onReady.
+    await user.click(play);
+    expect(mocks.played).toEqual([]);
+
+    act(() => {
+      mocks.players[0].onReady?.();
+    });
+
+    expect(mocks.played).toEqual(['dQw4w9WgXcQ']);
+    // The thumbnail is gone and the player is on show.
+    expect(screen.queryByRole('button', { name: 'Play video' })).not.toBeInTheDocument();
+  });
+
+  it('plays at once when the player is already ready', async () => {
+    mocks.players.length = 0;
+    mocks.played.length = 0;
+    const user = userEvent.setup();
+    renderVideos(['https://www.youtube.com/watch?v=dQw4w9WgXcQ']);
+    await screen.findByTitle(/YouTube video/);
+
+    act(() => {
+      mocks.players[0].onReady?.();
+    });
+    await user.click(screen.getByRole('button', { name: 'Play video' }));
+
+    expect(mocks.played).toEqual(['dQw4w9WgXcQ']);
+    expect(screen.queryByRole('button', { name: 'Play video' })).not.toBeInTheDocument();
   });
 
   it('shows a clean card when YouTube refuses to embed the video', async () => {
@@ -126,6 +191,7 @@ describe('SongVideos', () => {
     await screen.findByTitle(/YouTube video/);
     expect(screen.getByText('Video')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Ver en YouTube/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Reproducir video' })).toBeInTheDocument();
 
     act(() => {
       mocks.players[mocks.players.length - 1].onError?.({ data: 150 });

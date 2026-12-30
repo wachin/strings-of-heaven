@@ -6,6 +6,9 @@
 
 export interface YouTubePlayerOptions {
   videoId: string;
+  /** Size of the iframe the API creates (it defaults to a fixed 640×360). */
+  width?: string | number;
+  height?: string | number;
   playerVars?: Record<string, string | number>;
   events?: {
     onReady?: () => void;
@@ -14,6 +17,7 @@ export interface YouTubePlayerOptions {
 }
 
 export interface YouTubePlayer {
+  playVideo?: () => void;
   destroy: () => void;
 }
 

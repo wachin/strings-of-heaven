@@ -57,6 +57,11 @@ export function youtubeEmbedUrl(id: string): string {
   return `https://www.youtube.com/embed/${id}?rel=0`;
 }
 
+/** The video's preview image (YouTube's own thumbnail, always available). */
+export function youtubeThumbnailUrl(id: string): string {
+  return `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+}
+
 /** The watch URL: opens the YouTube app on phones. */
 export function youtubeWatchUrl(id: string): string {
   return `https://www.youtube.com/watch?v=${id}`;

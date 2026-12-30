@@ -438,3 +438,14 @@
     align-self: center;
   }
 }
+
+/* YouTube's IFrame API creates its <iframe> at a fixed 640×360 and leaves it
+   unstyled, so inside a narrower card (a phone) only the top-left part of the
+   player showed. The host is the 16:9 box; make the frame fill it. */
+.song-video-host > iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
