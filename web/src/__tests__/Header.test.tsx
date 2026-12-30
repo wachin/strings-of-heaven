@@ -136,12 +136,15 @@ describe('Header', () => {
     const mobileTheme = document.getElementById('mobile-theme') as HTMLElement;
     expect(mobileTheme).not.toBeNull();
     expect(menu.contains(mobileTheme)).toBe(false);
+    // It floats in the content's top padding, outside the header row.
+    expect(mobileTheme.closest('header')).toBeNull();
+    expect(mobileTheme.closest('main')).not.toBeNull();
     expect(
       within(mobileTheme).getByRole('button', { name: 'Switch to dark mode' }),
     ).toBeInTheDocument();
   });
 
-  it('changes the theme from the mobile header button too', async () => {
+  it('changes the theme from the mobile button under the ≡ too', async () => {
     const user = userEvent.setup();
     renderApp();
     const mobileTheme = document.getElementById('mobile-theme') as HTMLElement;

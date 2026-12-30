@@ -432,23 +432,6 @@ export default function App() {
           </nav>
         </div>
 
-        {/* Phone: the theme toggle sits directly under the ≡ button, outside
-            the menu, so it is always there without opening the dropdown. */}
-        <div
-          id="mobile-theme"
-          className={`mx-auto flex justify-end px-2.5 pb-2.5 md:hidden ${containerWidth}`}
-        >
-          <button
-            type="button"
-            onClick={() => dispatch(toggleTheme())}
-            aria-label={themeLabel}
-            title={themeLabel}
-            className={ICON_BUTTON}
-          >
-            {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
-          </button>
-        </div>
-
         {/* Phone menu: every section, the account and the language */}
         {menuOpen && (
           <div
@@ -513,7 +496,20 @@ export default function App() {
         )}
       </header>
 
-      <main className={`mx-auto w-full flex-1 px-4 py-6 ${containerWidth}`}>
+      <main className={`relative mx-auto w-full flex-1 px-4 pb-6 pt-8 md:pt-6 ${containerWidth}`}>
+        {/* Phone: the theme toggle sits right under the ≡ button, inside the
+            content's top padding — no extra header row and no overlap. */}
+        <div id="mobile-theme" className="absolute right-2.5 top-0 z-[5] md:hidden">
+          <button
+            type="button"
+            onClick={() => dispatch(toggleTheme())}
+            aria-label={themeLabel}
+            title={themeLabel}
+            className={ICON_BUTTON}
+          >
+            {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
+          </button>
+        </div>
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/chords" element={<ChordsPage />} />
