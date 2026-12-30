@@ -48,6 +48,8 @@ describe('Privacy notice', () => {
 
     const notice = screen.getByRole('region', { name: 'Cookie and local storage notice' });
     expect(notice).toHaveTextContent(/no tracking cookies or analytics/i);
+    // Same heading as MDHoriZon's panel: the box, title and thick rule are shared.
+    expect(screen.getByRole('heading', { level: 2, name: 'Privacy and cookies' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'More information' })).toHaveAttribute('href', '/privacy');
     expect(screen.getByRole('button', { name: 'Got it' })).toBeInTheDocument();
   });
@@ -70,6 +72,7 @@ describe('Privacy notice', () => {
     renderAppInLanguage('es');
 
     expect(screen.getByRole('region', { name: 'Aviso de cookies y almacenamiento local' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'Privacidad y cookies' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Entendido' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Más información' })).toHaveAttribute('href', '/privacy');
   });
