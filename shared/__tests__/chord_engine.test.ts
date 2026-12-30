@@ -67,6 +67,17 @@ describe('getChordPositions', () => {
     expect(positions[0].frets).toEqual([0, 0, 0, 3]);
   });
 
+  it('gives every piano note its MIDI number, flat names included', () => {
+    for (const key of ALL_KEYS) {
+      for (const chord of getChordsForKey(key, 'piano')) {
+        const position = chord.positions[0];
+        expect(position.midi).toHaveLength((position.frets as string[]).length);
+      }
+    }
+    expect(getChordPositions('C', 'm', 'piano')[0].midi).toEqual([60, 63, 67]);
+    expect(getChordPositions('C', '11', 'piano')[0].midi).toEqual([60, 64, 67, 70, 62, 65]);
+  });
+
   it('supports multiple voicings for the same guitar chord', () => {
     const positions = getChordPositions('C', 'major', 'guitar');
     const uniqueFrets = new Set(positions.map((p) => (p.frets as number[]).join(',')));

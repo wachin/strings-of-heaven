@@ -85,11 +85,15 @@ function normalizeSuffix(suffix) {
 // ---------------------------------------------------------------------------
 
 const MIDI_NUMBERS = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+// chords-db's own tools.js only knows sharp names; its piano files use flats
+// (Bb, Eb, Ab, Db, Gb), which made notes2midi drop those notes.
+const FLAT_NAMES = { Db: 'C#', Eb: 'D#', Gb: 'F#', Ab: 'G#', Bb: 'A#', Cb: 'B', Fb: 'E' };
 
 function midiNote(name) {
   const last = name.slice(-1);
   const hasOctave = !Number.isNaN(parseInt(last, 10));
-  const noteName = (hasOctave ? name.slice(0, -1) : name).replace('sharp', '#');
+  const rawName = (hasOctave ? name.slice(0, -1) : name).replace('sharp', '#');
+  const noteName = FLAT_NAMES[rawName] ?? rawName;
   const octave = hasOctave ? parseInt(last, 10) : 4;
   const index = MIDI_NUMBERS.indexOf(noteName);
   return index < 0 ? -1 : (octave + 1) * 12 + index;
@@ -132,6 +136,8 @@ function processSourcePosition(position, tuning) {
     baseFret,
     barres,
     midi: midiForFrets(rawFrets, tuning),
+    // tools.js mutates the source position with Object.assign, so capo stays.
+    ...(position.capo !== undefined ? { capo: position.capo } : {}),
   };
 }
 
@@ -268,7 +274,8 @@ function processPianoChords(raw) {
         positions: [{
           frets: position.frets, // note names like ["C", "E", "G"]
           fingers: position.fingers,
-          midi: position.midi
+          // Recompute it: the lib's midi dropped flat-named notes (Bb, Eb…).
+          midi: position.frets.map(midiNote).filter((note) => note > 0)
         }]
       });
     }
