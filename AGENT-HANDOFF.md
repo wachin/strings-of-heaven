@@ -3590,6 +3590,45 @@ El dueño: en `/chords` Sol mayor mostraba dos veces el mismo diagrama abierto
 - **Verificado** con Chrome real: `/chords` Sol mayor → 4 diagramas
   (320003, 355433, xx5787, 7109787); `/chord/G/major` → 4 botones de posición.
 
+
+---
+
+## 99. Auditoría del fuente chords-db y arreglo del midi de piano (30 dic 2026)
+
+El dueño: revisar minuciosamente `8vo/chords-db/` para constatar que todo
+esté bien.
+
+- **Checkout**: `8vo/chords-db` limpio, `HEAD df06fa7b` = `HEAD` remoto de
+  `tombatossals/chords-db` (v0.6.0); 1.915 archivos fuente (835 guitarra,
+  552 ukelele, 528 piano), todos parsean (0 fallos) y sin desajustes de
+  `key` con la carpeta; 828/552/528 acordes tras normalizar nombres.
+- **Duplicados**: único caso en todo el fuente: `G/major` (dos `320003` con
+  dedos `210003`/`320004`), ya corregido (§98). Ni por diagrama ni por
+  trastes absolutos hay más; tampoco en ukelele ni piano. Los tests del
+  fuente no comprueban posiciones repetidas (por eso pasó desapercibido).
+- **lib vs src**: coinciden en 824/828 acordes de guitarra, 552/552 de
+  ukelele y 528/528 de piano; las únicas diferencias son los 7 pares de
+  acordes con bajo bemol/sostenido (`A/G#`…), que el `lib` tiene en bemol y
+  el importador resuelve con las posiciones de `src` (como react-chords).
+  Nuestros JSON coinciden con el resultado esperado de `src`+`lib`+dedupe
+  («0 diferencias» tras normalizar); incluyen los 7 acordes con sostenido y
+  conservan `capo` cuando la fuente lo trae.
+- **Defecto del fuente**: `tools.js` `midiNote` solo entiende sostenidos, así
+  que 84 acordes de piano con bemoles (Bb, Eb, Ab, Db, Gb) tenían `midi`
+  incompleto (Cm: C,Eb,G → [60,67], faltaba 63). No afectaba a la web
+  (los diagramas y la página de notas usan los nombres de nota, no `midi`),
+  pero el dato era incorrecto. Arreglado en `scripts/process_chords.js`
+  (`FLAT_NAMES` + recalcular `midi` en `processPianoChords`) y regenerado:
+  `shared/data/piano_chords.json` con los 84 `midi` completos (C11 →
+  [60,64,67,70,62,65]). También `processSourcePosition` conserva `capo`
+  (como el `Object.assign` de `tools.js`); no cambia ningún dato actual
+  porque los archivos de `src` con bajo sostenido no lo traen.
+- **No se tocó** el checkout de terceros; el fallo de `midiNote` se puede
+  reportar a chords-db.
+- **Tests**: `chord_engine.test.ts` +1 (todos los acordes de piano con
+  `midi.length === frets.length`; Cm y C11 exactos). **176 jest + 172
+  vitest**, tsc, build y CI.
+
 ---
 
 **Estado: LISTO PARA CONTINUAR** ✅
