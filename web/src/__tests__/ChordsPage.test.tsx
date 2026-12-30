@@ -83,7 +83,7 @@ describe('ChordsPage', () => {
     expect(container.querySelector('.grid-cols-2')).toBeNull();
   });
 
-  it('keeps piano at its original size and shows no position grid', () => {
+  it('shows every inversion of a piano chord on full-width keyboards', () => {
     const store = createAppStore();
     store.dispatch(switchInstrument('piano'));
     const { container } = render(
@@ -94,8 +94,32 @@ describe('ChordsPage', () => {
       </Provider>,
     );
 
-    expect(screen.getAllByRole('img', { name: /C Major chord on piano/ })).toHaveLength(1);
-    expect(screen.queryByRole('button', { name: /Show voicing/ })).toBeNull();
+    expect(screen.getByText('All inversions of C Major')).toBeInTheDocument();
+    const diagrams = screen.getAllByRole('img', { name: /chord on piano/ });
+    expect(diagrams).toHaveLength(3);
+    expect(diagrams[0]).toHaveAccessibleName(/press C, E, G/);
+    expect(diagrams[1]).toHaveAccessibleName(/press E, G, C/);
+    expect(diagrams[2]).toHaveAccessibleName(/press G, C, E/);
+    expect(screen.getByText('Root')).toBeInTheDocument();
+    expect(screen.getByText('Inversion #1')).toBeInTheDocument();
+    expect(screen.getByText('Inversion #2')).toBeInTheDocument();
+    // Full width, not inside the half-size guitar/ukulele wrapper.
     expect(container.querySelector('.w-1\\/2')).toBeNull();
+  });
+
+  it('shows all seven inversions of a seventh-note piano chord', () => {
+    const store = createAppStore();
+    store.dispatch(switchInstrument('piano'));
+    store.dispatch(setSuffix('13'));
+    render(
+      <Provider store={store}>
+        <MemoryRouter>
+          <ChordsPage />
+        </MemoryRouter>
+      </Provider>,
+    );
+
+    expect(screen.getAllByRole('img', { name: /chord on piano/ })).toHaveLength(7);
+    expect(screen.getByText('Inversion #6')).toBeInTheDocument();
   });
 });

@@ -293,6 +293,7 @@ export const en = {
   'chords.subtitle':
     'Look up chord diagrams for guitar, piano, and ukulele, explore scales, and learn the theory behind them — all offline, all open source.',
   'chords.allPositions': 'All positions of {name}',
+  'chords.allInversions': 'All inversions of {name}',
   'chords.cardExploreTitle': 'Explore chords',
   'chords.cardExploreText': 'Browse the full chord library.',
   'chords.cardScalesTitle': 'Scales',
@@ -731,6 +732,7 @@ export const es: Record<MessageKey, string> = {
   'chords.subtitle':
     'Consulta los diagramas de acordes para guitarra, piano y ukelele, explora escalas y aprende la teoría detrás de ellos — todo sin conexión y con código abierto.',
   'chords.allPositions': 'Todas las posiciones de {name}',
+  'chords.allInversions': 'Todas las inversiones de {name}',
   'chords.cardExploreTitle': 'Explorar acordes',
   'chords.cardExploreText': 'Recorre la biblioteca completa de acordes.',
   'chords.cardScalesTitle': 'Escalas',
@@ -846,7 +848,7 @@ export const es: Record<MessageKey, string> = {
   'panel.instrument': 'Instrumento',
   'panel.loading': 'Cargando diagramas…',
   'panel.noChords': 'No se encontraron acordes en esta canción.',
-  'voicing.root': 'Root',
+  'voicing.root': 'Raíz',
   'voicing.inversion': 'Inversión #{n}',
   'voicing.position': '{n} de {total}',
   'voicing.previousInversion': 'Inversión anterior',
