@@ -3741,6 +3741,31 @@ en su captura.
   `#mobile-menu` y antes de él; al abrir el menú sigue fuera. En escritorio la
   cabecera mide 55 px y la fila móvil está oculta.
 
+
+---
+
+## 105. El selector de tema flota bajo el ≡ sin fila extra (30 dic 2026)
+
+El dueño: no quería una segunda fila; el icono debía verse como en su captura
+(sin espacio desperdiciado), y si no se podía, dejar lo anterior.
+
+- `web/src/App.tsx`: fuera la segunda fila de la cabecera (`#mobile-theme`
+  ya no está en `<header>`); ahora el botón de tema es un contenedor absoluto
+  (`right-2.5 top-0 z-[5] md:hidden`) al principio de `<main>`, dentro de su
+  padding superior (`pt-8 md:pt-6`): queda justo debajo del ≡, a la derecha,
+  sin añadir fila (la cabecera móvil vuelve a 55 px) y sin tapar contenido (el
+  contenido empieza en y=87, donde termina el botón). Se va con el scroll;
+  con el menú abierto queda debajo del panel. En escritorio, sin cambios (el
+  botón móvil está oculto y `pt-6` es el de antes).
+- **Tests**: `Header.test.tsx` sigue comprobando que el botón no está en el
+  menú, que está fuera de `<header>` y dentro de `<main>`, y que cambia el
+  tema; el test de escritorio se limita al nav «Main». **176 jest + 178
+  vitest**, tsc, build y CI.
+- **Verificado** con Chrome real (390×800): cabecera 55 px (antes 97); botón de
+  tema en x 348–380, y 55–87 (el ≡ termina en y 44); el H1 de cada página
+  empieza en y=87 (sin solaparse); con el menú abierto el botón queda debajo
+  del panel; al hacer scroll desaparece con el contenido.
+
 ---
 
 **Estado: LISTO PARA CONTINUAR** ✅
