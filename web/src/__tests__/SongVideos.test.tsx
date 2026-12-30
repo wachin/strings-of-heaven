@@ -1,7 +1,28 @@
-import { describe, expect, it } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
+import { act, render, screen, waitFor } from '@testing-library/react';
 import { I18nProvider } from '../i18n';
 import { SongVideos } from '../components/SongVideos';
+
+// A stand-in for https://www.youtube.com/iframe_api: creates the iframe the
+// real API creates and remembers the error callback so a test can fire it.
+const mocks = vi.hoisted(() => ({
+  players: [] as { videoId: string; onError?: () => void }[],
+}));
+
+vi.mock('../lib/youtubeApi', () => ({
+  loadYouTubeApi: async () => ({
+    Player: class {
+      constructor(element: HTMLElement, options: { videoId: string; events?: { onError?: () => void } }) {
+        mocks.players.push({ videoId: options.videoId, onError: options.events?.onError });
+        const frame = document.createElement('iframe');
+        frame.src = `https://www.youtube.com/embed/${options.videoId}?rel=0`;
+        frame.title = 'YouTube video player';
+        element.appendChild(frame);
+      }
+      destroy() {}
+    },
+  }),
+}));
 
 function renderVideos(videos: string[]) {
   return render(
@@ -20,22 +41,16 @@ describe('SongVideos', () => {
     expect(bad.container).toBeEmptyDOMElement();
   });
 
-  it('embeds one player per video, in order, with the watch link', () => {
+  it('embeds one player per video, in order, with the watch link', async () => {
     renderVideos([
       'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
       'https://youtu.be/9bZkp7q19f0',
     ]);
 
-    const frames = screen.getAllByTitle(/YouTube video/);
+    const frames = await screen.findAllByTitle(/YouTube video/);
     expect(frames).toHaveLength(2);
-    expect(frames[0]).toHaveAttribute(
-      'src',
-      'https://www.youtube.com/embed/dQw4w9WgXcQ?rel=0',
-    );
-    expect(frames[1]).toHaveAttribute(
-      'src',
-      'https://www.youtube.com/embed/9bZkp7q19f0?rel=0',
-    );
+    expect(frames[0]).toHaveAttribute('src', 'https://www.youtube.com/embed/dQw4w9WgXcQ?rel=0');
+    expect(frames[1]).toHaveAttribute('src', 'https://www.youtube.com/embed/9bZkp7q19f0?rel=0');
 
     const links = screen.getAllByRole('link', { name: /Watch on YouTube/ });
     expect(links[0]).toHaveAttribute('href', 'https://www.youtube.com/watch?v=dQw4w9WgXcQ');
@@ -43,27 +58,54 @@ describe('SongVideos', () => {
     expect(screen.getByText('Videos')).toBeInTheDocument();
   });
 
-  it('uses the singular heading for one video and caps at three', () => {
+  it('uses the singular heading for one video and caps at three', async () => {
     const { unmount } = renderVideos(['https://www.youtube.com/shorts/aaaaaaaaaaa']);
     expect(screen.getByText('Video')).toBeInTheDocument();
-    expect(screen.getAllByTitle(/YouTube video/)).toHaveLength(1);
+    await waitFor(() => expect(screen.getAllByTitle(/YouTube video/)).toHaveLength(1));
     unmount();
 
-    renderVideos([
-      'aaaaaaaaaaa',
-      'bbbbbbbbbbb',
-      'ccccccccccc',
-      'ddddddddddd',
-    ]);
-    expect(screen.getAllByTitle(/YouTube video/)).toHaveLength(3);
+    renderVideos(['aaaaaaaaaaa', 'bbbbbbbbbbb', 'ccccccccccc', 'ddddddddddd']);
+    await waitFor(() => expect(screen.getAllByTitle(/YouTube video/)).toHaveLength(3));
   });
 
-  it('speaks Spanish in the Spanish UI', () => {
+  it('shows a clean card when YouTube refuses to embed the video', async () => {
+    mocks.players.length = 0;
+    renderVideos(['https://www.youtube.com/watch?v=dQw4w9WgXcQ']);
+    await screen.findByTitle(/YouTube video/);
+
+    // The player reports an error (e.g. code 150 — the owner blocked embedding).
+    act(() => {
+      mocks.players[0].onError?.();
+    });
+
+    expect(
+      await screen.findByText('This video can only be played on YouTube or in the app'),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText('Its owner does not allow it to be shown on other websites.'),
+    ).toBeInTheDocument();
+    // The player (and its iframe) is gone; the card's button opens YouTube.
+    expect(screen.queryByTitle(/YouTube video/)).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Watch on YouTube/ })).toHaveAttribute(
+      'href',
+      'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+    );
+  });
+
+  it('speaks Spanish in the Spanish UI, including the fallback card', async () => {
     localStorage.setItem('soh.language', 'es');
     renderVideos(['https://www.youtube.com/watch?v=dQw4w9WgXcQ']);
+    await screen.findByTitle(/YouTube video/);
     expect(screen.getByText('Video')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Ver en YouTube/ })).toBeInTheDocument();
-    expect(screen.getByTitle('Reproductor de YouTube 1')).toBeInTheDocument();
+
+    act(() => {
+      mocks.players[mocks.players.length - 1].onError?.();
+    });
+    expect(
+      await screen.findByText('Este video solo se puede reproducir en YouTube o en la app'),
+    ).toBeInTheDocument();
+    expect(screen.getByText('Su dueño no permite mostrarlo en otras páginas web.')).toBeInTheDocument();
     localStorage.removeItem('soh.language');
   });
 });

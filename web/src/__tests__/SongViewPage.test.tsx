@@ -43,6 +43,25 @@ const mocks = vi.hoisted(() => {
 
 vi.mock('../data/catalogSongs', () => ({ CATALOG_SONGS: mocks.catalog }));
 
+// The YouTube IFrame API creates the player iframes; this stand-in does the
+// same without contacting youtube.com.
+const youtubeMock = vi.hoisted(() => ({ players: [] as { videoId: string }[] }));
+vi.mock('../lib/youtubeApi', () => ({
+  loadYouTubeApi: async () => ({
+    Player: class {
+      constructor(element: HTMLElement, options: { videoId: string }) {
+        youtubeMock.players.push({ videoId: options.videoId });
+        const frame = document.createElement('iframe');
+        frame.src = `https://www.youtube.com/embed/${options.videoId}?rel=0`;
+        frame.title = 'YouTube video player';
+        element.appendChild(frame);
+      }
+      destroy() {}
+    },
+  }),
+}));
+
+
 vi.mock('../supabase/moderation', () => ({
   fetchApprovedSubmissions: async () => [],
   fetchMyRole: async () => 'contributor',
@@ -181,7 +200,7 @@ describe('SongViewPage — songs from the published catalog', () => {
     renderAt(`/song/${catalogId}`);
 
     await screen.findByRole('heading', { name: 'A quién iré' });
-    const frames = screen.getAllByTitle(/YouTube video/);
+    const frames = await screen.findAllByTitle(/YouTube video/);
     expect(frames).toHaveLength(2);
     expect(frames[0]).toHaveAttribute('src', 'https://www.youtube.com/embed/dQw4w9WgXcQ?rel=0');
     expect(screen.getAllByRole('link', { name: /Watch on YouTube/ })[0]).toHaveAttribute(

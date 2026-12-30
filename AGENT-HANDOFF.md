@@ -3228,4 +3228,34 @@ los acentos.
 
 ---
 
+## 86. Fallback para videos de YouTube no incrustables (29 dic 2026)
+
+El dueño añadió un video (`Lf2T6NmvqsM`) que YouTube no deja incrustar: el
+reproductor mostraba «Este video no está disponible — LatinAutor - UMPG…».
+Pidió un fallback bonito con la API de YouTube que diga que solo se puede ver
+en YouTube o en la app.
+
+- `web/src/lib/youtubeApi.ts` (nuevo): carga una vez
+  `https://www.youtube.com/iframe_api` (`loadYouTubeApi()`, promesa
+  compartida, reintento si falla) y tipos `YouTubeApi` / `YouTubePlayer`.
+- `web/src/components/SongVideos.tsx`: cada tarjeta crea el reproductor con
+  `new YT.Player(...)` sobre un hijo imperativo (React no es dueño) y escucha
+  `events.onError`; con error (o si la API no carga) sustituye el iframe por
+  **`BlockedCard`**: tarjeta 16:9 oscura (degradado slate→negro), logo de
+  YouTube dibujado en SVG, título «Este video solo se puede reproducir en
+  YouTube o en la app», texto «Su dueño no permite mostrarlo en otras páginas
+  web.» y botón **▶ Ver en YouTube** (`target=_blank`). En ese estado se oculta
+  el enlace de la leyenda (el botón lo reemplaza).
+- i18n: `songVideos.blockedTitle` y `songVideos.blockedText` (EN/ES).
+- **Tests**: `SongVideos.test` con un mock de `../lib/youtubeApi` (crea el
+  iframe y expone `onError`): iframes/enlaces como antes, tope 3, singular,
+  **tarjeta de fallback al disparar onError** (desaparece el iframe, queda el
+  enlace a YouTube) y versión española. `SongViewPage.test` usa el mismo mock y
+  espera `findAllByTitle`. **173 jest + 155 vitest**, tsc, build y CI.
+- **Verificado** en Chrome local con una entrada temporal de ese video:
+  `apiLoaded: true`, 0 iframes, aparece el título español y el enlace; captura
+  revisada. La entrada temporal y el dev server se limpiaron.
+
+---
+
 **Estado: LISTO PARA CONTINUAR** ✅
