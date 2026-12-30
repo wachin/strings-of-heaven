@@ -22,6 +22,7 @@ import { AuthMenu } from './components/AuthMenu';
 import { SocialLinks } from './components/SocialLinks';
 import { PrivacyNotice } from './components/PrivacyNotice';
 import { SongControls } from './components/SongControls';
+import { scrollToTop } from './lib/scrollToTop';
 
 const NAV = [
   { to: '/', key: 'nav.home' },
@@ -214,6 +215,14 @@ export default function App() {
   useEffect(() => {
     setMenuOpen(false);
   }, [location.pathname, location.search]);
+
+  // Every page starts at the top. Without this, opening /privacy from the
+  // cookie notice while scrolled down (very common on a phone) left the
+  // visitor at the bottom of the privacy page. Only the pathname is used, so
+  // typing in the song search (which changes ?q=) does not jump the list.
+  useEffect(() => {
+    scrollToTop();
+  }, [location.pathname]);
 
   function handleSearch(event: React.FormEvent) {
     event.preventDefault();

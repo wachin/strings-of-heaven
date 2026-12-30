@@ -77,6 +77,20 @@ describe('Privacy notice', () => {
     expect(screen.getByRole('link', { name: 'Más información' })).toHaveAttribute('href', '/privacy');
   });
 
+  it('starts the privacy page at the top when opened from the notice', async () => {
+    const user = userEvent.setup();
+    const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+    renderApp();
+
+    await user.click(screen.getByRole('link', { name: 'More information' }));
+
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Privacy and cookies' }),
+    ).toBeInTheDocument();
+    expect(scrollTo).toHaveBeenCalled();
+    scrollTo.mockRestore();
+  });
+
   it('does not cover the privacy page itself', () => {
     renderApp('/privacy');
 

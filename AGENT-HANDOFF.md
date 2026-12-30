@@ -3342,4 +3342,25 @@ mientras hace auto-scroll.
 
 ---
 
+## 90. Las páginas empiezan arriba: la privacidad desde el aviso (29 dic 2026)
+
+El dueño: en el celular, al pulsar «Más información» en el aviso de cookies,
+«Privacidad y cookies» aparecía en la parte de abajo (había que subir para
+leerla). Causa: la SPA conservaba la posición de scroll al cambiar de ruta.
+
+- `web/src/lib/scrollToTop.ts` (nuevo): `scrollToTop()` — `window.scrollTo({
+  top: 0, left: 0, behavior: 'instant' })`, con respaldo `scrollTo(0, 0)` si el
+  navegador no acepta las opciones.
+- `web/src/App.tsx`: efecto `useEffect(() => scrollToTop(), [location.pathname])`
+  — toda página nueva empieza arriba (privacidad, canción, ajustes…). Solo
+  `pathname`: cambiar `?q=` en el buscador de canciones no salta la lista.
+- `web/src/pages/TutorialPage.tsx`: usa `scrollToTop()` en lugar del
+  `window.scrollTo(0, 0)` propio.
+- `web/src/test/setup.ts`: `window.scrollTo` silenciado (jsdom no implementa el
+  scroll; si no, cada navegación de los tests escupía «Not implemented»).
+- **Tests**: `Privacy.test` (+1: al pulsar «More information» se abre la página
+  y se llama a `window.scrollTo`). **173 jest + 157 vitest**, tsc, build y CI.
+
+---
+
 **Estado: LISTO PARA CONTINUAR** ✅

@@ -1,6 +1,7 @@
 import { useEffect, useMemo } from 'react';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { useI18n } from '../i18n';
+import { scrollToTop } from '../lib/scrollToTop';
 import tutorialEs from '../tutorial/tutorial.es.html?raw';
 import tutorialEn from '../tutorial/tutorial.en.html?raw';
 
@@ -16,7 +17,7 @@ export function TutorialPage() {
 
   // The footer link sits at the bottom of every page.
   useEffect(() => {
-    window.scrollTo(0, 0);
+    scrollToTop();
   }, []);
 
   const html = useMemo(() => {
