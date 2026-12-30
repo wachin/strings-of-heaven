@@ -131,7 +131,10 @@ describe('Header', () => {
     );
     expect(within(menu).getByRole('link', { name: 'Sign in' })).toBeInTheDocument();
     expect(within(menu).getByRole('button', { name: 'Change language' })).toBeInTheDocument();
-    expect(within(menu).getByRole('button', { name: 'Switch to dark mode' })).toBeInTheDocument();
+    const theme = within(menu).getByRole('button', { name: 'Switch to dark mode' });
+    // The theme toggle sits right under the ≡ button, before the links.
+    const firstLink = within(menu).getByRole('link', { name: 'Home' });
+    expect(theme.compareDocumentPosition(firstLink) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
   it('translates the tools menu, its phone column and the footer into Spanish', async () => {

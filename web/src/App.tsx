@@ -438,6 +438,19 @@ export default function App() {
             id="mobile-menu"
             className="border-t border-slate-200 bg-slate-50 px-4 pb-4 pt-2 md:hidden dark:border-slate-800 dark:bg-slate-950"
           >
+            {/* Theme toggle first, right under the ≡ button. */}
+            <div className="mb-2 flex justify-end">
+              <button
+                type="button"
+                onClick={() => dispatch(toggleTheme())}
+                aria-label={themeLabel}
+                title={themeLabel}
+                className={ICON_BUTTON}
+              >
+                {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
+              </button>
+            </div>
+
             {/* Phone menu: the sections on the left, the music tools in a
                 right-hand column at the top (short labels: the full "Every
                 chord. Three instruments." does not fit on a phone). */}
@@ -490,15 +503,6 @@ export default function App() {
                 className="rounded-md border border-slate-300 px-2.5 py-1.5 text-sm font-medium hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800"
               >
                 {lang === 'es' ? 'ES' : 'EN'}
-              </button>
-              <button
-                type="button"
-                onClick={() => dispatch(toggleTheme())}
-                aria-label={themeLabel}
-                title={themeLabel}
-                className={ICON_BUTTON}
-              >
-                {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
               </button>
             </div>
           </div>
