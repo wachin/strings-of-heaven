@@ -3555,6 +3555,41 @@ variantes.
 - **Verificado** con Chrome real: Do mayor → 3 teclados de 388 px con sus
   etiquetas; Do 13 → 7 inversiones.
 
+
+---
+
+## 98. Diagramas repetidos: Sol mayor y dedupe en el motor (30 dic 2026)
+
+El dueño: en `/chords` Sol mayor mostraba dos veces el mismo diagrama abierto
+(320003) y pedía investigar si había más casos.
+
+- **Causa**: `shared/data/guitar_chords.json` (chords-db) lista la posición
+  abierta de Sol mayor dos veces con distinta digitación de dedos
+  (`[2,1,0,0,0,3]` y `[3,2,0,0,0,4]`). El script comparaba la posición completa
+  (incluidos los dedos) y las conservaba; el diagrama se dibuja sin los dedos,
+  así que se veía igual.
+- **Arreglo**:
+  - `shared/engine/chord_engine.ts`: `setChordDatabases` normaliza cada base
+    con `uniquePositions`: la clave es `frets` + `baseFret` + `barres` (los dedos
+    no cuentan) y se queda la primera. Cubre todas las vistas (explorador, ficha
+    del acorde, panel de la canción, tarjetas de Explorar) y cualquier
+    duplicado futuro de la base.
+  - `scripts/process_chords.js`: mismo criterio al importar (`uniqueDiagrams`).
+  - `shared/data/guitar_chords.json`: quitada la segunda entrada de Sol mayor
+    (queda con 4 posiciones, como react-chords: 320003, 3.er, 5.º y 7.º
+    traste).
+- **Investigación**: se revisaron los 3 instrumentos por frets + baseFret +
+  barres, por frets + baseFret y por trastes absolutos: el único caso era Sol
+  mayor en guitarra; ukelele y piano no tienen duplicados (tampoco por `midi`
+  en piano).
+- **Tests**: `chord_engine.test.ts` +2 (Sol mayor → 4 diagramas con 4 claves
+  distintas y se conserva la primera digitación; base sintética con dos
+  posiciones iguales → queda una). `ChordsPage.test.tsx` +1 (Sol mayor → 4
+  diagramas con 4 etiquetas distintas). **175 jest + 172 vitest**, tsc, build
+  y CI.
+- **Verificado** con Chrome real: `/chords` Sol mayor → 4 diagramas
+  (320003, 355433, xx5787, 7109787); `/chord/G/major` → 4 botones de posición.
+
 ---
 
 **Estado: LISTO PARA CONTINUAR** ✅
