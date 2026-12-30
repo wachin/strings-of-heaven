@@ -24,16 +24,18 @@ import { PrivacyNotice } from './components/PrivacyNotice';
 import { SongControls } from './components/SongControls';
 import { scrollToTop } from './lib/scrollToTop';
 
+// Explore is not repeated here: it lives in the music-tools menu (an icon
+// left of Home on desktop, a right-hand column in the phone menu) and in the
+// footer, under its name "Chord library".
 const NAV = [
   { to: '/', key: 'nav.home' },
-  { to: '/explore', key: 'nav.explore' },
   { to: '/songs', key: 'nav.songs' },
   { to: '/submit', key: 'nav.submit' },
   { to: '/scales', key: 'nav.scales' },
   { to: '/theory', key: 'nav.theory' },
 ] as const;
 
-/** Desktop header: Explore, Scales and Theory live in the footer and the phone menu. */
+/** Desktop header: Scales and Theory live in the footer and the phone menu. */
 const DESKTOP_NAV = [
   { to: '/', key: 'nav.home' },
   { to: '/songs', key: 'nav.songs' },
@@ -106,6 +108,102 @@ function MenuIcon() {
     >
       <path d="M4 7h16M4 12h16M4 17h16" />
     </svg>
+  );
+}
+
+/** Tools for musicians: a toolbox with a music note. */
+function MusicToolsIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="18"
+      height="18"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <rect x="3" y="9" width="18" height="11" rx="2.5" />
+      <path d="M8 9V7a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+      <path d="M11.5 17.5v-5l3-1" />
+      <circle cx="10.3" cy="17.5" r="1.2" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+/**
+ * The music-tools menu (desktop): one icon button to the left of "Home" that
+ * opens the chord library and the chord explorer. Closes on a route change, on
+ * a click outside and with Escape.
+ */
+function ToolsMenu() {
+  const { t } = useI18n();
+  const location = useLocation();
+  const [open, setOpen] = useState(false);
+  const container = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setOpen(false);
+  }, [location.pathname, location.search]);
+
+  useEffect(() => {
+    if (!open) return;
+
+    function onPointerDown(event: MouseEvent) {
+      if (container.current && !container.current.contains(event.target as Node)) {
+        setOpen(false);
+      }
+    }
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') setOpen(false);
+    }
+
+    document.addEventListener('mousedown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [open]);
+
+  return (
+    <div ref={container} className="relative">
+      <button
+        type="button"
+        aria-label={t('nav.musicTools')}
+        title={t('nav.musicTools')}
+        aria-expanded={open}
+        aria-controls="music-tools-menu"
+        onClick={() => setOpen((current) => !current)}
+        className={`${ICON_BUTTON} flex items-center justify-center`}
+      >
+        <MusicToolsIcon />
+      </button>
+
+      {open && (
+        <div
+          id="music-tools-menu"
+          className="absolute left-0 top-full z-30 mt-2 w-64 rounded-lg border border-slate-200 bg-white p-1 shadow-lg dark:border-slate-800 dark:bg-slate-900"
+        >
+          <Link
+            to="/explore"
+            onClick={() => setOpen(false)}
+            className={`block ${MENU_IDLE}`}
+          >
+            {t('explore.title')}
+          </Link>
+          <Link
+            to="/chords"
+            onClick={() => setOpen(false)}
+            className={`block ${MENU_IDLE}`}
+          >
+            {t('chords.heading')}
+          </Link>
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -292,6 +390,7 @@ export default function App() {
 
           {/* Desktop navigation: only the sections that are not in the footer */}
           <nav aria-label={t('nav.main')} className="ml-auto hidden flex-wrap items-center gap-1 md:flex">
+            <ToolsMenu />
             {DESKTOP_NAV.map((item) => (
               <NavLink
                 key={item.to}
@@ -332,18 +431,41 @@ export default function App() {
             id="mobile-menu"
             className="border-t border-slate-200 bg-slate-50 px-4 pb-4 pt-2 md:hidden dark:border-slate-800 dark:bg-slate-950"
           >
-            <nav aria-label={t('nav.menu')} className="flex flex-col gap-1">
-              {NAV.map((item) => (
-                <NavLink
-                  key={item.to}
-                  to={item.to}
-                  end={item.to === '/'}
-                  className={({ isActive }) => (isActive ? MENU_ACTIVE : MENU_IDLE)}
+            {/* Phone menu: the sections on the left, the music tools in a
+                right-hand column at the top (short labels: the full "Every
+                chord. Three instruments." does not fit on a phone). */}
+            <div className="flex gap-3">
+              <nav aria-label={t('nav.menu')} className="flex min-w-0 flex-1 flex-col gap-1">
+                {NAV.map((item) => (
+                  <NavLink
+                    key={item.to}
+                    to={item.to}
+                    end={item.to === '/'}
+                    className={({ isActive }) => (isActive ? MENU_ACTIVE : MENU_IDLE)}
+                  >
+                    {t(item.key)}
+                  </NavLink>
+                ))}
+              </nav>
+
+              <nav
+                aria-label={t('nav.musicTools')}
+                className="flex w-[52%] shrink-0 flex-col gap-1 border-l border-slate-200 pl-3 dark:border-slate-800"
+              >
+                <Link
+                  to="/explore"
+                  className="block rounded-md px-2 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"
                 >
-                  {t(item.key)}
-                </NavLink>
-              ))}
-            </nav>
+                  {t('explore.title')}
+                </Link>
+                <Link
+                  to="/chords"
+                  className="block rounded-md px-2 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"
+                >
+                  {t('nav.chordsShort')}
+                </Link>
+              </nav>
+            </div>
 
             <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-slate-200 pt-3 dark:border-slate-800">
               <AuthMenu />

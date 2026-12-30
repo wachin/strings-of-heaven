@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { Provider } from 'react-redux';
 import { createAppStore, setStuck } from '@shared/store';
+import { I18nProvider } from '../i18n';
 import App from '../App';
 
 // Keep tests offline (the published-catalog hook queries Supabase).
@@ -17,9 +18,11 @@ vi.mock('../supabase/moderation', () => ({
 function renderApp(path = '/') {
   return render(
     <Provider store={createAppStore()}>
-      <MemoryRouter initialEntries={[path]}>
-        <App />
-      </MemoryRouter>
+      <I18nProvider>
+        <MemoryRouter initialEntries={[path]}>
+          <App />
+        </MemoryRouter>
+      </I18nProvider>
     </Provider>,
   );
 }
@@ -47,6 +50,51 @@ describe('Header', () => {
     );
   });
 
+  it('names the Explore link "Chord library" in the footer', () => {
+    renderApp();
+    const nav = screen.getByRole('navigation', { name: 'Discover' });
+    expect(within(nav).getByRole('link', { name: 'Chord library' })).toHaveAttribute(
+      'href',
+      '/explore',
+    );
+  });
+
+  it('opens the music tools menu with the chord library and the chord explorer', async () => {
+    const user = userEvent.setup();
+    renderApp();
+    const nav = screen.getByRole('navigation', { name: 'Main' });
+    const tools = within(nav).getByRole('button', { name: 'Music tools' });
+    expect(tools).toHaveAttribute('aria-expanded', 'false');
+
+    await user.click(tools);
+
+    const menu = document.getElementById('music-tools-menu') as HTMLElement;
+    expect(tools).toHaveAttribute('aria-expanded', 'true');
+    expect(within(menu).getByRole('link', { name: 'Chord library' })).toHaveAttribute(
+      'href',
+      '/explore',
+    );
+    expect(
+      within(menu).getByRole('link', { name: 'Every chord. Three instruments.' }),
+    ).toHaveAttribute('href', '/chords');
+
+    await user.keyboard('{Escape}');
+    expect(tools).toHaveAttribute('aria-expanded', 'false');
+    expect(document.getElementById('music-tools-menu')).toBeNull();
+  });
+
+  it('closes the music tools menu after opening the chord library', async () => {
+    const user = userEvent.setup();
+    renderApp();
+    await user.click(screen.getByRole('button', { name: 'Music tools' }));
+    const menu = document.getElementById('music-tools-menu') as HTMLElement;
+
+    await user.click(within(menu).getByRole('link', { name: 'Chord library' }));
+
+    expect(screen.getByRole('heading', { level: 1, name: 'Chord library' })).toBeInTheDocument();
+    expect(document.getElementById('music-tools-menu')).toBeNull();
+  });
+
   it('shows the brand favicon in the header', () => {
     renderApp();
     const icon = document.querySelector('header img');
@@ -60,12 +108,62 @@ describe('Header', () => {
     await user.click(screen.getByRole('button', { name: 'Menu' }));
 
     const menu = document.getElementById('mobile-menu') as HTMLElement;
-    for (const label of ['Home', 'Explore', 'Songs', 'Submit', 'Scales', 'Theory']) {
+    for (const label of ['Home', 'Songs', 'Submit', 'Scales', 'Theory']) {
       expect(within(menu).getByRole('link', { name: label })).toBeInTheDocument();
     }
+    // Explore is not repeated: the right-hand tools column has the library.
+    expect(within(menu).queryByRole('link', { name: 'Explore' })).not.toBeInTheDocument();
+    expect(within(menu).getByRole('link', { name: 'Chord library' })).toHaveAttribute(
+      'href',
+      '/explore',
+    );
+    expect(within(menu).getByRole('link', { name: 'Every chord' })).toHaveAttribute(
+      'href',
+      '/chords',
+    );
     expect(within(menu).getByRole('link', { name: 'Sign in' })).toBeInTheDocument();
     expect(within(menu).getByRole('button', { name: 'Change language' })).toBeInTheDocument();
     expect(within(menu).getByRole('button', { name: 'Switch to dark mode' })).toBeInTheDocument();
+  });
+
+  it('translates the tools menu, its phone column and the footer into Spanish', async () => {
+    localStorage.setItem('soh.language', 'es');
+    try {
+      const user = userEvent.setup();
+      renderApp();
+
+      const nav = screen.getByRole('navigation', { name: 'Principal' });
+      const tools = within(nav).getByRole('button', { name: 'Herramientas para músicos' });
+      await user.click(tools);
+      const menu = document.getElementById('music-tools-menu') as HTMLElement;
+      expect(within(menu).getByRole('link', { name: 'Biblioteca de acordes' })).toHaveAttribute(
+        'href',
+        '/explore',
+      );
+      expect(
+        within(menu).getByRole('link', { name: 'Cada acorde. Tres instrumentos.' }),
+      ).toHaveAttribute('href', '/chords');
+
+      const footer = screen.getByRole('navigation', { name: 'Descubre' });
+      expect(within(footer).getByRole('link', { name: 'Biblioteca de acordes' })).toHaveAttribute(
+        'href',
+        '/explore',
+      );
+
+      await user.keyboard('{Escape}');
+      await user.click(screen.getByRole('button', { name: 'Menú' }));
+      const mobile = document.getElementById('mobile-menu') as HTMLElement;
+      expect(within(mobile).getByRole('link', { name: 'Biblioteca de acordes' })).toHaveAttribute(
+        'href',
+        '/explore',
+      );
+      expect(within(mobile).getByRole('link', { name: 'Cada acorde' })).toHaveAttribute(
+        'href',
+        '/chords',
+      );
+    } finally {
+      localStorage.removeItem('soh.language');
+    }
   });
 
   it('switches the theme between the sun and the moon icons', async () => {
