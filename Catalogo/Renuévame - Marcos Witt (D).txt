@@ -1,18 +1,14 @@
-Renuévame
-Marcos Witt
-
 [Intro]
-
-D Bm G Em D G A
+Bm G Em D G A
 
 [Verso]
     D   G A          D
 Renuevame,  Señor Jesús
-G          Em         A
+G          Em         Asu4 A
   Ya no quiero ser igual
     D   G A           D
 Renuevame,   Señor Jesús
-G         Em        A  G
+G         Em        Asu4 A  G
   Pon en mi Tu corazón
 
 [Coro]
@@ -20,7 +16,7 @@ G         Em        A  G
 Por que todo lo que hay
  Bm        F#m
 Dentro de mi
-G                   Em     A
+G                   Em     Asu4 A
   Necesita ser cambiado Señor
          D           A
 Por que todo lo que hay
@@ -32,11 +28,11 @@ G      A           D  G A  G A
 [Verso]
     D   G A          D
 Renuevame,  Señor Jesús
-G          Em         A
+G          Em         Asu4 A
   Ya no quiero ser igual
     D   G A           D
 Renuevame,   Señor Jesús
-G         Em        A  G
+G         Em        Asu4 A G
   Pon en mi Tu corazón
 
 [Coro]
@@ -44,7 +40,7 @@ G         Em        A  G
 Por que todo lo que hay
  Bm        F#m
 Dentro de mi
-G                   Em     A
+G                   Em     Asu4 A
   Necesita ser cambiado Señor
          D           A
 Por que todo lo que hay
@@ -65,10 +61,9 @@ Por que todo lo que hay
 Dentro de mi corazón
 G      A           D Bm Em
   Necesita mas de Ti
-     
+
 [Final]
        A           D  Bm
   Necesita mas de Ti
 Em      A           D G A  G A D
   Necesita mas de Ti
-
