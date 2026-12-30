@@ -3291,4 +3291,23 @@ botón para desplegar el mensaje original de YouTube.
 
 ---
 
+## 88. Auto-scroll: paso de velocidad de 3% a 1% (29 dic 2026)
+
+El dueño dijo que el primer paso (3%) iba muy rápido y pidió que fuera 1%.
+(Aclaración: 1% no es «dos veces» más lento sino 3 veces — 4,2 px/s frente a
+12,6 px/s.)
+
+- `shared/store/songControlsSlice.ts`: `SPEED_STEP = 3` → **`1`** (y el
+  comentario del estado: «0..99 in steps of 1»). `MAX_SPEED_PERCENT` sigue 99
+  (el máximo no cambia: 99% ≈ 416 px/s).
+- `web/src/pages/SongViewPage.tsx`: solo el comentario del efecto de scroll
+  («1% = 4.2 px/s … 99% ≈ 416 px/s, 1% steps»); la fórmula `speed × 4.2 px/s`
+  es la misma.
+- **Tests**: `SongControls.test` — pasos de 1% (1% → 2%), tope 99 (100 clics),
+  bajada a 0 (105 clics), y los de pausa usan `1%`. **173 jest + 156 vitest**,
+  tsc, build y CI.
+- README: «1% steps; 0% = stopped, 1% = 4.2 px/s, 99% ≈ 416 px/s».
+
+---
+
 **Estado: LISTO PARA CONTINUAR** ✅

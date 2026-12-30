@@ -45,22 +45,23 @@ describe('SongControls', () => {
     expect(down).toBeDisabled();
   });
 
-  it('moves the scroll speed in steps of 3% and stops at 0 and 99', async () => {
+  it('moves the scroll speed in steps of 1% and stops at 0 and 99', async () => {
     const user = userEvent.setup();
     renderControls();
     const faster = screen.getByRole('button', { name: 'Faster scroll' });
     const slower = screen.getByRole('button', { name: 'Slower scroll' });
 
+    // The first click is 1% — a slow scroll to read and play along.
     await user.click(faster);
-    expect(value('3%')).toBeInTheDocument();
+    expect(value('1%')).toBeInTheDocument();
     await user.click(faster);
-    expect(value('6%')).toBeInTheDocument();
+    expect(value('2%')).toBeInTheDocument();
 
-    for (let i = 0; i < 35; i++) await user.click(faster);
+    for (let i = 0; i < 100; i++) await user.click(faster);
     expect(value('99%')).toBeInTheDocument();
     expect(faster).toBeDisabled();
 
-    for (let i = 0; i < 40; i++) await user.click(slower);
+    for (let i = 0; i < 105; i++) await user.click(slower);
     expect(value('0%')).toBeInTheDocument();
     expect(slower).toBeDisabled();
   });
@@ -85,18 +86,18 @@ describe('SongControls — pause / resume', () => {
     expect(screen.getByRole('button', { name: 'Pause scrolling' })).toBeDisabled();
 
     await user.click(screen.getByRole('button', { name: 'Faster scroll' }));
-    expect(value('3%')).toBeInTheDocument();
+    expect(value('1%')).toBeInTheDocument();
     const pause = screen.getByRole('button', { name: 'Pause scrolling' });
     expect(pause).toBeEnabled();
 
     await user.click(pause);
     const resume = screen.getByRole('button', { name: 'Resume scrolling' });
     expect(resume).toHaveAttribute('aria-pressed', 'true');
-    expect(value('3%')).toBeInTheDocument();
+    expect(value('1%')).toBeInTheDocument();
 
     await user.click(resume);
     expect(screen.getByRole('button', { name: 'Pause scrolling' })).toHaveAttribute('aria-pressed', 'false');
-    expect(value('3%')).toBeInTheDocument();
+    expect(value('1%')).toBeInTheDocument();
   });
 
   it('clears the pause when the speed drops to 0%', async () => {

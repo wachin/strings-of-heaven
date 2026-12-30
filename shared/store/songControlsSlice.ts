@@ -4,7 +4,7 @@ import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 export const MIN_SEMITONES = -7;
 export const MAX_SEMITONES = 7;
 /** Each press of ⊕ / ⊖ moves the scroll speed by this many percent. */
-export const SPEED_STEP = 3;
+export const SPEED_STEP = 1;
 /** Highest speed in %: the largest multiple of SPEED_STEP below 100 (99). */
 export const MAX_SPEED_PERCENT = 99;
 
@@ -13,7 +13,7 @@ export interface SongControlsState {
   semitones: number;
   /** Spell accidentals as sharps (♯) instead of flats (♭). Default: sharps. */
   useSharps: boolean;
-  /** Auto-scroll speed in percent: 0 = stopped, 0..99 in steps of 3. */
+  /** Auto-scroll speed in percent: 0 = stopped, 0..99 in steps of 1. */
   speed: number;
   /** True while the auto-scroll is paused with the chevron button (keeps the %). */
   paused: boolean;

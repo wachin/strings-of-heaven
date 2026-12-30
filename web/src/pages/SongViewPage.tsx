@@ -100,7 +100,7 @@ export function SongViewPage() {
   );
 
   // ── Auto-scroll ────────────────────────────────────────────────────────────
-  // 0% stops; 3% = 12.6 px/s … 99% ≈ 416 px/s (speed × 4.2 px/s, 3% steps).
+  // 0% stops; 1% = 4.2 px/s … 99% ≈ 416 px/s (speed × 4.2 px/s, 1% steps).
   //
   // Chrome snaps window scroll to whole CSS pixels and does not accumulate
   // fractional deltas of scrollBy, so scrolling only integer pixels looked like a
