@@ -161,6 +161,9 @@ export function SubmitSongPage() {
   const { songs: publishedSongs } = usePublishedCatalog();
 
   const [form, setForm] = useState<SongEntry>(emptySongEntry);
+  // The video textarea keeps its own text so typing line breaks works; the
+  // array in `form.videos` is what validates and is saved.
+  const [videosText, setVideosText] = useState('');
   const [saved, setSaved] = useState(false);
   const [errors, setErrors] = useState<Partial<Record<keyof SongEntry, string>>>({});
   const [showPreview, setShowPreview] = useState(false);
@@ -175,7 +178,10 @@ export function SubmitSongPage() {
   useEffect(() => {
     if (editId) {
       getSong(editId).then(entry => {
-        if (entry) setForm(entry);
+        if (entry) {
+          setForm(entry);
+          setVideosText((entry.videos ?? []).join('\n'));
+        }
       });
     }
   }, [editId, getSong]);
@@ -187,6 +193,7 @@ export function SubmitSongPage() {
     const found = publishedSongs.find((s) => s.id === suggestId);
     if (found) {
       setForm(found);
+      setVideosText((found.videos ?? []).join('\n'));
       suggestionLoaded.current = true;
     }
   }, [suggestId, publishedSongs]);
@@ -229,6 +236,7 @@ export function SubmitSongPage() {
         difficulty: form.difficulty,
         description: form.description,
         body: form.body,
+        videos: form.videos && form.videos.length > 0 ? form.videos : undefined,
       };
       
       // Editing updates the existing entry in place; submitting creates a new one.
@@ -561,6 +569,40 @@ así clama mi alma por ti Señor.`}
               </div>
             )}
           </div>
+        </fieldset>
+
+        {/* ── Section 5: YouTube videos ───────────────────────────────────── */}
+        <fieldset className="space-y-2 rounded-xl border border-slate-200 p-5 dark:border-slate-800">
+          <legend className="px-1 text-sm font-semibold text-slate-700 dark:text-slate-300">
+            {t('submit.youtubeVideos')}
+          </legend>
+          <textarea
+            id="videos"
+            rows={3}
+            value={videosText}
+            onChange={(e) => {
+              const text = e.target.value;
+              setVideosText(text);
+              set(
+                'videos',
+                text
+                  .split('\n')
+                  .map((line) => line.trim())
+                  .filter(Boolean),
+              );
+            }}
+            placeholder="https://www.youtube.com/watch?v=…"
+            aria-label={t('submit.youtubeVideos')}
+            aria-describedby={errors.videos ? 'videos-error' : undefined}
+            className={`${INPUT} resize-y font-mono text-xs leading-relaxed`}
+            spellCheck={false}
+          />
+          <p className="text-xs text-slate-500 dark:text-slate-400">{t('submit.youtubeHint')}</p>
+          {errors.videos && (
+            <p id="videos-error" className="text-xs text-red-600 dark:text-red-400">
+              {errors.videos}
+            </p>
+          )}
         </fieldset>
 
         {/* ── Actions ─────────────────────────────────────────────────────── */}

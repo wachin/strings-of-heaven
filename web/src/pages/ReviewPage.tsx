@@ -218,6 +218,13 @@ export function ReviewPage() {
                 {submission.payload.body}
               </pre>
 
+              {submission.payload.videos?.length ? (
+                <p className="mt-2 break-all text-xs text-slate-500 dark:text-slate-400">
+                  <span className="font-semibold">{t('review.videos')}:</span>{' '}
+                  {submission.payload.videos.join(' · ')}
+                </p>
+              ) : null}
+
               <div className="mt-3 space-y-2">
                 <textarea
                   rows={2}

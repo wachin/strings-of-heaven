@@ -3174,4 +3174,36 @@ decir que Google pone cookies para reproducir los videos.
 
 ---
 
+## 84. Videos de YouTube también desde el formulario web (29 dic 2026)
+
+El dueño pidió que los usuarios con cuenta puedan añadir videos desde la web
+(el formulario de enviar/sugerir), no solo desde el editor de escritorio.
+
+- **`web/src/pages/SubmitSongPage.tsx`**:
+  - Nuevo campo **YouTube videos (0–3)** (textarea, una URL por línea) en su
+    propia sección, después de «Song body». Texto propio en un estado
+    `videosText` (para poder escribir saltos de línea) y `form.videos` como
+    lista (`.trim()`, sin vacías) que es lo que se valida y se guarda.
+  - Se rellena al editar una canción local y al **sugerir un cambio** de una
+    canción publicada (`videosText` desde `entry.videos`).
+  - `handleSubmit` incluye `videos` en `songData` (solo si hay) → también en
+    las canciones guardadas en el navegador.
+  - `handleSendForReview` usa `draftFromSong(form)` → el `payload` lleva
+    `videos`; la validación compartida (`validateSongDraft`) muestra el error
+    bajo el campo si un enlace no es de YouTube o hay más de 3.
+- **Moderación**: `COMPARED_FIELDS` incluye `videos` (las sugerencias que
+  cambian videos lo listan); `mergePublishedSongs` ya copiaba el payload
+  completo, `draftFromSong` también, y `payload` es `jsonb` → sin cambios de
+  esquema. `ReviewPage` muestra los enlaces del envío bajo el cuerpo.
+- **i18n**: `submit.youtubeVideos`, `submit.youtubeHint` y `review.videos`
+  (EN/ES).
+- **Tests**: `web/src/__tests__/SubmitSongPage.test.tsx` (nuevo): el campo
+  existe; un enlace de Vimeo muestra el error de validación; «Send for review»
+  envía el `payload.videos` con las dos URLs; al sugerir un cambio se
+  precargan los videos de la canción. **171 jest + 152 vitest**, tsc, build
+  y CI.
+- No entran en el commit los cambios de catálogo pendientes del dueño.
+
+---
+
 **Estado: LISTO PARA CONTINUAR** ✅

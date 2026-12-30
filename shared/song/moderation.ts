@@ -87,6 +87,7 @@ export const COMPARED_FIELDS: (keyof SongDraft)[] = [
   'difficulty',
   'description',
   'body',
+  'videos',
 ];
 
 /** Human-readable names of the fields that differ between two drafts. */
