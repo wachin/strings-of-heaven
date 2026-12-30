@@ -3511,6 +3511,23 @@ en la referencia de react-chords se ven solo las 4 posiciones.
   distintas), 0 botones de posición y 0 enlaces de posiciones; piano 1 de
   406 px.
 
+
+---
+
+## 96. El explorador no limita las posiciones (30 dic 2026)
+
+El dueño aclaró que «4 diagramas» era solo la cantidad de posiciones de Do
+mayor y que no debía haber una regla fija; quería únicamente que no se repita
+el primero.
+
+- No hay límite en el código: `ChordsPage` pinta `positions.map(...)` con
+  todas las posiciones de la base. La distribución real es: guitarra 2–7
+  posiciones (la mayoría 4), ukelele 1–4, piano 1.
+- Test nuevo en `ChordsPage.test.tsx`: F m7 (guitarra, 6), C m9/D# (guitarra,
+  2) y A alt (ukelele, 3) pintan exactamente `positions.length` diagramas,
+  además de los 4 de Do mayor. **173 jest + 170 vitest**, tsc, build y CI.
+- Verificado en vivo: F m7 → 6 diagramas; C m9/D# → 2.
+
 ---
 
 **Estado: LISTO PARA CONTINUAR** ✅
