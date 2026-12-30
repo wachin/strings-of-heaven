@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { act, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { I18nProvider } from '../i18n';
 import { SongVideos } from '../components/SongVideos';
@@ -13,12 +13,17 @@ const mocks = vi.hoisted(() => ({
     onReady?: () => void;
   }[],
   played: [] as string[],
-  info: { title: 'Renuévame', author: 'Marcos Witt' } as { title: string; author: string } | null,
+  info: { title: 'Renuévame', author: 'Marcos Witt', authorUrl: 'https://www.youtube.com/@MarcosWitt' } as {
+    title: string;
+    author: string;
+    authorUrl: string;
+  } | null,
 }));
 
-vi.mock('../lib/youtubeInfo', () => ({
-  fetchYouTubeInfo: async () => mocks.info,
-}));
+vi.mock('../lib/youtubeInfo', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../lib/youtubeInfo')>();
+  return { ...actual, fetchYouTubeInfo: async () => mocks.info };
+});
 
 vi.mock('../lib/youtubeApi', () => ({
   loadYouTubeApi: async () => ({
@@ -127,15 +132,37 @@ describe('SongVideos', () => {
     expect(screen.queryByRole('button', { name: 'Play video' })).not.toBeInTheDocument();
   });
 
-  it('shows the video title and channel on the facade from YouTube\'s oEmbed data', async () => {
-    mocks.info = { title: 'Renuévame', author: 'Marcos Witt' };
+  it('shows the video title, channel and channel avatar from YouTube\'s oEmbed data', async () => {
+    mocks.info = {
+      title: 'Renuévame',
+      author: 'Marcos Witt',
+      authorUrl: 'https://www.youtube.com/@MarcosWitt',
+    };
     renderVideos(['https://www.youtube.com/watch?v=dQw4w9WgXcQ']);
     await screen.findByTitle(/YouTube video/);
 
     expect(await screen.findByText('Renuévame')).toBeInTheDocument();
     expect(screen.getByText('Marcos Witt')).toBeInTheDocument();
+    const avatar = screen.getByText('Marcos Witt').parentElement!.querySelector('img');
+    expect(avatar).toHaveAttribute('src', 'https://unavatar.io/youtube/@MarcosWitt');
     // Still behind the play button: the player has not been started.
     expect(screen.getByRole('button', { name: 'Play video' })).toBeInTheDocument();
+  });
+
+  it('hides the channel avatar when it fails to load, keeping the channel name', async () => {
+    mocks.info = {
+      title: 'Renuévame',
+      author: 'Marcos Witt',
+      authorUrl: 'https://www.youtube.com/@MarcosWitt',
+    };
+    renderVideos(['https://www.youtube.com/watch?v=dQw4w9WgXcQ']);
+    const author = await screen.findByText('Marcos Witt');
+    const avatar = author.parentElement!.querySelector('img')!;
+
+    fireEvent.error(avatar);
+
+    expect(screen.getByText('Marcos Witt')).toBeInTheDocument();
+    expect(author.parentElement!.querySelector('img')).toBeNull();
   });
 
   it('falls back to the player\'s own title when oEmbed does not answer', async () => {
@@ -149,7 +176,11 @@ describe('SongVideos', () => {
     });
 
     expect(await screen.findByText('Título del reproductor')).toBeInTheDocument();
-    mocks.info = { title: 'Renuévame', author: 'Marcos Witt' };
+    mocks.info = {
+      title: 'Renuévame',
+      author: 'Marcos Witt',
+      authorUrl: 'https://www.youtube.com/@MarcosWitt',
+    };
   });
 
   it('plays at once when the player is already ready', async () => {

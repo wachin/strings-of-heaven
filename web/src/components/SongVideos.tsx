@@ -5,7 +5,7 @@ import {
   youtubeWatchUrl,
 } from '@shared/song/youtube';
 import { loadYouTubeApi, type YouTubePlayer } from '../lib/youtubeApi';
-import { fetchYouTubeInfo, type YouTubeInfo } from '../lib/youtubeInfo';
+import { fetchYouTubeInfo, youtubeAvatarUrl, type YouTubeInfo } from '../lib/youtubeInfo';
 import { useI18n } from '../i18n';
 
 /**
@@ -23,8 +23,9 @@ function mergeVideoInfo(
 ): YouTubeInfo | null {
   const title = next.title || previous?.title || '';
   const author = next.author || previous?.author || '';
+  const authorUrl = next.authorUrl || previous?.authorUrl || '';
   if (!title && !author) return previous;
-  return { title, author };
+  return { title, author, authorUrl };
 }
 
 function YouTubeCard({ id }: { id: string }) {
@@ -36,6 +37,7 @@ function YouTubeCard({ id }: { id: string }) {
   const [failed, setFailed] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [info, setInfo] = useState<YouTubeInfo | null>(null);
+  const [avatarFailed, setAvatarFailed] = useState(false);
   const [errorCode, setErrorCode] = useState<number | null>(null);
   const [showMessage, setShowMessage] = useState(false);
 
@@ -44,6 +46,7 @@ function YouTubeCard({ id }: { id: string }) {
     setFailed(false);
     setPlaying(false);
     setInfo(null);
+    setAvatarFailed(false);
     setErrorCode(null);
     setShowMessage(false);
     ready.current = false;
@@ -124,6 +127,8 @@ function YouTubeCard({ id }: { id: string }) {
     }
   }
 
+  const avatar = info?.authorUrl && !avatarFailed ? youtubeAvatarUrl(info.authorUrl) : null;
+
   return (
     <figure className="min-w-0">
       <div className="overflow-hidden rounded-xl bg-black shadow-lg ring-1 ring-slate-900/10 dark:ring-white/10">
@@ -157,8 +162,18 @@ function YouTubeCard({ id }: { id: string }) {
                     {info.title}
                   </span>
                   {info.author && (
-                    <span className="mt-0.5 block truncate text-xs text-white/85">
-                      {info.author}
+                    <span className="mt-1 flex items-center gap-1.5">
+                      {avatar && (
+                        <img
+                          src={avatar}
+                          alt=""
+                          loading="lazy"
+                          referrerPolicy="no-referrer"
+                          onError={() => setAvatarFailed(true)}
+                          className="h-6 w-6 shrink-0 rounded-full bg-white/20 object-cover ring-1 ring-white/40"
+                        />
+                      )}
+                      <span className="truncate text-xs text-white/85">{info.author}</span>
                     </span>
                   )}
                 </span>
