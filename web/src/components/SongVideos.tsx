@@ -12,14 +12,18 @@ import { useI18n } from '../i18n';
  * by a clean card: the video can only be watched on YouTube or in its app.
  */
 function YouTubeCard({ id }: { id: string }) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const host = useRef<HTMLDivElement>(null);
   const player = useRef<YouTubePlayer | null>(null);
   const [failed, setFailed] = useState(false);
+  const [errorCode, setErrorCode] = useState<number | null>(null);
+  const [showMessage, setShowMessage] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
     setFailed(false);
+    setErrorCode(null);
+    setShowMessage(false);
     const element = host.current;
     if (!element) return;
     const target = document.createElement('div');
@@ -32,8 +36,10 @@ function YouTubeCard({ id }: { id: string }) {
           videoId: id,
           playerVars: { rel: 0 },
           events: {
-            onError: () => {
-              if (!cancelled) setFailed(true);
+            onError: (event) => {
+              if (cancelled) return;
+              setErrorCode(typeof event?.data === 'number' ? event.data : null);
+              setFailed(true);
             },
           },
         });
@@ -77,8 +83,60 @@ function YouTubeCard({ id }: { id: string }) {
           </a>
         </figcaption>
       )}
+      {failed && errorCode !== null && (
+        <figcaption className="mt-1.5 text-xs">
+          <button
+            type="button"
+            aria-expanded={showMessage}
+            onClick={() => setShowMessage((open) => !open)}
+            className="font-medium text-indigo-700 underline-offset-2 hover:underline dark:text-indigo-300"
+          >
+            {showMessage ? '▾' : '▸'} {t('songVideos.showYouTubeMessage')}
+          </button>
+          {showMessage && (
+            <div className="mt-1.5 rounded-lg border border-slate-200 bg-slate-50 p-2.5 leading-relaxed text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
+              <p className="font-semibold">{t('songVideos.youtubeMessage', { code: errorCode })}</p>
+              <p className="mt-0.5">{youtubeErrorMessage(errorCode, lang)}</p>
+            </div>
+          )}
+        </figcaption>
+      )}
     </figure>
   );
+}
+
+// YouTube's own messages for the player error codes it reports through onError.
+// (The API only sends the number; the extra line naming the rights holder is
+// shown by the player itself inside youtube.com.)
+const YOUTUBE_MESSAGES: Record<number, { en: string; es: string }> = {
+  2: {
+    en: 'The request contains an invalid parameter value.',
+    es: 'La solicitud contiene un valor de parámetro no válido.',
+  },
+  5: {
+    en: 'The requested content cannot be played in an HTML5 player.',
+    es: 'El contenido solicitado no se puede reproducir en un reproductor HTML5.',
+  },
+  100: {
+    en: 'The video requested was not found.',
+    es: 'No se encontró el video solicitado.',
+  },
+  101: {
+    en: 'The owner of the requested video does not allow it to be played in embedded players.',
+    es: 'El propietario del video no permite que se reproduzca en reproductores incrustados.',
+  },
+  150: {
+    en: 'Playback on other websites has been disabled by the video owner.',
+    es: 'La reproducción en otros sitios web ha sido deshabilitada por el propietario del video.',
+  },
+};
+
+function youtubeErrorMessage(code: number, lang: string): string {
+  const messages = YOUTUBE_MESSAGES[code];
+  if (messages) return lang === 'es' ? messages.es : messages.en;
+  return lang === 'es'
+    ? `YouTube informó de un error al reproducir el video (código ${code}).`
+    : `YouTube reported an error while playing the video (code ${code}).`;
 }
 
 /** Clean replacement for a video that cannot be played outside YouTube. */

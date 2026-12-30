@@ -3258,4 +3258,37 @@ en YouTube o en la app.
 
 ---
 
+## 87. Fallback de YouTube: botón para leer el mensaje original (29 dic 2026)
+
+El dueño pidió que, debajo del video que no se puede previsualizar, haya un
+botón para desplegar el mensaje original de YouTube.
+
+- La API de YouTube solo entrega el **número** de error en `onError` (en la
+  sonda, el video `Lf2T6NmvqsM` dio **150**; el texto con el titular
+  —LatinAutor - UMPG— solo lo pinta el reproductor dentro de youtube.com y no
+  es accesible desde la página). Así que se muestra el código y el mensaje
+  oficial de YouTube para ese código, en el idioma del sitio.
+- `web/src/components/SongVideos.tsx`: `YouTubeCard` guarda `errorCode`
+  (`event.data`, `number | null`) y un estado `showMessage`. Debajo de la
+  tarjeta de bloqueo aparece el botón **▸ Ver el mensaje de YouTube** /
+  **▸ Show YouTube's message** (`aria-expanded`, `figcaption`), y al pulsarlo se
+  despliega `Error de YouTube {code}` + el texto (`YOUTUBE_MESSAGES`: 2, 5, 100,
+  101, 150; mensaje genérico para otros códigos). Si el fallo fue por no cargar
+  la API (sin código) no se muestra el botón. Al cambiar de video se
+  reinician.
+- i18n: `songVideos.showYouTubeMessage` (EN "Show YouTube's message" / ES
+  "Ver el mensaje de YouTube") y `songVideos.youtubeMessage` ("YouTube error
+  {code}" / "Error de YouTube {code}").
+- **Tests**: `SongVideos.test` — el mock dispara `onError({data:150})`; nuevo
+  test que pulsa el botón: `aria-expanded` false→true, aparece «YouTube error
+  150» y «Playback on other websites has been disabled by the video owner.»,
+  y se oculta al volver a pulsar; en el test español, «Error de YouTube 150» y
+  su texto. **173 jest + 156 vitest**, tsc, build y CI.
+- **Verificado** en Chrome local con el video bloqueado: el botón despliega
+  «Error de YouTube 150 — La reproducción en otros sitios web ha sido
+  deshabilitada por el propietario del video.»; captura revisada. La entrada
+  temporal y el dev server se limpiaron.
+
+---
+
 **Estado: LISTO PARA CONTINUAR** ✅

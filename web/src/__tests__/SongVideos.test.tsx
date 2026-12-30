@@ -1,18 +1,19 @@
 import { describe, expect, it, vi } from 'vitest';
 import { act, render, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { I18nProvider } from '../i18n';
 import { SongVideos } from '../components/SongVideos';
 
 // A stand-in for https://www.youtube.com/iframe_api: creates the iframe the
 // real API creates and remembers the error callback so a test can fire it.
 const mocks = vi.hoisted(() => ({
-  players: [] as { videoId: string; onError?: () => void }[],
+  players: [] as { videoId: string; onError?: (event: { data: number }) => void }[],
 }));
 
 vi.mock('../lib/youtubeApi', () => ({
   loadYouTubeApi: async () => ({
     Player: class {
-      constructor(element: HTMLElement, options: { videoId: string; events?: { onError?: () => void } }) {
+      constructor(element: HTMLElement, options: { videoId: string; events?: { onError?: (event: { data: number }) => void } }) {
         mocks.players.push({ videoId: options.videoId, onError: options.events?.onError });
         const frame = document.createElement('iframe');
         frame.src = `https://www.youtube.com/embed/${options.videoId}?rel=0`;
@@ -75,7 +76,7 @@ describe('SongVideos', () => {
 
     // The player reports an error (e.g. code 150 — the owner blocked embedding).
     act(() => {
-      mocks.players[0].onError?.();
+      mocks.players[0].onError?.({ data: 150 });
     });
 
     expect(
@@ -92,7 +93,34 @@ describe('SongVideos', () => {
     );
   });
 
+  it('expands YouTube\'s own message with the error code', async () => {
+    mocks.players.length = 0;
+    const user = userEvent.setup();
+    renderVideos(['https://www.youtube.com/watch?v=dQw4w9WgXcQ']);
+    await screen.findByTitle(/YouTube video/);
+
+    act(() => {
+      mocks.players[0].onError?.({ data: 150 });
+    });
+
+    const toggle = await screen.findByRole('button', { name: /Show YouTube's message/ });
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByText(/Playback on other websites has been disabled/)).not.toBeInTheDocument();
+
+    await user.click(toggle);
+
+    expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByText('YouTube error 150')).toBeInTheDocument();
+    expect(
+      screen.getByText('Playback on other websites has been disabled by the video owner.'),
+    ).toBeInTheDocument();
+
+    await user.click(toggle);
+    expect(screen.queryByText('YouTube error 150')).not.toBeInTheDocument();
+  });
+
   it('speaks Spanish in the Spanish UI, including the fallback card', async () => {
+    const user = userEvent.setup();
     localStorage.setItem('soh.language', 'es');
     renderVideos(['https://www.youtube.com/watch?v=dQw4w9WgXcQ']);
     await screen.findByTitle(/YouTube video/);
@@ -100,12 +128,18 @@ describe('SongVideos', () => {
     expect(screen.getByRole('link', { name: /Ver en YouTube/ })).toBeInTheDocument();
 
     act(() => {
-      mocks.players[mocks.players.length - 1].onError?.();
+      mocks.players[mocks.players.length - 1].onError?.({ data: 150 });
     });
     expect(
       await screen.findByText('Este video solo se puede reproducir en YouTube o en la app'),
     ).toBeInTheDocument();
     expect(screen.getByText('Su dueño no permite mostrarlo en otras páginas web.')).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /Ver el mensaje de YouTube/ }));
+    expect(screen.getByText('Error de YouTube 150')).toBeInTheDocument();
+    expect(
+      screen.getByText('La reproducción en otros sitios web ha sido deshabilitada por el propietario del video.'),
+    ).toBeInTheDocument();
     localStorage.removeItem('soh.language');
   });
 });
