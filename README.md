@@ -1207,7 +1207,7 @@ place to use the app and to check changes *before* they are published:
 |---|---|
 | `/` | **Songbook**: the published songs and, below, the artists (each artist opens `/songs?q=<name>`) |
 | `/chords` | Chord explorer, «Every chord. Three instruments.» — reached from the footer. Guitar and ukulele diagrams are half size, and **every position of the selected chord is shown once** in a two-column grid (no separate main diagram repeating the first one); a chord with a single fingering shows one half-size diagram. The piano shows **every inversion** (root, first, second…) on full-width keyboards, each labelled |
-| `/explore`, `/chord/:key/:suffix` | Browse chords, switch instrument, see every voicing |
+| `/explore`, `/chord/:key/:suffix` | Browse chords with the same **Guitar / Piano / Ukulele** tabs as the chord explorer; each card opens the chord page with every voicing |
 | `/scales`, `/theory` | Scale viewer and music theory reference |
 | `/privacy` | Privacy & cookies page (bilingual) — explains that there are no cookies/analytics, what is stored in the browser, what goes to Supabase on sign-in/submission and, on songs with videos, to YouTube/Google and unavatar.io |
 | `/songs` | Published catalog + the songs **saved in this browser**; search (`?q=` prefilters), edit, delete |

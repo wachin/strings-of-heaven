@@ -3629,6 +3629,25 @@ esté bien.
   `midi.length === frets.length`; Cm y C11 exactos). **176 jest + 172
   vitest**, tsc, build y CI.
 
+
+---
+
+## 100. Pestañas de instrumento en Explorar acordes (30 dic 2026)
+
+El dueño: en `/explore` faltaban las pestañas Guitarra / Piano / Ukelele.
+
+- `web/src/pages/ExplorePage.tsx`: añadido `<InstrumentToggle />` (el mismo
+  componente de `/chords` y `/chord`) centrado encima del selector de notas.
+  La página ya leía `selectInstrument` y filtraba por él, así que al cambiar
+  de instrumento se actualizan las notas, los tipos, el contador («N acordes
+  para C en Piano»), las tarjetas y sus diagramas.
+- **Tests**: `ExplorePage.test.tsx` +1: las tres pestañas están con
+  `aria-pressed`; Guitarra → Piano → Ukelele cambia el contador y el diagrama
+  («C Major chord on piano», «… on ukulele»). **176 jest + 173 vitest**, tsc,
+  build y CI.
+- **Verificado** con Chrome real: para Do, Guitarra 70 acordes, Piano 44 y
+  Ukelele 46; contador y diagramas cambian con cada pestaña.
+
 ---
 
 **Estado: LISTO PARA CONTINUAR** ✅
