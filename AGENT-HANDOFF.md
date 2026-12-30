@@ -3363,4 +3363,38 @@ leerla). Causa: la SPA conservaba la posición de scroll al cambiar de ruta.
 
 ---
 
+## 91. Miniaturas de video completas en el celular (30 dic 2026)
+
+El dueño: en el celular la vista previa del video salía recortada (solo una
+parte arriba a la izquierda); en escritorio se veía bien.
+
+- **Causa**: la API de YouTube crea su `<iframe>` con atributos `width/height`
+  fijos (640×360) y sin estilo; la tarjeta 16:9 (374×210 en un teléfono) lo
+  recortaba. Además, el póster interno de YouTube no se adapta de forma fiable
+  a marcos pequeños.
+- **Arreglo** (`web/src/components/SongVideos.tsx`, `web/src/index.css`,
+  `web/src/lib/youtubeApi.ts`, `shared/song/youtube.ts`):
+  - `.song-video-host > iframe { position:absolute; inset:0; width:100%;
+    height:100%; border:0 }` (clase `song-video-host` en el host) y
+    `width: '100%', height: '100%'` en las opciones de `YT.Player`.
+  - **Fachada propia**: hasta pulsar ▶ la tarjeta muestra la miniatura del
+    video (`youtubeThumbnailUrl(id)` = `https://i.ytimg.com/vi/<id>/hqdefault.jpg`)
+    con `object-cover` (encaje 16:9 completo) y un botón redondo rojo ▶ (SVG
+    propio); al pulsarlo se llama a `player.playVideo()` (o se recuerda para
+    `onReady` si el reproductor aún no está listo) y se oculta la fachada: el
+    reproductor de YouTube, ya cargado detrás, reproduce.
+  - i18n: `songVideos.play` («Play video» / «Reproducir video»).
+- **Tests**: mock de `youtubeApi` con `onReady` y `playVideo`; +2 tests: la
+  miniatura y el ▶ (pulsar antes de ready → se recuerda → `onReady` reproduce
+  y desaparece la fachada; listo → reproduce al instante); el test español
+  comprueba el `aria-label` «Reproducir video». **173 jest + 159 vitest**, tsc,
+  build y CI.
+- **Verificado** en Chrome real en el display, viewport 390×800: la fachada
+  muestra la miniatura completa; tras ▶ desaparece y queda el iframe. En
+  escritorio estrecho la reproducción llena la tarjeta (el video es 4:3 → sus
+  franjas); en la emulación móvil con dpr 2 el interior de YouTube se dibuja más
+  pequeño (artefacto del emulador, no de la página).
+
+---
+
 **Estado: LISTO PARA CONTINUAR** ✅
