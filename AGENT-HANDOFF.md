@@ -3425,6 +3425,40 @@ el título y el usuario/canal de YouTube que antes mostraba el reproductor.
   muestra «RENUEVAME SEÑOR JESUS, YA NO QUIERO SER IGUAL (54)» y
   «Bellissima893» (el canal real del video) sobre la miniatura.
 
+
+---
+
+## 93. Avatar del canal en la fachada del video (30 dic 2026)
+
+El dueño: ya se veían el título y el canal; quería también la «mini miniatura»
+del usuario de YouTube, que antes mostraba el reproductor.
+
+- **Causa**: la fachada tapa la interfaz del reproductor, y YouTube no expone
+  el avatar al sitio: el oEmbed no lo trae, `getVideoData()` tampoco, los
+  postMessage de la API no lo incluyen y las páginas de YouTube no tienen CORS.
+  El avatar solo vivía en la capa del reproductor que aparece al pasar el ratón.
+- **Arreglo**:
+  - `web/src/lib/youtubeInfo.ts`: `fetchYouTubeInfo` devuelve también
+    `authorUrl` (`author_url` del oEmbed); `youtubeAvatarUrl(authorUrl)` lo
+    convierte en `https://unavatar.io/youtube/<@handle|UC…|usuario>` (el
+    servicio externo resuelve el avatar de la página pública del canal y lo
+    sirve con CORS). Rechaza cualquier URL que no sea de un canal de YouTube.
+  - `web/src/components/SongVideos.tsx`: `mergeVideoInfo` conserva también
+    `authorUrl`; junto al canal, un `<img>` circular de 24 px (`alt=""`,
+    `loading="lazy"`, `referrerPolicy="no-referrer"`). Si la imagen falla
+    (`onError`) o no hay URL válida, se oculta y quedan título y canal como
+    antes.
+- **Privacidad** (`web/src/i18n/messages.ts`): `privacy.noTrackText` (ES/EN)
+  nombra ahora a unavatar.io como destino de la petición del avatar;
+  `privacy.updated` pasa al 30 de diciembre de 2026.
+- **Tests**: `web/src/__tests__/youtubeInfo.test.ts` (URL del oEmbed, parseo,
+  `youtubeAvatarUrl` con handle/canal/usuario y rechazo de otros dominios);
+  `SongVideos.test.tsx` +2 (avatar en la fachada; si falla la carga se oculta
+  y queda el nombre). **173 jest + 166 vitest**, tsc, build y CI.
+- **Verificado** con Chrome real (390×800) contra el dev server: la fachada
+  pinta el avatar de `unavatar.io/youtube/@Bellissima893` (900×900, cargado)
+  junto a «Bellissima893»; los 4 canales del catálogo devuelven imagen.
+
 ---
 
 **Estado: LISTO PARA CONTINUAR** ✅
