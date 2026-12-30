@@ -354,6 +354,11 @@ class SongEditor(QMainWindow):
         self.time_combo = QComboBox()
         self.desc_edit = QPlainTextEdit()
         self.desc_edit.setFixedHeight(70)
+        self.videos_edit = QPlainTextEdit()
+        self.videos_edit.setFixedHeight(56)
+        self.videos_edit.setPlaceholderText(
+            "https://www.youtube.com/watch?v=…  (one per line, up to 3)"
+        )
 
         for combo, key in (
             (self.type_combo, "songType"),
@@ -376,6 +381,7 @@ class SongEditor(QMainWindow):
         meta.addRow("Tuning", self.tuning_edit)
         meta.addRow("BPM (0 = unknown)", self.bpm_spin)
         meta.addRow("Time signature", self.time_combo)
+        meta.addRow("YouTube videos (0–3)", self.videos_edit)
         meta.addRow("Performance notes", self.desc_edit)
 
         # Right — body editor.
@@ -454,7 +460,7 @@ class SongEditor(QMainWindow):
         # Live feedback: validate and analyse while typing.
         for widget in (self.title_edit, self.artist_edit, self.key_edit, self.tuning_edit):
             widget.textChanged.connect(self._schedule_refresh)
-        for widget in (self.desc_edit, self.body_edit):
+        for widget in (self.desc_edit, self.body_edit, self.videos_edit):
             widget.textChanged.connect(self._schedule_refresh)
         for widget in (self.capo_spin, self.bpm_spin):
             widget.valueChanged.connect(self._schedule_refresh)
@@ -482,6 +488,11 @@ class SongEditor(QMainWindow):
             "difficulty": self.difficulty_combo.currentData(),
             "description": self.desc_edit.toPlainText(),
             "body": self.body_edit.toPlainText(),
+            "videos": [
+                line.strip()
+                for line in self.videos_edit.toPlainText().splitlines()
+                if line.strip()
+            ],
         }
 
     def load_draft(self, draft: dict[str, Any], meta: dict[str, Any] | None = None) -> None:
@@ -503,6 +514,7 @@ class SongEditor(QMainWindow):
         self.bpm_spin.setValue(int(draft.get("bpm", 0) or 0))
         self.desc_edit.setPlainText(draft.get("description", ""))
         self.body_edit.setPlainText(draft.get("body", ""))
+        self.videos_edit.setPlainText("\n".join(draft.get("videos") or []))
 
     def new_song(self) -> None:
         if not self._leave_current_song():
@@ -710,10 +722,14 @@ class SongEditor(QMainWindow):
             "difficulty": draft["difficulty"],
             "description": draft["description"],
             "body": draft["body"],
+        }
+        if draft["videos"]:
+            entry["videos"] = draft["videos"]
+        entry.update({
             "createdAt": self.current_meta.get("createdAt") or now,
             "updatedAt": now,
             "version": int(self.current_meta.get("version") or 1) + (1 if self.current_path else 0),
-        }
+        })
 
         try:
             CATALOG_DIR.mkdir(parents=True, exist_ok=True)

@@ -8,8 +8,9 @@ export const NOTICE_STORAGE_KEY = 'soh.notice-accepted';
 /**
  * Informational first-visit notice. This site sets no cookies of its own and
  * only keeps what the visitor itself asks for (language choice, local songs,
- * session), so there is no consent to collect and no "reject" option to offer:
- * the panel informs and can be dismissed.
+ * session). Song pages with YouTube videos load Google's player, which may set
+ * its own cookies — the notice says so. The panel informs and can be
+ * dismissed; it does not gate the site.
  *
  * The panel deliberately follows MDHoriZon's cookie consent panel — a large
  * card up to 72rem wide with generous padding, its own light/dark background

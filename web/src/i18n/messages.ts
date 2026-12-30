@@ -54,7 +54,7 @@ export const en = {
   // ── Privacy notice + page ──────────────────────────────────────────────
   'notice.label': 'Cookie and local storage notice',
   'notice.text':
-    'This site uses no tracking cookies or analytics. It only stores in your browser your preferences, your local songs and your session if you sign in.',
+    'This site uses no tracking cookies or analytics of its own. It only stores in your browser your preferences, your local songs and your session if you sign in. Song pages with YouTube videos load Google\'s player, which may set its own cookies.',
   'notice.more': 'More information',
   'notice.ok': 'Got it',
   'footer.privacy': 'Privacy & cookies',
@@ -63,7 +63,7 @@ export const en = {
     'Strings of Heaven is a free, open-source chord and songbook app (GPL-3.0). This page explains what is stored in your browser and what happens when you use the community features.',
   'privacy.cookiesTitle': 'Cookies',
   'privacy.cookiesText':
-    'This site sets no cookies at all — not even for analytics. There are no ad networks, no tracking pixels and no third-party embeds.',
+    'This site sets no cookies of its own — not even for analytics; there are no ad networks and no tracking pixels. Some song pages embed videos with the YouTube player: opening them makes the browser load the player from Google (youtube.com), which may set its own cookies or similar technologies and collect data about the playback, as any embedded YouTube video does. If you prefer not to receive those cookies, block third-party content or cookies in your browser — the rest of the site keeps working.',
   'privacy.storageTitle': 'What is stored on your device',
   'privacy.storageIntro':
     'The app uses your browser\'s local storage only for what you ask it to do:',
@@ -86,11 +86,11 @@ export const en = {
     'If you create an account or submit a song for review, your email (for the account) and the song content (title, artist, body…) go to our Supabase project. A moderator reviews it and, if approved, it is published in the community catalogue. We do not sell or share this data, and you can ask for it to be deleted at the contact below.',
   'privacy.noTrackTitle': 'No analytics, no advertising',
   'privacy.noTrackText':
-    'We do not measure visits, do not use marketing cookies and do not track you across sites. The only network requests go to Supabase (community catalogue, sign-in, moderation).',
+    'We do not measure visits, do not use marketing cookies and do not track you across sites. The network requests go to Supabase (community catalogue, sign-in, moderation) and, for songs with videos, to YouTube/Google to load the player.',
   'privacy.contactTitle': 'Contact',
   'privacy.contactText':
     'Questions or data requests: linuxfrontier@proton.me. The source code is on GitHub — GPL-3.0.',
-  'privacy.updated': 'Last updated: 25 December 2026',
+  'privacy.updated': 'Last updated: 29 December 2026',
   // ── Song controls (transpose / auto-scroll / accidentals) ──────────────
   'controls.label': 'Transpose, auto-scroll and accidentals',
   'controls.transposeDown': 'Down one semitone',
@@ -160,6 +160,11 @@ export const en = {
   'song.version': 'Version',
   'song.notes': 'Notes',
   'song.lastEdited': 'Last edited {date}',
+  'songVideos.label': 'Videos of the song',
+  'songVideos.headingOne': 'Video',
+  'songVideos.heading': 'Videos',
+  'songVideos.player': 'YouTube video {n}',
+  'songVideos.watch': 'Watch on YouTube',
   'song.title': 'Song — Strings Of Heaven',
   'song.errorLoading': 'Failed to load song',
   'song.breadcrumbSongs': 'Songs',
@@ -480,7 +485,7 @@ export const es: Record<MessageKey, string> = {
   // ── Privacy notice + page ──────────────────────────────────────────────
   'notice.label': 'Aviso de cookies y almacenamiento local',
   'notice.text':
-    'Esta web no usa cookies de seguimiento ni analítica. Solo guarda en tu navegador tus preferencias, tus canciones locales y tu sesión si inicias sesión.',
+    'Esta web no usa cookies de seguimiento ni analítica propias. Solo guarda en tu navegador tus preferencias, tus canciones locales y tu sesión si inicias sesión. Las canciones con videos de YouTube cargan el reproductor de Google, que puede poner sus propias cookies.',
   'notice.more': 'Más información',
   'notice.ok': 'Entendido',
   'footer.privacy': 'Privacidad y cookies',
@@ -489,7 +494,7 @@ export const es: Record<MessageKey, string> = {
     'Strings of Heaven es una aplicación libre y de código abierto de acordes y cancionero (GPL-3.0). Esta página explica qué se guarda en tu navegador y qué ocurre cuando usas las funciones de la comunidad.',
   'privacy.cookiesTitle': 'Cookies',
   'privacy.cookiesText':
-    'Este sitio no usa cookies en absoluto — ni siquiera de analítica. No hay redes publicitarias, píxeles de seguimiento ni contenidos incrustados de terceros.',
+    'Este sitio no usa cookies propias — ni siquiera de analítica; no hay redes publicitarias ni píxeles de seguimiento. Algunas canciones incluyen videos con el reproductor de YouTube: al abrirlas, el navegador carga el reproductor desde Google (youtube.com), que puede poner sus propias cookies o tecnologías similares y recoger datos de la reproducción, como cualquier video incrustado de YouTube. Si prefieres no recibir esas cookies, bloquea el contenido o las cookies de terceros en tu navegador — el resto de la web sigue funcionando.',
   'privacy.storageTitle': 'Qué se guarda en tu dispositivo',
   'privacy.storageIntro':
     'La aplicación usa el almacenamiento local de tu navegador solo para lo que tú le pides:',
@@ -512,11 +517,11 @@ export const es: Record<MessageKey, string> = {
     'Si creas una cuenta o envías una canción para revisión, tu correo (para la cuenta) y el contenido de la canción (título, artista, letra…) van a nuestro proyecto de Supabase. Un moderador la revisa y, si se aprueba, se publica en el catálogo de la comunidad. No vendemos ni compartimos esos datos, y puedes pedir su borrado en el contacto de abajo.',
   'privacy.noTrackTitle': 'Sin analítica ni publicidad',
   'privacy.noTrackText':
-    'No medimos visitas, no usamos cookies de marketing y no te rastreamos entre sitios. Las únicas peticiones de red van a Supabase (catálogo comunitario, inicio de sesión, moderación).',
+    'No medimos visitas, no usamos cookies de marketing y no te rastreamos entre sitios. Las peticiones de red van a Supabase (catálogo comunitario, inicio de sesión, moderación) y, en las canciones con videos, a YouTube/Google para cargar el reproductor.',
   'privacy.contactTitle': 'Contacto',
   'privacy.contactText':
     'Preguntas o solicitudes de datos: linuxfrontier@proton.me. El código fuente está en GitHub — GPL-3.0.',
-  'privacy.updated': 'Última actualización: 25 de diciembre de 2026',
+  'privacy.updated': 'Última actualización: 29 de diciembre de 2026',
   // ── Song controls (transpose / auto-scroll / accidentals) ──────────────
   'controls.label': 'Transposición, scroll automático y bemoles',
   'controls.transposeDown': 'Bajar un semitone',
@@ -586,6 +591,11 @@ export const es: Record<MessageKey, string> = {
   'song.version': 'Versión',
   'song.notes': 'Notas',
   'song.lastEdited': 'Editada el {date}',
+  'songVideos.label': 'Videos de la canción',
+  'songVideos.headingOne': 'Video',
+  'songVideos.heading': 'Videos',
+  'songVideos.player': 'Reproductor de YouTube {n}',
+  'songVideos.watch': 'Ver en YouTube',
   'song.title': 'Canción — Strings Of Heaven',
   'song.errorLoading': 'No se pudo cargar la canción',
   'song.breadcrumbSongs': 'Canciones',

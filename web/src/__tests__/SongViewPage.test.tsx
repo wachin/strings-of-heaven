@@ -32,6 +32,10 @@ const mocks = vi.hoisted(() => {
         id: 'a-quien-ire-luis-enrrique-espinosa',
         title: 'A quién iré',
         artist: 'Luis Enrrique Espinosa',
+        videos: [
+          'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+          'https://youtu.be/9bZkp7q19f0',
+        ],
       },
     ],
   };
@@ -171,6 +175,27 @@ describe('SongViewPage — songs from the published catalog', () => {
     await screen.findByRole('heading', { name: 'A quién iré' });
     expect(screen.getByText('Catalog')).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'Edit' })).not.toBeInTheDocument();
+  });
+
+  it('shows the YouTube players under the body', async () => {
+    renderAt(`/song/${catalogId}`);
+
+    await screen.findByRole('heading', { name: 'A quién iré' });
+    const frames = screen.getAllByTitle(/YouTube video/);
+    expect(frames).toHaveLength(2);
+    expect(frames[0]).toHaveAttribute('src', 'https://www.youtube.com/embed/dQw4w9WgXcQ?rel=0');
+    expect(screen.getAllByRole('link', { name: /Watch on YouTube/ })[0]).toHaveAttribute(
+      'href',
+      'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+    );
+  });
+
+  it('shows no video section for a song without videos', async () => {
+    seed([SONG]);
+    renderAt('/song/song-1');
+
+    await screen.findByRole('heading', { name: 'Como el ciervo' });
+    expect(screen.queryByTitle(/YouTube video/)).not.toBeInTheDocument();
   });
 });
 

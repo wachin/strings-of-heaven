@@ -10,6 +10,7 @@
 import type { SongDraft } from '../types/song';
 import { emptySongEntry } from '../types/song';
 import { isChordLine } from '../engine/music_theory';
+import { MAX_SONG_VIDEOS, youtubeVideoId } from './youtube';
 
 // ── Validation ────────────────────────────────────────────────────────────────
 
@@ -51,6 +52,12 @@ export function validateSongDraft(
   }
   if (draft.body.length > limits.maxBodyLength) {
     errors.body = `Song body is too large (max ${limits.maxBodyLength} characters).`;
+  }
+  const videos = (draft.videos ?? []).map((v) => v.trim()).filter(Boolean);
+  if (videos.length > MAX_SONG_VIDEOS) {
+    errors.videos = `At most ${MAX_SONG_VIDEOS} YouTube links are allowed.`;
+  } else if (videos.some((v) => youtubeVideoId(v) === null)) {
+    errors.videos = 'Each video must be a YouTube link (youtube.com/watch?v=…, youtu.be/…, shorts…).';
   }
 
   return errors;

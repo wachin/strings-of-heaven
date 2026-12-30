@@ -94,7 +94,8 @@ describe('Privacy page', () => {
     renderApp('/privacy');
 
     expect(screen.getByRole('heading', { level: 1, name: 'Privacy and cookies' })).toBeInTheDocument();
-    expect(screen.getByText(/sets no cookies at all/i)).toBeInTheDocument();
+    expect(screen.getByText(/sets no cookies of its own/i)).toBeInTheDocument();
+    expect(screen.getByText(/block third-party content or cookies/i)).toBeInTheDocument();
     expect(screen.getByText(/What is stored on your device/i)).toBeInTheDocument();
     expect(screen.getByText(/What is sent when you sign in or submit a song/i)).toBeInTheDocument();
     expect(screen.getByText(/No analytics, no advertising/i)).toBeInTheDocument();
@@ -108,7 +109,8 @@ describe('Privacy page', () => {
     renderAppInLanguage('es', '/privacy');
 
     expect(screen.getByRole('heading', { level: 1, name: 'Privacidad y cookies' })).toBeInTheDocument();
-    expect(screen.getByText(/no usa cookies en absoluto/i)).toBeInTheDocument();
+    expect(screen.getByText(/no usa cookies propias/i)).toBeInTheDocument();
+    expect(screen.getByText(/bloquea el contenido o las cookies de terceros/i)).toBeInTheDocument();
     expect(screen.getByText(/Qué se guarda en tu dispositivo/i)).toBeInTheDocument();
   });
 });

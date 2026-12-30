@@ -126,6 +126,13 @@ export interface SongEntry {
    */
   body: string;
 
+  /**
+   * YouTube links for the song (0–3): the song's video, a tutorial, a live
+   * version… Optional. Song pages show them under the body in YouTube's own
+   * player; songs without links show nothing.
+   */
+  videos?: string[];
+
   // ── Meta ──────────────────────────────────────────────────────────────────
   /** ISO 8601 timestamp of creation. */
   createdAt: string;

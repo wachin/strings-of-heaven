@@ -23,6 +23,7 @@ import { usePageTitle } from '../hooks/usePageTitle';
 import { usePublishedCatalog } from '../hooks/usePublishedCatalog';
 import { useSongStorage } from '../hooks/useSongStorage';
 import { SongBody } from '../components/SongBody';
+import { SongVideos } from '../components/SongVideos';
 import { SongActions } from '../components/SongActions';
 import { ChordsPanel } from '../components/ChordsPanel';
 import { SongControls } from '../components/SongControls';
@@ -387,6 +388,7 @@ export function SongViewPage() {
             />
           ) : null}
           <SongBody body={displayedBody} instrument={chordInstrument} />
+          <SongVideos videos={song.videos} />
         </div>
       </div>
 

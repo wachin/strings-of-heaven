@@ -3125,4 +3125,53 @@ Tres peticiones del dueño:
 
 ---
 
+## 83. Videos de YouTube por canción (29 dic 2026)
+
+El dueño pidió poder poner 1–3 enlaces de YouTube por canción desde el editor,
+que se vean **directamente** en un reproductor debajo del cuerpo (sin rótulos
+propios: el título lo muestra el video), y cambiar el aviso de cookies para
+decir que Google pone cookies para reproducir los videos.
+
+- **Dato** (`shared/types/song.ts`): `SongEntry.videos?: string[]` (opcional,
+  máx. 3; no está en `emptySongEntry` → los JSON viejos no cambian).
+- **Parser** (`shared/song/youtube.ts`, nuevo): `youtubeVideoId()` acepta
+  `watch?v=`, `youtu.be/`, `shorts`, `embed`, `live`, `music.youtube.com`, `m.`,
+  sin protocolo o el id de 11 caracteres; rechaza otros sitios; `youtubeVideoIds()`
+  conserva el orden, quita inválidos/duplicados y corta a 3;
+  `youtubeEmbedUrl()` = `https://www.youtube.com/embed/<id>?rel=0`,
+  `youtubeWatchUrl()` = `https://www.youtube.com/watch?v=<id>`.
+- **Validación** (`shared/song/authoring.ts`, `validateSongDraft`): error
+  `videos` si hay más de 3 o alguno no es de YouTube (la usa el editor vía el
+  puente y el formulario web).
+- **Editor** (`tools/song-editor/main.py`): campo **YouTube videos (0–3)**
+  (`QPlainTextEdit` de 56 px, una URL por línea) entre «Time signature» y
+  «Performance notes»; `load_draft` / `current_draft` / `save_song` (se
+  escribe `"videos"` después de `"body"` **solo si hay links**) y refresco en
+  vivo al teclear.
+- **Web** (`web/src/components/SongVideos.tsx`, nuevo; en `SongViewPage`
+  debajo de `<SongBody>`): sección «Video/Videos» con tarjetas 16:9
+  (`aspect-video`, `rounded-xl`, `bg-black`, `shadow-lg`, `ring`), iframe de
+  YouTube (`loading="lazy"`, `allow=…`, `allowFullScreen`, `referrerpolicy`),
+  rejilla de 2 columnas si hay más de uno y enlace «▶ Ver en YouTube»
+  (`target=_blank`, que en el celular abre la app). Sin videos no se pinta nada.
+  Claves nuevas: `songVideos.label/headingOne/heading/player/watch` (EN/ES).
+- **Privacidad** (`web/src/i18n/messages.ts`, `PrivacyNotice` docstring): el
+  aviso y la página dicen que el sitio no tiene cookies propias, pero que las
+  canciones con videos cargan el reproductor de Google, que puede poner sus
+  cookies; se explica cómo bloquear contenido/cookies de terceros. `noTrackText`
+  y «Last updated» (29 dic 2026) actualizados, ES y EN.
+- **Tests**: `shared/__tests__/youtube.test.ts` (formas de URL, rechazos,
+  dedupe/tope 3, URLs, validación); `web/src/__tests__/SongVideos.test.tsx`
+  (nada sin videos/inválidos, iframes en orden, enlace, singular «Video», tope 3,
+  español); `SongViewPage.test` (+2: players bajo el cuerpo, sin sección si no
+  hay videos); `Privacy.test` (textos nuevos). **171 jest + 149 vitest**, tsc,
+  build y CI.
+- **Verificado** además: editor en offscreen (cargar/guardar 2 links → JSON con
+  `videos`, reabrir; un link de Vimeo → error de validación y no guarda); página
+  local con una entrada temporal de 2 videos (2 iframes, «Ver en YouTube», aviso
+  nuevo) — la entrada temporal se borró.
+- No entran en el commit los cambios de catálogo pendientes del dueño.
+
+---
+
 **Estado: LISTO PARA CONTINUAR** ✅

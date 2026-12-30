@@ -25,6 +25,7 @@ Strings Of Heaven lets musicians look up chord diagrams, explore scales, learn m
 - **Piano diagrams** — keyboard SVG with highlighted keys and scale-degree labels per chord
 - **Scale viewer** — visualize notes of any scale on the fretboard (major, natural minor, harmonic minor, pentatonic, and all 7 Greek modes)
 - **Music theory** — reference for intervals, chord formulas, scale harmonization, and modes
+- **YouTube videos** — up to three links per song, set in the desktop catalog editor, shown under the body in YouTube's own player (16:9, rounded cards) with a «Watch on YouTube» link that opens the app on phones. Pages with videos load Google's player — the privacy notice says so
 - **Piano tutorial** — a 17-lesson beginner course for 8–15 year olds (posture, fingers, chords, scale, arpeggios, left hand, sharps/flats, two worship songs, practice routine) with illustrated keyboards; full text in Spanish and English. Linked from the footer's **Discover** section ("Tutorial de piano" / "Piano tutorial") at `/tutorial`
 - **Dark / light mode**
 - **Offline-first** — all chord data is bundled locally; no external API calls required

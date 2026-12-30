@@ -62,6 +62,15 @@ PyQt6 — the system package `python3-pyqt6` or a pip install — even when anot
 `python3` (uv, conda, pyenv…) comes first in the `PATH`, checks Node and the
 npm/esbuild dependency, and shows a dialog if something is missing.
 
+## YouTube videos
+
+**YouTube videos (0–3)** (in *Song info & musical settings*, one link per line)
+saves an optional `videos` list in the JSON: `youtube.com/watch?v=…`,
+`youtu.be/…`, `shorts`, `embed`, `live`, `music.youtube.com` or a bare video
+id. The shared validation rejects more than three links or links that are not
+YouTube videos, and the song page shows them under the body in YouTube's
+player (songs without links show nothing).
+
 ## Remembered song and file name
 
 The editor remembers (in the user config dir, `QSettings`
