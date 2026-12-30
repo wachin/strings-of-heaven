@@ -3459,6 +3459,33 @@ del usuario de YouTube, que antes mostraba el reproductor.
   pinta el avatar de `unavatar.io/youtube/@Bellissima893` (900×900, cargado)
   junto a «Bellissima893»; los 4 canales del catálogo devuelven imagen.
 
+
+---
+
+## 94. Explorador de acordes: diagramas a la mitad y todas las posiciones (30 dic 2026)
+
+El dueño: en `/chords` los diagramas de guitarra y ukelele se veían muy grandes
+(406 px de ancho) y había que pulsar «Todas las posiciones de …» para ver las
+demás.
+
+- `web/src/pages/ChordsPage.tsx`:
+  - Diagrama principal dentro de `mx-auto w-1/2` para guitarra y ukelele
+    (203 px en escritorio); el piano sigue a ancho completo (406 px).
+  - Se quitó el enlace a `/chord/…`: debajo va el texto «Todas las posiciones
+    de {nombre}» y una rejilla de 2 columnas con todas las posiciones (179 px
+    por diagrama). Cada una es un `<button>` con `aria-pressed` que cambia el
+    diagrama principal con `setPositionIndex`; el store ya reinicia el índice al
+    cambiar de nota, tipo o instrumento. La elegida queda resaltada y, si solo
+    hay una (piano), no hay rejilla. `/chord/…` sigue accesible desde `/explore`.
+- **Tests**: `web/src/__tests__/ChordsPage.test.tsx` (nuevo, 3): Do mayor en
+  guitarra tiene 4 botones de posición y 5 diagramas, sin enlace, con `w-1/2`;
+  pulsar la posición 2 cambia el diagrama principal y `aria-pressed`; el piano
+  conserva su tamaño y no tiene rejilla. **173 jest + 169 vitest**, tsc, build
+  y CI.
+- **Verificado** con Chrome real: guitarra 203×219, ukelele 203×298, piano
+  406×128; rejilla de 4 posiciones (179×193) y el clic cambia el principal
+  («position at fret 3»).
+
 ---
 
 **Estado: LISTO PARA CONTINUAR** ✅
