@@ -3528,6 +3528,33 @@ el primero.
   además de los 4 de Do mayor. **173 jest + 170 vitest**, tsc, build y CI.
 - Verificado en vivo: F m7 → 6 diagramas; C m9/D# → 2.
 
+
+---
+
+## 97. Inversiones de piano en el explorador de acordes (30 dic 2026)
+
+El dueño: en `/chords` la pestaña Piano solo mostraba un teclado; faltaban las
+variantes.
+
+- `web/src/pages/ChordsPage.tsx`: para piano se generan las inversiones con
+  `pianoInversionNotes` / `pianoInversionPitches` (las mismas del panel de
+  acordes) a partir de las notas de `positions[0].frets`, y se muestran todas
+  de una vez: teclados de ancho completo apilados, cada uno con su etiqueta
+  (`voicing.root` / `voicing.inversion`: «Raíz», «Inversión #1»…). El
+  `aria-label` del teclado lleva el nombre y la inversión. Encabezado nuevo
+  `chords.allInversions` («Todas las inversiones de {name}» / «All inversions
+  of {name}»). Guitarra y ukelele conservan su rejilla de posiciones; el piano
+  ya no pasa por el diagrama único.
+- `web/src/i18n/messages.ts`: claves `chords.allInversions` (ES/EN) y
+  `voicing.root` en español pasa de «Root» a «Raíz» (también en el panel de
+  acordes de las canciones).
+- **Tests**: `ChordsPage.test.tsx` — Do mayor en piano → 3 inversiones con las
+  notas C,E,G / E,G,C / G,C,E, etiquetas Root/Inversion #1/#2 y sin `w-1/2`;
+  Do 13 → 7 inversiones (hasta «Inversion #6»). **173 jest + 171 vitest**,
+  tsc, build y CI.
+- **Verificado** con Chrome real: Do mayor → 3 teclados de 388 px con sus
+  etiquetas; Do 13 → 7 inversiones.
+
 ---
 
 **Estado: LISTO PARA CONTINUAR** ✅
