@@ -3699,6 +3699,26 @@ columna derecha del menú móvil; las dos columnas quedaron bien.
   390 px con la columna derecha Biblioteca de acordes / Cada acorde / Tutorial
   de piano, sin desbordamiento horizontal.
 
+
+---
+
+## 103. Selector de tema arriba del menú móvil (30 dic 2026)
+
+El dueño: en el celular, el selector de tema claro/oscuro debía estar debajo
+de las tres rayitas, donde hay espacio.
+
+- `web/src/App.tsx`: el botón de tema (sol/luna) del menú móvil pasó de la
+  fila inferior (cuenta/idioma) a una fila propia arriba del todo del
+  desplegable, alineado a la derecha justo debajo de «≡»; la fila inferior
+  queda solo con AuthMenu y ES / EN. Mismo `onClick`/`themeLabel` y mismas
+  etiquetas bilingües.
+- **Tests**: `Header.test.tsx` comprueba que el botón de tema del menú móvil
+  está antes del primer enlace (arriba de las columnas); sigue cambiando el
+  tema. **176 jest + 177 vitest**, tsc, build y CI.
+- **Verificado** con Chrome real (390×800): el botón queda en x 342–374,
+  y 63 (el «≡» termina en y 44), antes de «Inicio» (y 103); al pulsarlo cambia
+  a oscuro y la etiqueta a «Cambiar a modo claro».
+
 ---
 
 **Estado: LISTO PARA CONTINUAR** ✅
