@@ -3648,6 +3648,40 @@ El dueño: en `/explore` faltaban las pestañas Guitarra / Piano / Ukelele.
 - **Verificado** con Chrome real: para Do, Guitarra 70 acordes, Piano 44 y
   Ukelele 46; contador y diagramas cambian con cada pestaña.
 
+
+---
+
+## 101. Menú de herramientas y nombre de la biblioteca (30 dic 2026)
+
+El dueño: en el pie, el enlace «Explore» tenía que llamarse «Chord library» /
+«Biblioteca de acordes»; y un icono a la izquierda de «Inicio» que abra un
+menú con la biblioteca (`/explore`) y el explorador de acordes (`/chords`); en
+móvil, esos dos enlaces arriba del menú ≡, en una columna a la derecha y con
+la etiqueta corta «Cada acorde».
+
+- `web/src/i18n/messages.ts`: `footer.explore` → «Chord library» /
+  «Biblioteca de acordes»; nuevas claves `nav.musicTools` («Music tools» /
+  «Herramientas para músicos») y `nav.chordsShort` («Every chord» / «Cada
+  acorde»). El título de `/explore` ya era `explore.title` («Chord library» /
+  «Biblioteca de acordes»).
+- `web/src/App.tsx`:
+  - `ToolsMenu` (nuevo): botón-icono (caja de herramientas con nota musical)
+    a la izquierda de «Inicio»; desplegable con `explore.title` → `/explore` y
+    `chords.heading` → `/chords`; se cierra al navegar, al hacer clic fuera y
+    con Escape.
+  - `NAV` móvil sin «Explorar» (ya está en la columna de herramientas): la
+    columna izquierda queda Inicio/Canciones/Enviar/Escalas/Teoría y la derecha
+    (52 %, borde izquierdo) Biblioteca de acordes / Cada acorde.
+  - `DESKTOP_NAV` sin cambios (Inicio/Canciones/Enviar) más el icono.
+- **Tests**: `Header.test.tsx` (ahora con `I18nProvider`): menú de herramientas
+  (enlaces, Escape, navegación y cierre), pie «Chord library», menú móvil con
+  la columna derecha y etiqueta corta «Every chord» (sin «Explore»), y versión
+  en español (herramientas, pie, columna móvil). **176 jest + 177 vitest**,
+  tsc, build y CI.
+- **Verificado** con Chrome real: icono a la izquierda de «Inicio» (x 290 vs
+  326) con desplegable de dos enlaces; móvil 390 px: columnas de 160/186 px con
+  «Biblioteca de acordes» y «Cada acorde».
+
 ---
 
 **Estado: LISTO PARA CONTINUAR** ✅

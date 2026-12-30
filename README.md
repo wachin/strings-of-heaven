@@ -36,11 +36,18 @@ Strings Of Heaven lets musicians look up chord diagrams, explore scales, learn m
   and, on a touch screen, briefly when the icon is tapped), the **song search
   box** (goes to `/songs?q=…`) and the sections/account links, the **ES / EN**
   language button and a **sun / moon** theme toggle.
-- **Phone:** the **≡ menu** opens the full list — Home, Explore, Songs, Submit,
-  Scales, Theory, the account options (Sign in / My submissions / Review / Sign
-  out), ES / EN and the theme toggle.
-- **Desktop:** the sections **Home / Songs / Submit** are in the bar; *Explore,
-  Scales*, *Theory* and the *Piano tutorial* live in the footer ("Discover") and in the phone menu.
+- **Music tools:** a small **toolbox-with-a-note icon to the left of Home**
+  opens a dropdown with **Chord library** (`/explore`) and **Every chord. Three
+  instruments.** (`/chords`); it closes on navigation, on a click outside and
+  with Escape.
+- **Phone:** the **≡ menu** has two columns: Home, Songs, Submit, Scales and
+  Theory on the left, and the same two music tools on the right (the chord
+  explorer is shortened to **Every chord**); below are the account options
+  (Sign in / My submissions / Review / Sign out), ES / EN and the theme toggle.
+- **Desktop:** the sections **Home / Songs / Submit** are in the bar plus the
+  music-tools icon; *Scales*, *Theory* and the *Piano tutorial* live in the
+  footer ("Discover") and in the phone menu. The footer names the library link
+  **Chord library** (it used to say "Explore").
 - **On a song**, scrolling down past the controls bar **swaps the search box
   for that bar** (transpose / auto-scroll / ♭♯); it stays in the header while
   you keep scrolling down and gives the search box back when you scroll up.
