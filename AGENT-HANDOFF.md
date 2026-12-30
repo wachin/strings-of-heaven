@@ -3395,6 +3395,36 @@ parte arriba a la izquierda); en escritorio se veía bien.
   franjas); en la emulación móvil con dpr 2 el interior de YouTube se dibuja más
   pequeño (artefacto del emulador, no de la página).
 
+
+---
+
+## 92. Título y canal del video en la fachada (30 dic 2026)
+
+El dueño: con la fachada de la miniatura ya se ve bien el video, pero se perdió
+el título y el usuario/canal de YouTube que antes mostraba el reproductor.
+
+- **Causa**: la fachada propia (miniatura + ▶) tapa la interfaz del
+  reproductor, que es quien mostraba el título; el reproductor incrustado de
+  YouTube no expone el canal (`getVideoData()` devuelve `author: ''`).
+- **Arreglo**:
+  - `web/src/lib/youtubeInfo.ts` (nuevo): `youtubeOEmbedUrl(id)` y
+    `fetchYouTubeInfo(id)` — pide
+    `https://www.youtube.com/oembed?url=...&format=json` (YouTube responde con
+    CORS para navegadores) y devuelve `{ title, author }` (`author_name`); si no
+    responde o la respuesta no sirve, `null`.
+  - `web/src/components/SongVideos.tsx`: al montar la tarjeta pide el oEmbed y
+    lo pinta en la fachada (degradado inferior, título en 2 líneas y canal
+    debajo); `player.getVideoData()` en `onReady` queda como respaldo del
+    título. `mergeVideoInfo` evita que una fuente pise el dato de la otra. Al
+    pulsar ▶ la fachada desaparece y el reproductor muestra su propio título.
+  - `web/src/lib/youtubeApi.ts`: `getVideoData?()` en `YouTubePlayer`.
+- **Tests**: mock de `youtubeInfo`; +2 (título y canal desde el oEmbed;
+  respaldo con el título del reproductor si el oEmbed no responde).
+  **173 jest + 161 vitest**, tsc, build y CI.
+- **Verificado** con Chrome real (390×800) contra el dev server: la fachada
+  muestra «RENUEVAME SEÑOR JESUS, YA NO QUIERO SER IGUAL (54)» y
+  «Bellissima893» (el canal real del video) sobre la miniatura.
+
 ---
 
 **Estado: LISTO PARA CONTINUAR** ✅
