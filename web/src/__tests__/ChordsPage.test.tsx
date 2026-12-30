@@ -33,6 +33,22 @@ describe('ChordsPage', () => {
     expect(container.querySelector('.w-1\\/2')).toBeNull();
   });
 
+  it('shows G major once per diagram, not the duplicated 320003 entry', () => {
+    const store = createAppStore();
+    store.dispatch(setKey('G'));
+    render(
+      <Provider store={store}>
+        <MemoryRouter>
+          <ChordsPage />
+        </MemoryRouter>
+      </Provider>,
+    );
+
+    const diagrams = screen.getAllByRole('img', { name: /G Major chord on guitar/ });
+    expect(diagrams).toHaveLength(4);
+    expect(new Set(diagrams.map((diagram) => diagram.getAttribute('aria-label'))).size).toBe(4);
+  });
+
   it('renders every position the data has, whatever the count', () => {
     // Guitar has chords with 2–7 positions and ukulele with 1–4; the grid is
     // not capped at the four fingerings of C Major.

@@ -34,6 +34,42 @@ function databaseFor(instrument: Instrument): ChordDatabase {
   return databases[instrument];
 }
 
+/**
+ * What a diagram draws: its frets, the fret the grid starts at and its barres.
+ * Finger numbers are left out on purpose: chords-db lists G major's open
+ * position twice with a different finger assignment, and the two pictures are
+ * identical.
+ */
+function diagramKey(position: ChordPosition): string {
+  return JSON.stringify([position.frets, position.baseFret ?? 1, position.barres ?? []]);
+}
+
+/** Drops repeated diagrams inside one chord, keeping the first. */
+function uniquePositions(positions: ChordPosition[]): ChordPosition[] {
+  const seen = new Set<string>();
+  return positions.filter((position) => {
+    const key = diagramKey(position);
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
+/** The database with repeated diagrams removed from every chord. */
+function withUniquePositions(database: ChordDatabase): ChordDatabase {
+  let changed = false;
+  const result: ChordDatabase = {};
+  for (const [note, chords] of Object.entries(database)) {
+    result[note] = chords.map((chord) => {
+      const positions = uniquePositions(chord.positions);
+      if (positions.length === chord.positions.length) return chord;
+      changed = true;
+      return { ...chord, positions };
+    });
+  }
+  return changed ? result : database;
+}
+
 /** True when the chord database for this instrument has been loaded. */
 export function isChordDatabaseLoaded(instrument: Instrument): boolean {
   return Object.keys(databases[instrument] ?? {}).length > 0;
@@ -43,7 +79,7 @@ export function isChordDatabaseLoaded(instrument: Instrument): boolean {
 export function setChordDatabases(partial: Partial<Record<Instrument, ChordDatabase>>): void {
   (Object.keys(partial) as Instrument[]).forEach((instrument) => {
     const db = partial[instrument];
-    if (db) databases[instrument] = db;
+    if (db) databases[instrument] = withUniquePositions(db);
   });
 }
 

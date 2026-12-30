@@ -77,6 +77,52 @@ describe('getChordPositions', () => {
   it('returns an empty array for unknown chords', () => {
     expect(getChordPositions('C', 'nonexistent', 'guitar')).toEqual([]);
   });
+
+  it('lists G major once per diagram, not per finger assignment', () => {
+    // chords-db repeated the open position (320003) with different fingers.
+    const positions = getChordPositions('G', 'major', 'guitar');
+    expect(positions).toHaveLength(4);
+    const diagrams = positions.map((p) =>
+      JSON.stringify([p.frets, p.baseFret ?? 1, p.barres ?? []]),
+    );
+    expect(new Set(diagrams).size).toBe(4);
+    // The first of the two original entries, with its finger numbers, is kept.
+    expect(positions[0].frets).toEqual([3, 2, 0, 0, 0, 3]);
+    expect(positions[0].fingers).toEqual([2, 1, 0, 0, 0, 3]);
+  });
+
+  it('drops two positions that draw the same diagram with different fingers', () => {
+    const ALL = {
+      guitar: guitarChords as unknown as ChordDatabase,
+      piano: pianoChords as unknown as ChordDatabase,
+      ukulele: ukuleleChords as unknown as ChordDatabase,
+    };
+    try {
+      setChordDatabases({
+        guitar: {
+          C: [
+            {
+              key: 'C',
+              suffix: 'major',
+              displayName: 'C major',
+              positions: [
+                { frets: [3, 2, 0, 0, 0, 3], fingers: [2, 1, 0, 0, 0, 3], baseFret: 1, barres: [] },
+                { frets: [3, 2, 0, 0, 0, 3], fingers: [3, 2, 0, 0, 0, 4], baseFret: 1, barres: [] },
+                { frets: [1, 3, 3, 2, 1, 1], fingers: [1, 3, 4, 2, 1, 1], baseFret: 3, barres: [1] },
+              ],
+            },
+          ],
+        } as unknown as ChordDatabase,
+      });
+
+      const positions = getChordPositions('C', 'major', 'guitar');
+      expect(positions).toHaveLength(2);
+      expect(positions[0].fingers).toEqual([2, 1, 0, 0, 0, 3]);
+      expect(positions[1].baseFret).toBe(3);
+    } finally {
+      setChordDatabases(ALL);
+    }
+  });
 });
 
 describe('getChord / getSuffixes / chordExists', () => {

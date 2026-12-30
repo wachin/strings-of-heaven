@@ -14,6 +14,21 @@ const fs = require('fs');
 const path = require('path');
 
 /**
+ * Two positions that draw the same picture — same frets, starting fret and
+ * barres — are one diagram even when their finger numbers differ. chords-db
+ * lists G major's open position twice with different fingers; keep the first.
+ */
+function uniqueDiagrams(positions) {
+  const seen = new Set();
+  return positions.filter((position) => {
+    const key = JSON.stringify([position.frets, position.baseFret ?? 1, position.barres ?? []]);
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
+/**
  * Where the chords-db JSON lives. The repo's canonical place is
  * `third-party/chords-db` (the submodule was removed, so it has to be
  * cloned); a plain checkout under `8vo/chords-db` is accepted too, and
@@ -214,13 +229,9 @@ function processGuitarChords(raw, sourceChords = []) {
       const suffix = normalizeSuffix(chord.suffix);
       if (result[note].some((c) => c.suffix === suffix)) continue;
 
-      // Optimize positions - keep only unique ones, remove duplicates.
-      // Compare the whole position: same frets/fingers at a different baseFret
-      // (or with different barres/capo/midi) is a different voicing.
-      const uniquePositions = positions.filter(
-        (pos, index, self) =>
-          index === self.findIndex((p) => JSON.stringify(p) === JSON.stringify(pos))
-      );
+      // Keep one diagram per fingering shape: the same frets, starting fret
+      // and barres with different finger numbers still draw the same picture.
+      const uniquePositions = uniqueDiagrams(positions);
 
       result[note].push({
         key,
@@ -278,14 +289,10 @@ function processUkuleleChords(raw, sourceChords = []) {
       const suffix = normalizeSuffix(chord.suffix);
       if (result[note].some((c) => c.suffix === suffix)) continue;
 
-      // Ukulele has 4 strings, optimize positions. The whole position must
-      // match: the same frets/fingers can be a different voicing when the
-      // baseFret (or the barres) differ — comparing only frets+fingers dropped
-      // 78 real ukulele positions.
-      const uniquePositions = positions.filter(
-        (pos, index, self) =>
-          index === self.findIndex((p) => JSON.stringify(p) === JSON.stringify(pos))
-      );
+      // The diagram shape is frets + starting fret + barres: the same frets
+      // with a different baseFret (or barres) is a different voicing, while a
+      // different finger assignment is not.
+      const uniquePositions = uniqueDiagrams(positions);
 
       result[note].push({
         key,
