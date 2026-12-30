@@ -201,6 +201,13 @@ function ToolsMenu() {
           >
             {t('chords.heading')}
           </Link>
+          <Link
+            to="/tutorial"
+            onClick={() => setOpen(false)}
+            className={`block ${MENU_IDLE}`}
+          >
+            {t('footer.pianoTutorial')}
+          </Link>
         </div>
       )}
     </div>
@@ -463,6 +470,12 @@ export default function App() {
                   className="block rounded-md px-2 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"
                 >
                   {t('nav.chordsShort')}
+                </Link>
+                <Link
+                  to="/tutorial"
+                  className="block rounded-md px-2 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"
+                >
+                  {t('footer.pianoTutorial')}
                 </Link>
               </nav>
             </div>

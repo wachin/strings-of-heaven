@@ -77,6 +77,10 @@ describe('Header', () => {
     expect(
       within(menu).getByRole('link', { name: 'Every chord. Three instruments.' }),
     ).toHaveAttribute('href', '/chords');
+    expect(within(menu).getByRole('link', { name: 'Piano tutorial' })).toHaveAttribute(
+      'href',
+      '/tutorial',
+    );
 
     await user.keyboard('{Escape}');
     expect(tools).toHaveAttribute('aria-expanded', 'false');
@@ -121,6 +125,10 @@ describe('Header', () => {
       'href',
       '/chords',
     );
+    expect(within(menu).getByRole('link', { name: 'Piano tutorial' })).toHaveAttribute(
+      'href',
+      '/tutorial',
+    );
     expect(within(menu).getByRole('link', { name: 'Sign in' })).toBeInTheDocument();
     expect(within(menu).getByRole('button', { name: 'Change language' })).toBeInTheDocument();
     expect(within(menu).getByRole('button', { name: 'Switch to dark mode' })).toBeInTheDocument();
@@ -143,6 +151,10 @@ describe('Header', () => {
       expect(
         within(menu).getByRole('link', { name: 'Cada acorde. Tres instrumentos.' }),
       ).toHaveAttribute('href', '/chords');
+      expect(within(menu).getByRole('link', { name: 'Tutorial de piano' })).toHaveAttribute(
+        'href',
+        '/tutorial',
+      );
 
       const footer = screen.getByRole('navigation', { name: 'Descubre' });
       expect(within(footer).getByRole('link', { name: 'Biblioteca de acordes' })).toHaveAttribute(
@@ -160,6 +172,10 @@ describe('Header', () => {
       expect(within(mobile).getByRole('link', { name: 'Cada acorde' })).toHaveAttribute(
         'href',
         '/chords',
+      );
+      expect(within(mobile).getByRole('link', { name: 'Tutorial de piano' })).toHaveAttribute(
+        'href',
+        '/tutorial',
       );
     } finally {
       localStorage.removeItem('soh.language');
