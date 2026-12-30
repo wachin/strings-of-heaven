@@ -3682,6 +3682,23 @@ la etiqueta corta «Cada acorde».
   326) con desplegable de dos enlaces; móvil 390 px: columnas de 160/186 px con
   «Biblioteca de acordes» y «Cada acorde».
 
+
+---
+
+## 102. Tutorial de piano en el menú de herramientas (30 dic 2026)
+
+El dueño: añadir «Tutorial de piano» (`/tutorial`) al menú del icono y a la
+columna derecha del menú móvil; las dos columnas quedaron bien.
+
+- `web/src/App.tsx`: tercer `<Link>` en `ToolsMenu` y en la columna derecha
+  del menú móvil, con la etiqueta `footer.pianoTutorial` («Tutorial de piano» /
+  «Piano tutorial») y destino `/tutorial`. Sin claves i18n nuevas.
+- **Tests**: `Header.test.tsx` comprueba el enlace en el menú de escritorio,
+  en el móvil y en español. **176 jest + 177 vitest**, tsc, build y CI.
+- **Verificado** con Chrome real: escritorio con 3 enlaces (256×118); móvil
+  390 px con la columna derecha Biblioteca de acordes / Cada acorde / Tutorial
+  de piano, sin desbordamiento horizontal.
+
 ---
 
 **Estado: LISTO PARA CONTINUAR** ✅

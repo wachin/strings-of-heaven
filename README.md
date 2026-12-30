@@ -37,11 +37,11 @@ Strings Of Heaven lets musicians look up chord diagrams, explore scales, learn m
   box** (goes to `/songs?q=…`) and the sections/account links, the **ES / EN**
   language button and a **sun / moon** theme toggle.
 - **Music tools:** a small **toolbox-with-a-note icon to the left of Home**
-  opens a dropdown with **Chord library** (`/explore`) and **Every chord. Three
-  instruments.** (`/chords`); it closes on navigation, on a click outside and
-  with Escape.
+  opens a dropdown with **Chord library** (`/explore`), **Every chord. Three
+  instruments.** (`/chords`) and **Piano tutorial** (`/tutorial`); it closes on
+  navigation, on a click outside and with Escape.
 - **Phone:** the **≡ menu** has two columns: Home, Songs, Submit, Scales and
-  Theory on the left, and the same two music tools on the right (the chord
+  Theory on the left, and the same music tools on the right (the chord
   explorer is shortened to **Every chord**); below are the account options
   (Sign in / My submissions / Review / Sign out), ES / EN and the theme toggle.
 - **Desktop:** the sections **Home / Songs / Submit** are in the bar plus the
