@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { Provider } from 'react-redux';
-import { createAppStore, setSuffix, switchInstrument } from '@shared/store';
+import { getChord } from '@shared/engine/chord_engine';
+import { createAppStore, setKey, setSuffix, switchInstrument } from '@shared/store';
 import { ChordsPage } from '../pages/ChordsPage';
 
 function renderPage() {
@@ -30,6 +31,38 @@ describe('ChordsPage', () => {
     // Two columns of half-width cards, and no full-size main diagram.
     expect(container.querySelector('.grid-cols-2')).not.toBeNull();
     expect(container.querySelector('.w-1\\/2')).toBeNull();
+  });
+
+  it('renders every position the data has, whatever the count', () => {
+    // Guitar has chords with 2–7 positions and ukulele with 1–4; the grid is
+    // not capped at the four fingerings of C Major.
+    const cases = [
+      ['F', 'm7', 'guitar'],
+      ['C', 'm9/D#', 'guitar'],
+      ['A', 'alt', 'ukulele'],
+    ] as const;
+
+    for (const [key, suffix, instrument] of cases) {
+      const store = createAppStore();
+      store.dispatch(switchInstrument(instrument));
+      store.dispatch(setKey(key));
+      store.dispatch(setSuffix(suffix));
+      const expected = getChord(key, suffix, instrument)?.positions.length ?? 0;
+      expect(expected).not.toBe(4);
+
+      const { unmount } = render(
+        <Provider store={store}>
+          <MemoryRouter>
+            <ChordsPage />
+          </MemoryRouter>
+        </Provider>,
+      );
+
+      expect(screen.getAllByRole('img', { name: /chord on (guitar|ukulele)/ })).toHaveLength(
+        expected,
+      );
+      unmount();
+    }
   });
 
   it('shows a single ukulele fingering once, at half width', () => {
