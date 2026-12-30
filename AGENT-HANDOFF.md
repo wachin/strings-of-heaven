@@ -3719,6 +3719,28 @@ de las tres rayitas, donde hay espacio.
   y 63 (el «≡» termina en y 44), antes de «Inicio» (y 103); al pulsarlo cambia
   a oscuro y la etiqueta a «Cambiar a modo claro».
 
+
+---
+
+## 104. El selector de tema pasa a la cabecera móvil (30 dic 2026)
+
+El dueño aclaró que lo quería debajo del botón ≡, fuera del desplegable, como
+en su captura.
+
+- `web/src/App.tsx`: el botón de tema (sol/luna) ya no está en el menú móvil:
+  es una segunda fila de la cabecera (`#mobile-theme`, `md:hidden`), alineada
+  a la derecha justo debajo del ≡, siempre visible (la cabecera es sticky). La
+  fila inferior del menú queda con AuthMenu y ES / EN. En escritorio no cambia
+  nada (la fila móvil queda oculta; el botón del nav sigue igual).
+- **Tests**: `Header.test.tsx` — el menú ya no contiene el botón de tema; el de
+  `#mobile-theme` cambia el tema; el test del tema de escritorio se limita al
+  `nav` «Main» para no chocar con el botón móvil. **176 jest + 178 vitest**,
+  tsc, build y CI.
+- **Verificado** con Chrome real: en 390×800 la cabecera mide 97 px y el botón
+  de tema queda en x 348–380, y 54–86 (el ≡ ocupa y 10–44), fuera de
+  `#mobile-menu` y antes de él; al abrir el menú sigue fuera. En escritorio la
+  cabecera mide 55 px y la fila móvil está oculta.
+
 ---
 
 **Estado: LISTO PARA CONTINUAR** ✅

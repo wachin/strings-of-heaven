@@ -40,11 +40,12 @@ Strings Of Heaven lets musicians look up chord diagrams, explore scales, learn m
   opens a dropdown with **Chord library** (`/explore`), **Every chord. Three
   instruments.** (`/chords`) and **Piano tutorial** (`/tutorial`); it closes on
   navigation, on a click outside and with Escape.
-- **Phone:** the **≡ menu** opens with the **theme toggle at the top right,
-  just under the ≡ button**; below are two columns: Home, Songs, Submit,
-  Scales and Theory on the left, and the same music tools on the right (the
-  chord explorer is shortened to **Every chord**); at the bottom are the
-  account options (Sign in / My submissions / Review / Sign out) and ES / EN.
+- **Phone:** the **theme toggle sits in the header itself**, in a second row
+  right-aligned under the ≡ button (always visible, not inside the menu). The
+  **≡ menu** has two columns: Home, Songs, Submit, Scales and Theory on the
+  left, and the same music tools on the right (the chord explorer is shortened
+  to **Every chord**); at the bottom are the account options (Sign in / My
+  submissions / Review / Sign out) and ES / EN.
 - **Desktop:** the sections **Home / Songs / Submit** are in the bar plus the
   music-tools icon; *Scales*, *Theory* and the *Piano tutorial* live in the
   footer ("Discover") and in the phone menu. The footer names the library link
