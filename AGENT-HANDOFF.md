@@ -3310,4 +3310,36 @@ El dueño dijo que el primer paso (3%) iba muy rápido y pidió que fuera 1%.
 
 ---
 
+## 89. Auto-scroll a 1%: quitar el «sube y baja» del texto (29 dic 2026)
+
+Tras bajar el paso a 1% el dueño vio que «baja y sube el texto a cada rato»
+mientras hace auto-scroll.
+
+- Diagnóstico: el efecto mantiene la ventana en la parte entera (`scrollTo`) y
+  compensa el resto con un `translateY` sobre el cuerpo de la canción
+  (`bodyRef`). Dos things lo rompen a velocidades lentas:
+  1. algunos navegadores animan `window.scrollTo(0, y)` si tienen activado el
+     scroll suave (Firefox `general.smoothScroll`): la posición real se retrasa
+     y el resto fraccionario se vuelve grande;
+  2. `window.scrollY` puede redondearse a píxeles de dispositivo por encima del
+     entero pedido (p. ej. 2,8 en vez de 2): el resto es negativo, y el código
+     solo compensaba los positivos (`offset > 0.0001`) → el texto saltaba.
+- `web/src/pages/SongViewPage.tsx`:
+  - los `scrollTo` del efecto (y el del cleanup) usan
+    `behavior: 'instant'` (`window.scrollTo({ top, left: 0, behavior: 'instant' })`);
+  - la transformación compensa el resto **en ambos sentidos**:
+    `Math.abs(offset) > 0.0001 && Math.abs(offset) < 2` → `translateY(-offset)`
+    (se ignora un desfase grande, que sería un scroll manual).
+  - Comentario actualizado con el porqué.
+- **Verificado** con Chrome real en el display de la máquina (dpr 1) durante
+  4 s a 1%: `top` del texto baja monótono, **0 subidas** en 240 frames
+  (`translateY(-0.00…-0.99px)` entre pasos de scroll); antes del cambio el
+  mismo muestreo también bajaba, así que el fallo real del dueño era del otro
+  tipo (navegador con scroll suave / fracciones) — que es justo lo que cubren
+  los dos cambios.
+- **Tests**: 173 jest + 156 vitest, tsc, build y CI (no hay test del efecto de
+  scroll; se verificó en navegador).
+
+---
+
 **Estado: LISTO PARA CONTINUAR** ✅

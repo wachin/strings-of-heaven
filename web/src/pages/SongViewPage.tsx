@@ -108,6 +108,15 @@ export function SongViewPage() {
   // part and move the song body by the fractional remainder with a CSS
   // transform — the compositor renders fractions, so the text glides instead
   // of jumping.
+  //
+  // Two details keep it from bouncing at very slow speeds (1% = 4.2 px/s):
+  //  - the programmatic scroll is `behavior: 'instant'`, because some browsers
+  //    (Firefox with smooth scrolling on) animate even scrollTo() and then the
+  //    real position lags behind; and
+  //  - the transform compensates the remainder in BOTH directions: a browser
+  //    that snaps scrollY to device pixels can report slightly MORE than the
+  //    integer we asked for (e.g. 2.8 for 2), and the body has to move down a
+  //    little in that case instead of skipping the compensation.
   useEffect(() => {
     if (!song || controls.speed <= 0 || controls.paused) return;
     const pxPerSecond = controls.speed * 4.2;
@@ -116,19 +125,34 @@ export function SongViewPage() {
     let pos = window.scrollY;
     let wholeScroll = window.scrollY;
 
+    // 'instant' skips any smooth animation (some browsers animate even a plain
+    // scrollTo); engines that do not know the option fall back to the 2-arg form.
+    const scrollToInstant = (top: number) => {
+      try {
+        window.scrollTo({ top, left: 0, behavior: 'instant' });
+      } catch {
+        window.scrollTo(0, top);
+      }
+    };
+
     const apply = (p: number) => {
       const whole = Math.floor(p);
       if (whole !== wholeScroll) {
         wholeScroll = whole;
-        window.scrollTo(0, whole);
+        scrollToInstant(whole);
       }
       const el = bodyRef.current;
       if (el) {
-        // Android Chrome reports fractional scrollY (snapped to device pixels),
-        // so the offset is measured against the real scroll position, not the
-        // integer we asked for.
+        // Android Chrome (and other high-DPI setups) report a fractional
+        // scrollY snapped to device pixels, so the offset is measured against
+        // the real scroll position, not the integer we asked for. It can be
+        // slightly negative; moving the body down by that bit keeps the text
+        // exactly on the targets instead of jumping back and forth.
         const offset = p - window.scrollY;
-        el.style.transform = offset > 0.0001 ? `translateY(${-offset}px)` : '';
+        el.style.transform =
+          Math.abs(offset) > 0.0001 && Math.abs(offset) < 2
+            ? `translateY(${-offset}px)`
+            : '';
       }
     };
 
@@ -170,7 +194,9 @@ export function SongViewPage() {
     return () => {
       cancelAnimationFrame(raf);
       resetTransform();
-      if (wholeScroll !== window.scrollY) window.scrollTo(0, wholeScroll);
+      if (wholeScroll !== window.scrollY) {
+        scrollToInstant(wholeScroll);
+      }
     };
   }, [song, controls.speed, controls.paused, dispatch]);
 
