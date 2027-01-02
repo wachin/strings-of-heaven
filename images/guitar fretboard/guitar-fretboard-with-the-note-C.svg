@@ -1,0 +1,1539 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="123.59947mm"
+   height="157.26344mm"
+   viewBox="0 0 123.59947 157.26344"
+   version="1.1"
+   id="svg1"
+   sodipodi:docname="Mastil-de-guitarra.svg"
+   inkscape:version="1.4.2 (ebf0e940d0, 2025-05-08)"
+   inkscape:export-filename="Mastil-de-guitarra.png"
+   inkscape:export-xdpi="150"
+   inkscape:export-ydpi="150"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     inkscape:zoom="0.69949908"
+     inkscape:cx="295.21125"
+     inkscape:cy="315.94037"
+     inkscape:window-width="1360"
+     inkscape:window-height="717"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1"
+     showguides="true"
+     showgrid="false"
+     inkscape:export-bgcolor="#ffffffff" />
+  <defs
+     id="defs1" />
+  <g
+     inkscape:label="Capa 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(-33.518472,-21.414573)">
+    <rect
+       id="fondo-blanco"
+       x="43.391666"
+       y="36.512501"
+       width="58.208332"
+       height="66.145836"
+       fill="#ffffff"
+       style="stroke-width:0.264583" />
+    <line
+       id="cuerda-1-E"
+       x1="51.329166"
+       y1="47.625"
+       x2="51.329166"
+       y2="89.164581"
+       style="fill:none;stroke:#131c26;stroke-width:0.635;stroke-linecap:butt;stroke-linejoin:miter" />
+    <line
+       id="cuerda-2-A"
+       x1="59.795834"
+       y1="47.625"
+       x2="59.795834"
+       y2="89.164581"
+       style="fill:none;stroke:#131c26;stroke-width:0.635;stroke-linecap:butt;stroke-linejoin:miter" />
+    <line
+       id="cuerda-3-D"
+       x1="68.262497"
+       y1="47.625"
+       x2="68.262497"
+       y2="89.164581"
+       style="fill:none;stroke:#131c26;stroke-width:0.635;stroke-linecap:butt;stroke-linejoin:miter" />
+    <line
+       id="cuerda-4-G"
+       x1="76.729164"
+       y1="47.625"
+       x2="76.729164"
+       y2="89.164581"
+       style="fill:none;stroke:#131c26;stroke-width:0.635;stroke-linecap:butt;stroke-linejoin:miter" />
+    <line
+       id="cuerda-5-B"
+       x1="85.195831"
+       y1="47.625"
+       x2="85.195831"
+       y2="89.164581"
+       style="fill:none;stroke:#131c26;stroke-width:0.635;stroke-linecap:butt;stroke-linejoin:miter" />
+    <line
+       id="cuerda-6-E"
+       x1="93.662498"
+       y1="47.625"
+       x2="93.662498"
+       y2="89.164581"
+       style="fill:none;stroke:#131c26;stroke-width:0.635;stroke-linecap:butt;stroke-linejoin:miter" />
+    <line
+       id="traste-1"
+       x1="51.329166"
+       y1="57.414581"
+       x2="93.662498"
+       y2="57.414581"
+       style="fill:none;stroke:#131c26;stroke-width:0.635;stroke-linecap:butt;stroke-linejoin:miter" />
+    <line
+       id="traste-2"
+       x1="51.329166"
+       y1="65.352081"
+       x2="93.662498"
+       y2="65.352081"
+       style="fill:none;stroke:#131c26;stroke-width:0.635;stroke-linecap:butt;stroke-linejoin:miter" />
+    <line
+       id="traste-3"
+       x1="51.329166"
+       y1="73.289581"
+       x2="93.662498"
+       y2="73.289581"
+       style="fill:none;stroke:#131c26;stroke-width:0.635;stroke-linecap:butt;stroke-linejoin:miter" />
+    <line
+       id="traste-4"
+       x1="51.329166"
+       y1="81.227081"
+       x2="93.662498"
+       y2="81.227081"
+       style="fill:none;stroke:#131c26;stroke-width:0.635;stroke-linecap:butt;stroke-linejoin:miter" />
+    <line
+       id="traste-5-fondo"
+       x1="51.329166"
+       y1="89.164581"
+       x2="93.662498"
+       y2="89.164581"
+       style="fill:none;stroke:#131c26;stroke-width:0.635;stroke-linecap:butt;stroke-linejoin:miter" />
+    <line
+       id="cejilla"
+       x1="50.535416"
+       y1="47.625"
+       x2="94.456253"
+       y2="47.625"
+       style="fill:none;stroke:#131c26;stroke-width:2.11667;stroke-linecap:round" />
+    <g
+       id="marcador-x"
+       style="fill:none;stroke:#131c26;stroke-width:2.4;stroke-linecap:round"
+       transform="matrix(0.26458333,0,0,0.26458333,43.391667,36.5125)">
+      <line
+         x1="24.5"
+         y1="20"
+         x2="35.5"
+         y2="31"
+         id="line1" />
+      <line
+         x1="35.5"
+         y1="20"
+         x2="24.5"
+         y2="31"
+         id="line2" />
+    </g>
+    <circle
+       id="marcador-o-1"
+       cx="76.729164"
+       cy="43.259377"
+       r="1.984375"
+       style="fill:none;stroke:#131c26;stroke-width:0.635" />
+    <circle
+       id="marcador-o-2"
+       cx="93.662498"
+       cy="43.259377"
+       r="1.984375"
+       style="fill:none;stroke:#131c26;stroke-width:0.635" />
+    <g
+       id="dedo-1"
+       transform="matrix(0.26458333,0,0,0.26458333,43.391667,36.5125)">
+      <circle
+         cx="158"
+         cy="64"
+         r="11"
+         style="fill:#131c26;stroke:none"
+         id="circle2" />
+      <text
+         x="158"
+         y="64"
+         dy="0.34999999em"
+         style="font-style:normal;font-weight:bold;font-size:15px;font-family:sans-serif;text-anchor:middle;fill:#ffffff;stroke:none"
+         id="text2">1</text>
+    </g>
+    <g
+       id="dedo-1-8"
+       transform="matrix(0.26458333,0,0,0.26458333,67.092635,80.980814)">
+      <circle
+         cx="19.860464"
+         cy="15.596777"
+         r="7.1930051"
+         style="fill:#b3b3b3;stroke:none;stroke-width:0.65391"
+         id="circle2-9" />
+    </g>
+    <g
+       id="dedo-1-8-0"
+       transform="matrix(0.26458333,0,0,0.26458333,67.092635,96.614438)">
+      <circle
+         cx="19.860464"
+         cy="15.596777"
+         r="7.1930051"
+         style="fill:#b3b3b3;stroke:none;stroke-width:0.65391"
+         id="circle2-9-3" />
+    </g>
+    <g
+       id="dedo-1-8-0-4"
+       transform="matrix(0.26458333,0,0,0.26458333,67.092635,112.48944)">
+      <circle
+         cx="19.860464"
+         cy="15.596777"
+         r="7.1930051"
+         style="fill:#b3b3b3;stroke:none;stroke-width:0.65391"
+         id="circle2-9-3-0" />
+    </g>
+    <g
+       id="dedo-1-8-0-4-93"
+       transform="matrix(0.26458333,0,0,0.26458333,67.092635,160.11447)">
+      <circle
+         cx="19.860464"
+         cy="15.596777"
+         r="7.1930051"
+         style="fill:#b3b3b3;stroke:none;stroke-width:0.65391"
+         id="circle2-9-3-0-6" />
+    </g>
+    <g
+       id="dedo-1-8-0-4-9"
+       transform="matrix(0.26458333,0,0,0.26458333,58.625969,136.83111)">
+      <circle
+         cx="19.860464"
+         cy="15.596777"
+         r="7.1930051"
+         style="fill:#b3b3b3;stroke:none;stroke-width:0.65391"
+         id="circle2-9-3-0-2" />
+    </g>
+    <g
+       id="dedo-1-8-0-4-9-5"
+       transform="matrix(0.26458333,0,0,0.26458333,75.559301,136.83111)">
+      <circle
+         cx="19.860464"
+         cy="15.596777"
+         r="7.1930051"
+         style="fill:#b3b3b3;stroke:none;stroke-width:0.65391"
+         id="circle2-9-3-0-2-4" />
+    </g>
+    <g
+       id="dedo-2"
+       transform="matrix(0.26458333,0,0,0.26458333,43.391667,36.5125)">
+      <circle
+         cx="94"
+         cy="94"
+         r="11"
+         style="fill:#131c26;stroke:none"
+         id="circle3" />
+      <text
+         x="94"
+         y="94"
+         dy="0.34999999em"
+         style="font-style:normal;font-weight:bold;font-size:15px;font-family:sans-serif;text-anchor:middle;fill:#ffffff;stroke:none"
+         id="text3">2</text>
+    </g>
+    <g
+       id="dedo-3"
+       transform="matrix(0.26458333,0,0,0.26458333,43.391667,36.5125)">
+      <circle
+         cx="62"
+         cy="124"
+         r="11"
+         style="fill:#131c26;stroke:none"
+         id="circle4" />
+      <text
+         x="62"
+         y="124"
+         dy="0.34999999em"
+         style="font-style:normal;font-weight:bold;font-size:15px;font-family:sans-serif;text-anchor:middle;fill:#ffffff;stroke:none"
+         id="text4">3</text>
+    </g>
+    <g
+       id="g2"
+       transform="translate(0,-13.229168)">
+      <line
+         id="cuerda-1-E-0"
+         x1="51.329166"
+         y1="100.54166"
+         x2="51.329166"
+         y2="142.08125"
+         style="fill:none;stroke:#131c26;stroke-width:0.635;stroke-linecap:butt;stroke-linejoin:miter" />
+      <line
+         id="cuerda-2-A-8"
+         x1="59.795834"
+         y1="100.54166"
+         x2="59.795834"
+         y2="142.08125"
+         style="fill:none;stroke:#131c26;stroke-width:0.635;stroke-linecap:butt;stroke-linejoin:miter" />
+      <line
+         id="cuerda-3-D-8"
+         x1="68.262497"
+         y1="100.54166"
+         x2="68.262497"
+         y2="142.08125"
+         style="fill:none;stroke:#131c26;stroke-width:0.635;stroke-linecap:butt;stroke-linejoin:miter" />
+      <line
+         id="cuerda-4-G-5"
+         x1="76.729164"
+         y1="100.54166"
+         x2="76.729164"
+         y2="142.08125"
+         style="fill:none;stroke:#131c26;stroke-width:0.635;stroke-linecap:butt;stroke-linejoin:miter" />
+      <line
+         id="cuerda-5-B-09"
+         x1="85.195831"
+         y1="100.54166"
+         x2="85.195831"
+         y2="142.08125"
+         style="fill:none;stroke:#131c26;stroke-width:0.635;stroke-linecap:butt;stroke-linejoin:miter" />
+      <line
+         id="cuerda-6-E-6"
+         x1="93.662498"
+         y1="100.54166"
+         x2="93.662498"
+         y2="142.08125"
+         style="fill:none;stroke:#131c26;stroke-width:0.635;stroke-linecap:butt;stroke-linejoin:miter" />
+      <line
+         id="traste-1-38"
+         x1="51.329166"
+         y1="110.33124"
+         x2="93.662498"
+         y2="110.33124"
+         style="fill:none;stroke:#131c26;stroke-width:0.635;stroke-linecap:butt;stroke-linejoin:miter" />
+      <line
+         id="traste-2-5"
+         x1="51.329166"
+         y1="118.26871"
+         x2="93.662498"
+         y2="118.26871"
+         style="fill:none;stroke:#131c26;stroke-width:0.635;stroke-linecap:butt;stroke-linejoin:miter" />
+      <line
+         id="traste-3-6"
+         x1="51.329166"
+         y1="126.20624"
+         x2="93.662498"
+         y2="126.20624"
+         style="fill:none;stroke:#131c26;stroke-width:0.635;stroke-linecap:butt;stroke-linejoin:miter" />
+      <line
+         id="traste-4-1"
+         x1="51.329166"
+         y1="134.14374"
+         x2="93.662498"
+         y2="134.14374"
+         style="fill:none;stroke:#131c26;stroke-width:0.635;stroke-linecap:butt;stroke-linejoin:miter" />
+      <line
+         id="traste-5-fondo-1"
+         x1="51.329166"
+         y1="142.08125"
+         x2="93.662498"
+         y2="142.08125"
+         style="fill:none;stroke:#131c26;stroke-width:0.635;stroke-linecap:butt;stroke-linejoin:miter" />
+    </g>
+    <g
+       id="g2-8"
+       transform="translate(0,26.458331)">
+      <line
+         id="cuerda-1-E-0-3"
+         x1="51.329166"
+         y1="100.54166"
+         x2="51.329166"
+         y2="142.08125"
+         style="fill:none;stroke:#131c26;stroke-width:0.635;stroke-linecap:butt;stroke-linejoin:miter" />
+      <line
+         id="cuerda-2-A-8-1"
+         x1="59.795834"
+         y1="100.54166"
+         x2="59.795834"
+         y2="142.08125"
+         style="fill:none;stroke:#131c26;stroke-width:0.635;stroke-linecap:butt;stroke-linejoin:miter" />
+      <line
+         id="cuerda-3-D-8-8"
+         x1="68.262497"
+         y1="100.54166"
+         x2="68.262497"
+         y2="142.08125"
+         style="fill:none;stroke:#131c26;stroke-width:0.635;stroke-linecap:butt;stroke-linejoin:miter" />
+      <line
+         id="cuerda-4-G-5-9"
+         x1="76.729164"
+         y1="100.54166"
+         x2="76.729164"
+         y2="142.08125"
+         style="fill:none;stroke:#131c26;stroke-width:0.635;stroke-linecap:butt;stroke-linejoin:miter" />
+      <line
+         id="cuerda-5-B-09-6"
+         x1="85.195831"
+         y1="100.54166"
+         x2="85.195831"
+         y2="142.08125"
+         style="fill:none;stroke:#131c26;stroke-width:0.635;stroke-linecap:butt;stroke-linejoin:miter" />
+      <line
+         id="cuerda-6-E-6-4"
+         x1="93.662498"
+         y1="100.54166"
+         x2="93.662498"
+         y2="142.08125"
+         style="fill:none;stroke:#131c26;stroke-width:0.635;stroke-linecap:butt;stroke-linejoin:miter" />
+      <line
+         id="traste-1-38-3"
+         x1="51.329166"
+         y1="110.33124"
+         x2="93.662498"
+         y2="110.33124"
+         style="fill:none;stroke:#131c26;stroke-width:0.635;stroke-linecap:butt;stroke-linejoin:miter" />
+      <line
+         id="traste-2-5-3"
+         x1="51.329166"
+         y1="118.26871"
+         x2="93.662498"
+         y2="118.26871"
+         style="fill:none;stroke:#131c26;stroke-width:0.635;stroke-linecap:butt;stroke-linejoin:miter" />
+      <line
+         id="traste-3-6-3"
+         x1="51.329166"
+         y1="126.20624"
+         x2="93.662498"
+         y2="126.20624"
+         style="fill:none;stroke:#131c26;stroke-width:0.635;stroke-linecap:butt;stroke-linejoin:miter" />
+      <line
+         id="traste-4-1-8"
+         x1="51.329166"
+         y1="134.14374"
+         x2="93.662498"
+         y2="134.14374"
+         style="fill:none;stroke:#131c26;stroke-width:0.635;stroke-linecap:butt;stroke-linejoin:miter" />
+      <line
+         id="traste-5-fondo-1-6"
+         x1="51.329166"
+         y1="142.08125"
+         x2="93.662498"
+         y2="142.08125"
+         style="fill:none;stroke:#131c26;stroke-width:0.635;stroke-linecap:butt;stroke-linejoin:miter" />
+    </g>
+    <g
+       id="g1"
+       transform="translate(0,-58.208336)">
+      <text
+         id="txt-e1"
+         x="51.329166"
+         y="96.837502"
+         style="font-style:normal;font-weight:normal;font-size:3.43958px;font-family:sans-serif;text-anchor:middle;fill:#3b424c;stroke:none;stroke-width:0.264583">E</text>
+      <text
+         id="txt-a"
+         x="59.795834"
+         y="96.837502"
+         style="font-style:normal;font-weight:normal;font-size:3.43958px;font-family:sans-serif;text-anchor:middle;fill:#3b424c;stroke:none;stroke-width:0.264583">A</text>
+      <text
+         id="txt-d"
+         x="68.262497"
+         y="96.837502"
+         style="font-style:normal;font-weight:normal;font-size:3.43958px;font-family:sans-serif;text-anchor:middle;fill:#3b424c;stroke:none;stroke-width:0.264583">D</text>
+      <text
+         id="txt-g"
+         x="76.729164"
+         y="96.837502"
+         style="font-style:normal;font-weight:normal;font-size:3.43958px;font-family:sans-serif;text-anchor:middle;fill:#3b424c;stroke:none;stroke-width:0.264583">G</text>
+      <text
+         id="txt-b"
+         x="85.195831"
+         y="96.837502"
+         style="font-style:normal;font-weight:normal;font-size:3.43958px;font-family:sans-serif;text-anchor:middle;fill:#3b424c;stroke:none;stroke-width:0.264583">B</text>
+      <text
+         id="txt-e2"
+         x="93.662498"
+         y="96.837502"
+         style="font-style:normal;font-weight:normal;font-size:3.43958px;font-family:sans-serif;text-anchor:middle;fill:#3b424c;stroke:none;stroke-width:0.264583">E</text>
+    </g>
+    <g
+       id="g1-0"
+       transform="translate(0,-63.500003)">
+      <text
+         id="txt-e1-5"
+         x="51.329166"
+         y="96.837502"
+         style="font-style:normal;font-weight:normal;font-size:3.43958px;font-family:sans-serif;text-anchor:middle;fill:#3b424c;stroke:none;stroke-width:0.264583">6</text>
+      <text
+         id="txt-a-1"
+         x="59.795834"
+         y="96.837502"
+         style="font-style:normal;font-weight:normal;font-size:3.43958px;font-family:sans-serif;text-anchor:middle;fill:#3b424c;stroke:none;stroke-width:0.264583">5</text>
+      <text
+         id="txt-d-1"
+         x="68.262497"
+         y="96.837502"
+         style="font-style:normal;font-weight:normal;font-size:3.43958px;font-family:sans-serif;text-anchor:middle;fill:#3b424c;stroke:none;stroke-width:0.264583">4</text>
+      <text
+         id="txt-g-0"
+         x="76.729164"
+         y="96.837502"
+         style="font-style:normal;font-weight:normal;font-size:3.43958px;font-family:sans-serif;text-anchor:middle;fill:#3b424c;stroke:none;stroke-width:0.264583">3</text>
+      <text
+         id="txt-b-8"
+         x="85.195831"
+         y="96.837502"
+         style="font-style:normal;font-weight:normal;font-size:3.43958px;font-family:sans-serif;text-anchor:middle;fill:#3b424c;stroke:none;stroke-width:0.264583">2</text>
+      <text
+         id="txt-e2-5"
+         x="93.662498"
+         y="96.837502"
+         style="font-style:normal;font-weight:normal;font-size:3.43958px;font-family:sans-serif;text-anchor:middle;fill:#3b424c;stroke:none;stroke-width:0.264583">1</text>
+    </g>
+    <g
+       id="g92"
+       transform="matrix(0.18731021,0,0,0.18731021,108.97087,48.767961)">
+      <rect
+         id="c2-tarjeta"
+         x="0"
+         y="0"
+         width="200"
+         height="208"
+         rx="10"
+         ry="10"
+         style="fill:#ffffff;stroke:#e2e5e9;stroke-width:1.5" />
+      <g
+         id="c2-mastil"
+         style="fill:none;stroke:#131c26;stroke-width:1.8;stroke-linecap:butt">
+        <line
+           x1="30"
+           y1="36"
+           x2="30"
+           y2="164"
+           id="line22" />
+        <line
+           x1="56"
+           y1="36"
+           x2="56"
+           y2="164"
+           id="line23" />
+        <line
+           x1="82"
+           y1="36"
+           x2="82"
+           y2="164"
+           id="line24" />
+        <line
+           x1="108"
+           y1="36"
+           x2="108"
+           y2="164"
+           id="line25" />
+        <line
+           x1="134"
+           y1="36"
+           x2="134"
+           y2="164"
+           id="line26" />
+        <line
+           x1="160"
+           y1="36"
+           x2="160"
+           y2="164"
+           id="line27" />
+        <line
+           x1="30"
+           y1="36"
+           x2="160"
+           y2="36"
+           id="line28" />
+        <line
+           x1="30"
+           y1="68"
+           x2="160"
+           y2="68"
+           id="line29" />
+        <line
+           x1="30"
+           y1="100"
+           x2="160"
+           y2="100"
+           id="line30" />
+        <line
+           x1="30"
+           y1="132"
+           x2="160"
+           y2="132"
+           id="line31" />
+        <line
+           x1="30"
+           y1="164"
+           x2="160"
+           y2="164"
+           id="line32" />
+      </g>
+      <g
+         id="c2-marcadores"
+         style="fill:none;stroke:#131c26;stroke-width:2.2;stroke-linecap:round">
+        <line
+           x1="25"
+           y1="14"
+           x2="35"
+           y2="24"
+           id="line33" />
+        <line
+           x1="35"
+           y1="14"
+           x2="25"
+           y2="24"
+           id="line34" />
+      </g>
+      <text
+         x="182"
+         y="36"
+         dy="0.34999999em"
+         style="font-size:14px;font-family:sans-serif;text-anchor:middle;fill:#131c26"
+         id="text34">3</text>
+      <rect
+         id="c2-barra-cejilla"
+         x="56"
+         y="47.5"
+         width="104"
+         height="9"
+         rx="2"
+         ry="2"
+         style="fill:#b3b6bc;stroke:none" />
+      <g
+         id="c2-dedos">
+        <!-- Dedo 1 izquierdo (A) -->
+        <g
+           id="c2-dedo-1a">
+          <circle
+             cx="56"
+             cy="52"
+             r="9.5"
+             style="fill:#131c26;stroke:none"
+             id="circle34" />
+          <text
+             x="56"
+             y="52"
+             dy="0.34999999em"
+             style="font-weight:bold;font-size:13.5px;font-family:sans-serif;text-anchor:middle;fill:#ffffff"
+             id="text35">1</text>
+        </g>
+        <!-- Dedo 1 derecho (E) -->
+        <g
+           id="c2-dedo-1b">
+          <circle
+             cx="160"
+             cy="52"
+             r="9.5"
+             style="fill:#131c26;stroke:none"
+             id="circle35" />
+          <text
+             x="160"
+             y="52"
+             dy="0.34999999em"
+             style="font-weight:bold;font-size:13.5px;font-family:sans-serif;text-anchor:middle;fill:#ffffff"
+             id="text36">1</text>
+        </g>
+        <!-- Dedo 2 (G) -->
+        <g
+           id="c2-dedo-2">
+          <circle
+             cx="108"
+             cy="116"
+             r="9.5"
+             style="fill:#131c26;stroke:none"
+             id="circle36" />
+          <text
+             x="108"
+             y="116"
+             dy="0.34999999em"
+             style="font-weight:bold;font-size:13.5px;font-family:sans-serif;text-anchor:middle;fill:#ffffff"
+             id="text37">2</text>
+        </g>
+        <!-- Dedo 3 (B) -->
+        <g
+           id="c2-dedo-3">
+          <circle
+             cx="134"
+             cy="116"
+             r="9.5"
+             style="fill:#131c26;stroke:none"
+             id="circle37" />
+          <text
+             x="134"
+             y="116"
+             dy="0.34999999em"
+             style="font-weight:bold;font-size:13.5px;font-family:sans-serif;text-anchor:middle;fill:#ffffff"
+             id="text38">3</text>
+        </g>
+        <!-- Dedo 4 (E) -->
+        <g
+           id="c2-dedo-4">
+          <circle
+             cx="160"
+             cy="116"
+             r="9.5"
+             style="fill:#131c26;stroke:none"
+             id="circle38" />
+          <text
+             x="160"
+             y="116"
+             dy="0.34999999em"
+             style="font-weight:bold;font-size:13.5px;font-family:sans-serif;text-anchor:middle;fill:#ffffff"
+             id="text39">4</text>
+        </g>
+      </g>
+      <g
+         id="c2-etiquetas"
+         style="font-size:10.5px;font-family:sans-serif;text-anchor:middle;fill:#4a5568">
+        <text
+           x="30"
+           y="184"
+           id="text40">E</text>
+        <text
+           x="56"
+           y="184"
+           id="text41">A</text>
+        <text
+           x="82"
+           y="184"
+           id="text42">D</text>
+        <text
+           x="108"
+           y="184"
+           id="text43">G</text>
+        <text
+           x="134"
+           y="184"
+           id="text44">B</text>
+        <text
+           x="160"
+           y="184"
+           id="text45">E</text>
+      </g>
+    </g>
+    <g
+       id="g94"
+       transform="matrix(0.18762365,0,0,0.18762365,109.05192,90.109649)">
+      <rect
+         id="c3-tarjeta"
+         x="0"
+         y="0"
+         width="200"
+         height="208"
+         rx="10"
+         ry="10"
+         style="fill:#ffffff;stroke:#e2e5e9;stroke-width:1.5" />
+      <g
+         id="c3-mastil"
+         style="fill:none;stroke:#131c26;stroke-width:1.8;stroke-linecap:butt">
+        <line
+           x1="30"
+           y1="36"
+           x2="30"
+           y2="164"
+           id="line45" />
+        <line
+           x1="56"
+           y1="36"
+           x2="56"
+           y2="164"
+           id="line46" />
+        <line
+           x1="82"
+           y1="36"
+           x2="82"
+           y2="164"
+           id="line47" />
+        <line
+           x1="108"
+           y1="36"
+           x2="108"
+           y2="164"
+           id="line48" />
+        <line
+           x1="134"
+           y1="36"
+           x2="134"
+           y2="164"
+           id="line49" />
+        <line
+           x1="160"
+           y1="36"
+           x2="160"
+           y2="164"
+           id="line50" />
+        <line
+           x1="30"
+           y1="36"
+           x2="160"
+           y2="36"
+           id="line51" />
+        <line
+           x1="30"
+           y1="68"
+           x2="160"
+           y2="68"
+           id="line52" />
+        <line
+           x1="30"
+           y1="100"
+           x2="160"
+           y2="100"
+           id="line53" />
+        <line
+           x1="30"
+           y1="132"
+           x2="160"
+           y2="132"
+           id="line54" />
+        <line
+           x1="30"
+           y1="164"
+           x2="160"
+           y2="164"
+           id="line55" />
+      </g>
+      <g
+         id="c3-marcadores"
+         style="fill:none;stroke:#131c26;stroke-width:2.2;stroke-linecap:round">
+        <!-- X en E -->
+        <line
+           x1="25"
+           y1="14"
+           x2="35"
+           y2="24"
+           id="line56" />
+        <line
+           x1="35"
+           y1="14"
+           x2="25"
+           y2="24"
+           id="line57" />
+        <!-- X en A -->
+        <line
+           x1="51"
+           y1="14"
+           x2="61"
+           y2="24"
+           id="line58" />
+        <line
+           x1="61"
+           y1="14"
+           x2="51"
+           y2="24"
+           id="line59" />
+      </g>
+      <text
+         x="182"
+         y="36"
+         dy="0.34999999em"
+         style="font-size:14px;font-family:sans-serif;text-anchor:middle;fill:#131c26"
+         id="text59">5</text>
+      <g
+         id="c3-dedos">
+        <!-- Dedo 1 (D) -->
+        <g
+           id="c3-dedo-1a">
+          <circle
+             cx="82"
+             cy="52"
+             r="9.5"
+             style="fill:#131c26;stroke:none"
+             id="circle59" />
+          <text
+             x="82"
+             y="52"
+             dy="0.34999999em"
+             style="font-weight:bold;font-size:13.5px;font-family:sans-serif;text-anchor:middle;fill:#ffffff"
+             id="text60">1</text>
+        </g>
+        <!-- Dedo 1 (G) -->
+        <g
+           id="c3-dedo-1b">
+          <circle
+             cx="108"
+             cy="52"
+             r="9.5"
+             style="fill:#131c26;stroke:none"
+             id="circle60" />
+          <text
+             x="108"
+             y="52"
+             dy="0.34999999em"
+             style="font-weight:bold;font-size:13.5px;font-family:sans-serif;text-anchor:middle;fill:#ffffff"
+             id="text61">1</text>
+        </g>
+        <!-- Dedo 1 (B) -->
+        <g
+           id="c3-dedo-1c">
+          <circle
+             cx="134"
+             cy="52"
+             r="9.5"
+             style="fill:#131c26;stroke:none"
+             id="circle61" />
+          <text
+             x="134"
+             y="52"
+             dy="0.34999999em"
+             style="font-weight:bold;font-size:13.5px;font-family:sans-serif;text-anchor:middle;fill:#ffffff"
+             id="text62">1</text>
+        </g>
+        <!-- Dedo 4 (E) -->
+        <g
+           id="c3-dedo-4">
+          <circle
+             cx="160"
+             cy="148"
+             r="9.5"
+             style="fill:#131c26;stroke:none"
+             id="circle62" />
+          <text
+             x="160"
+             y="148"
+             dy="0.34999999em"
+             style="font-weight:bold;font-size:13.5px;font-family:sans-serif;text-anchor:middle;fill:#ffffff"
+             id="text63">4</text>
+        </g>
+      </g>
+      <g
+         id="c3-etiquetas"
+         style="font-size:10.5px;font-family:sans-serif;text-anchor:middle;fill:#4a5568">
+        <text
+           x="30"
+           y="184"
+           id="text64">E</text>
+        <text
+           x="56"
+           y="184"
+           id="text65">A</text>
+        <text
+           x="82"
+           y="184"
+           id="text66">D</text>
+        <text
+           x="108"
+           y="184"
+           id="text67">G</text>
+        <text
+           x="134"
+           y="184"
+           id="text68">B</text>
+        <text
+           x="160"
+           y="184"
+           id="text69">E</text>
+      </g>
+    </g>
+    <g
+       id="g93"
+       transform="matrix(0.18603155,0,0,0.18603155,109.08065,131.28465)">
+      <rect
+         id="c4-tarjeta"
+         x="0"
+         y="0"
+         width="200"
+         height="208"
+         rx="10"
+         ry="10"
+         style="fill:#ffffff;stroke:#e2e5e9;stroke-width:1.5" />
+      <g
+         id="c4-mastil"
+         style="fill:none;stroke:#131c26;stroke-width:1.8;stroke-linecap:butt">
+        <line
+           x1="30"
+           y1="36"
+           x2="30"
+           y2="164"
+           id="line69" />
+        <line
+           x1="56"
+           y1="36"
+           x2="56"
+           y2="164"
+           id="line70" />
+        <line
+           x1="82"
+           y1="36"
+           x2="82"
+           y2="164"
+           id="line71" />
+        <line
+           x1="108"
+           y1="36"
+           x2="108"
+           y2="164"
+           id="line72" />
+        <line
+           x1="134"
+           y1="36"
+           x2="134"
+           y2="164"
+           id="line73" />
+        <line
+           x1="160"
+           y1="36"
+           x2="160"
+           y2="164"
+           id="line74" />
+        <line
+           x1="30"
+           y1="36"
+           x2="160"
+           y2="36"
+           id="line75" />
+        <line
+           x1="30"
+           y1="68"
+           x2="160"
+           y2="68"
+           id="line76" />
+        <line
+           x1="30"
+           y1="100"
+           x2="160"
+           y2="100"
+           id="line77" />
+        <line
+           x1="30"
+           y1="132"
+           x2="160"
+           y2="132"
+           id="line78" />
+        <line
+           x1="30"
+           y1="164"
+           x2="160"
+           y2="164"
+           id="line79" />
+      </g>
+      <text
+         x="182"
+         y="36"
+         dy="0.34999999em"
+         style="font-size:14px;font-family:sans-serif;text-anchor:middle;fill:#131c26"
+         id="text79">8</text>
+      <rect
+         id="c4-barra-cejilla"
+         x="30"
+         y="47.5"
+         width="130"
+         height="9"
+         rx="2"
+         ry="2"
+         style="fill:#b3b6bc;stroke:none" />
+      <g
+         id="c4-dedos">
+        <!-- Dedo 1 (E grave) -->
+        <g
+           id="c4-dedo-1a">
+          <circle
+             cx="30"
+             cy="52"
+             r="9.5"
+             style="fill:#131c26;stroke:none"
+             id="circle79" />
+          <text
+             x="30"
+             y="52"
+             dy="0.34999999em"
+             style="font-weight:bold;font-size:13.5px;font-family:sans-serif;text-anchor:middle;fill:#ffffff"
+             id="text80">1</text>
+        </g>
+        <!-- Dedo 1 (B) -->
+        <g
+           id="c4-dedo-1b">
+          <circle
+             cx="134"
+             cy="52"
+             r="9.5"
+             style="fill:#131c26;stroke:none"
+             id="circle80" />
+          <text
+             x="134"
+             y="52"
+             dy="0.34999999em"
+             style="font-weight:bold;font-size:13.5px;font-family:sans-serif;text-anchor:middle;fill:#ffffff"
+             id="text81">1</text>
+        </g>
+        <!-- Dedo 1 (E aguda) -->
+        <g
+           id="c4-dedo-1c">
+          <circle
+             cx="160"
+             cy="52"
+             r="9.5"
+             style="fill:#131c26;stroke:none"
+             id="circle81" />
+          <text
+             x="160"
+             y="52"
+             dy="0.34999999em"
+             style="font-weight:bold;font-size:13.5px;font-family:sans-serif;text-anchor:middle;fill:#ffffff"
+             id="text82">1</text>
+        </g>
+        <!-- Dedo 2 (G) -->
+        <g
+           id="c4-dedo-2">
+          <circle
+             cx="108"
+             cy="84"
+             r="9.5"
+             style="fill:#131c26;stroke:none"
+             id="circle82" />
+          <text
+             x="108"
+             y="84"
+             dy="0.34999999em"
+             style="font-weight:bold;font-size:13.5px;font-family:sans-serif;text-anchor:middle;fill:#ffffff"
+             id="text83">2</text>
+        </g>
+        <!-- Dedo 3 (A) -->
+        <g
+           id="c4-dedo-3">
+          <circle
+             cx="56"
+             cy="116"
+             r="9.5"
+             style="fill:#131c26;stroke:none"
+             id="circle83" />
+          <text
+             x="56"
+             y="116"
+             dy="0.34999999em"
+             style="font-weight:bold;font-size:13.5px;font-family:sans-serif;text-anchor:middle;fill:#ffffff"
+             id="text84">3</text>
+        </g>
+        <!-- Dedo 4 (D) -->
+        <g
+           id="c4-dedo-4">
+          <circle
+             cx="82"
+             cy="116"
+             r="9.5"
+             style="fill:#131c26;stroke:none"
+             id="circle84" />
+          <text
+             x="82"
+             y="116"
+             dy="0.34999999em"
+             style="font-weight:bold;font-size:13.5px;font-family:sans-serif;text-anchor:middle;fill:#ffffff"
+             id="text85">4</text>
+        </g>
+      </g>
+      <g
+         id="c4-etiquetas"
+         style="font-size:10.5px;font-family:sans-serif;text-anchor:middle;fill:#4a5568">
+        <text
+           x="30"
+           y="184"
+           id="text86">E</text>
+        <text
+           x="56"
+           y="184"
+           id="text87">A</text>
+        <text
+           x="82"
+           y="184"
+           id="text88">D</text>
+        <text
+           x="108"
+           y="184"
+           id="text89">G</text>
+        <text
+           x="134"
+           y="184"
+           id="text90">B</text>
+        <text
+           x="160"
+           y="184"
+           id="text91">E</text>
+      </g>
+    </g>
+    <rect
+       style="fill:none;stroke:#808080;stroke-width:0.283041;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none"
+       id="rect4"
+       width="36.827698"
+       height="9.8423767"
+       x="109.22532"
+       y="31.768757"
+       ry="2.2752578" />
+    <g
+       id="g7"
+       transform="translate(0.78101003,-0.39316196)">
+      <text
+         xml:space="preserve"
+         style="font-size:3.88056px;font-family:sans-serif;-inkscape-font-specification:sans-serif;text-align:start;writing-mode:lr-tb;direction:ltr;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.290999;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none"
+         x="42.793747"
+         y="45.08334"
+         id="text6"><tspan
+           sodipodi:role="line"
+           id="tspan5"
+           style="font-size:3.88056px;stroke-width:0.291"
+           x="42.793747"
+           y="45.08334">0</tspan><tspan
+           sodipodi:role="line"
+           style="font-size:3.88056px;stroke-width:0.291"
+           x="42.793747"
+           y="49.93404"
+           id="tspan6" /><tspan
+           sodipodi:role="line"
+           style="font-size:3.88056px;stroke-width:0.291"
+           x="42.793747"
+           y="54.78474"
+           id="tspan7" /></text>
+      <text
+         xml:space="preserve"
+         style="font-size:4.93889px;font-family:sans-serif;-inkscape-font-specification:sans-serif;text-align:start;writing-mode:lr-tb;direction:ltr;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.290999;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none"
+         x="42.793747"
+         y="54.179466"
+         id="text6-6"><tspan
+           sodipodi:role="line"
+           id="tspan5-4"
+           style="font-size:3.88056px;stroke-width:0.291"
+           x="42.793747"
+           y="54.179466">1</tspan><tspan
+           sodipodi:role="line"
+           style="font-size:4.93889px;stroke-width:0.291"
+           x="42.793747"
+           y="60.353077"
+           id="tspan6-1" /><tspan
+           sodipodi:role="line"
+           style="font-size:4.93889px;stroke-width:0.291"
+           x="42.793747"
+           y="66.526688"
+           id="tspan7-2" /></text>
+      <text
+         xml:space="preserve"
+         style="font-size:3.88056px;font-family:sans-serif;-inkscape-font-specification:sans-serif;text-align:start;writing-mode:lr-tb;direction:ltr;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.290999;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none"
+         x="42.793747"
+         y="62.646137"
+         id="text6-6-8"><tspan
+           sodipodi:role="line"
+           id="tspan5-4-8"
+           style="font-size:3.88056px;stroke-width:0.291"
+           x="42.793747"
+           y="62.646137">2</tspan><tspan
+           sodipodi:role="line"
+           style="font-size:3.88056px;stroke-width:0.291"
+           x="42.793747"
+           y="67.496834"
+           id="tspan6-1-8" /><tspan
+           sodipodi:role="line"
+           style="font-size:3.88056px;stroke-width:0.291"
+           x="42.793747"
+           y="72.347534"
+           id="tspan7-2-6" /></text>
+      <text
+         xml:space="preserve"
+         style="font-size:3.88056px;font-family:sans-serif;-inkscape-font-specification:sans-serif;text-align:start;writing-mode:lr-tb;direction:ltr;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.290999;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none"
+         x="42.793747"
+         y="71.112801"
+         id="text6-6-8-3"><tspan
+           sodipodi:role="line"
+           id="tspan5-4-8-3"
+           style="font-size:3.88056px;stroke-width:0.291"
+           x="42.793747"
+           y="71.112801">3</tspan><tspan
+           sodipodi:role="line"
+           style="font-size:3.88056px;stroke-width:0.291"
+           x="42.793747"
+           y="75.963501"
+           id="tspan6-1-8-8" /><tspan
+           sodipodi:role="line"
+           style="font-size:3.88056px;stroke-width:0.291"
+           x="42.793747"
+           y="80.814201"
+           id="tspan7-2-6-0" /></text>
+      <text
+         xml:space="preserve"
+         style="font-size:4.93889px;font-family:sans-serif;-inkscape-font-specification:sans-serif;text-align:start;writing-mode:lr-tb;direction:ltr;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.290999;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none"
+         x="42.793747"
+         y="78.521133"
+         id="text6-6-8-3-9"><tspan
+           sodipodi:role="line"
+           id="tspan5-4-8-3-0"
+           style="font-size:3.88056px;stroke-width:0.291"
+           x="42.793747"
+           y="78.521133">4</tspan><tspan
+           sodipodi:role="line"
+           style="font-size:4.93889px;stroke-width:0.291"
+           x="42.793747"
+           y="84.694748"
+           id="tspan6-1-8-8-6" /><tspan
+           sodipodi:role="line"
+           style="font-size:4.93889px;stroke-width:0.291"
+           x="42.793747"
+           y="90.868355"
+           id="tspan7-2-6-0-8" /></text>
+      <text
+         xml:space="preserve"
+         style="font-size:4.93889px;font-family:sans-serif;-inkscape-font-specification:sans-serif;text-align:start;writing-mode:lr-tb;direction:ltr;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.290999;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none"
+         x="42.793747"
+         y="86.458633"
+         id="text6-6-8-3-9-3"><tspan
+           sodipodi:role="line"
+           id="tspan5-4-8-3-0-3"
+           style="font-size:3.88056px;stroke-width:0.291"
+           x="42.793747"
+           y="86.458633">5</tspan><tspan
+           sodipodi:role="line"
+           style="font-size:4.93889px;stroke-width:0.291"
+           x="42.793747"
+           y="92.632248"
+           id="tspan6-1-8-8-6-7" /><tspan
+           sodipodi:role="line"
+           style="font-size:4.93889px;stroke-width:0.291"
+           x="42.793747"
+           y="98.805855"
+           id="tspan7-2-6-0-8-3" /></text>
+      <text
+         xml:space="preserve"
+         style="font-size:4.93889px;font-family:sans-serif;-inkscape-font-specification:sans-serif;text-align:start;writing-mode:lr-tb;direction:ltr;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.290999;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none"
+         x="42.793747"
+         y="94.925301"
+         id="text6-6-8-3-9-3-6"><tspan
+           sodipodi:role="line"
+           id="tspan5-4-8-3-0-3-5"
+           style="font-size:3.88056px;stroke-width:0.291"
+           x="42.793747"
+           y="94.925301">6</tspan><tspan
+           sodipodi:role="line"
+           style="font-size:4.93889px;stroke-width:0.291"
+           x="42.793747"
+           y="101.09892"
+           id="tspan6-1-8-8-6-7-8" /><tspan
+           sodipodi:role="line"
+           style="font-size:4.93889px;stroke-width:0.291"
+           x="42.793747"
+           y="107.27252"
+           id="tspan7-2-6-0-8-3-7" /></text>
+      <text
+         xml:space="preserve"
+         style="font-size:4.93889px;font-family:sans-serif;-inkscape-font-specification:sans-serif;text-align:start;writing-mode:lr-tb;direction:ltr;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.290999;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none"
+         x="42.793747"
+         y="102.33362"
+         id="text6-6-8-3-9-3-6-1"><tspan
+           sodipodi:role="line"
+           id="tspan5-4-8-3-0-3-5-0"
+           style="font-size:3.88056px;stroke-width:0.291"
+           x="42.793747"
+           y="102.33362">7</tspan><tspan
+           sodipodi:role="line"
+           style="font-size:4.93889px;stroke-width:0.291"
+           x="42.793747"
+           y="108.50723"
+           id="tspan6-1-8-8-6-7-8-4" /><tspan
+           sodipodi:role="line"
+           style="font-size:4.93889px;stroke-width:0.291"
+           x="42.793747"
+           y="114.68084"
+           id="tspan7-2-6-0-8-3-7-8" /></text>
+      <text
+         xml:space="preserve"
+         style="font-size:4.93889px;font-family:sans-serif;-inkscape-font-specification:sans-serif;text-align:start;writing-mode:lr-tb;direction:ltr;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.290999;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none"
+         x="42.793747"
+         y="110.27111"
+         id="text6-6-8-3-9-3-6-1-2"><tspan
+           sodipodi:role="line"
+           id="tspan5-4-8-3-0-3-5-0-4"
+           style="font-size:3.88056px;stroke-width:0.291"
+           x="42.793747"
+           y="110.27111">8</tspan><tspan
+           sodipodi:role="line"
+           style="font-size:4.93889px;stroke-width:0.291"
+           x="42.793747"
+           y="116.44473"
+           id="tspan6-1-8-8-6-7-8-4-7" /><tspan
+           sodipodi:role="line"
+           style="font-size:4.93889px;stroke-width:0.291"
+           x="42.793747"
+           y="122.61833"
+           id="tspan7-2-6-0-8-3-7-8-9" /></text>
+      <text
+         xml:space="preserve"
+         style="font-size:4.93889px;font-family:sans-serif;-inkscape-font-specification:sans-serif;text-align:start;writing-mode:lr-tb;direction:ltr;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.290999;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none"
+         x="42.793747"
+         y="118.73775"
+         id="text6-6-8-3-9-3-6-1-2-3"><tspan
+           sodipodi:role="line"
+           id="tspan5-4-8-3-0-3-5-0-4-0"
+           style="font-size:3.88056px;stroke-width:0.291"
+           x="42.793747"
+           y="118.73775">9</tspan><tspan
+           sodipodi:role="line"
+           style="font-size:4.93889px;stroke-width:0.291"
+           x="42.793747"
+           y="124.91136"
+           id="tspan6-1-8-8-6-7-8-4-7-1" /><tspan
+           sodipodi:role="line"
+           style="font-size:4.93889px;stroke-width:0.291"
+           x="42.793747"
+           y="131.08498"
+           id="tspan7-2-6-0-8-3-7-8-9-7" /></text>
+      <text
+         xml:space="preserve"
+         style="font-size:4.93889px;font-family:sans-serif;-inkscape-font-specification:sans-serif;text-align:start;writing-mode:lr-tb;direction:ltr;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.290999;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none"
+         x="42.793747"
+         y="126.14608"
+         id="text6-6-8-3-9-3-6-1-2-3-4"><tspan
+           sodipodi:role="line"
+           id="tspan5-4-8-3-0-3-5-0-4-0-9"
+           style="font-size:3.88056px;stroke-width:0.291"
+           x="42.793747"
+           y="126.14608">10</tspan><tspan
+           sodipodi:role="line"
+           style="font-size:4.93889px;stroke-width:0.291"
+           x="42.793747"
+           y="132.31969"
+           id="tspan6-1-8-8-6-7-8-4-7-1-2" /><tspan
+           sodipodi:role="line"
+           style="font-size:4.93889px;stroke-width:0.291"
+           x="42.793747"
+           y="138.4933"
+           id="tspan7-2-6-0-8-3-7-8-9-7-5" /></text>
+      <text
+         xml:space="preserve"
+         style="font-size:4.93889px;font-family:sans-serif;-inkscape-font-specification:sans-serif;text-align:start;writing-mode:lr-tb;direction:ltr;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.290999;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none"
+         x="42.793747"
+         y="134.08354"
+         id="text6-6-8-3-9-3-6-1-2-3-4-4"><tspan
+           sodipodi:role="line"
+           id="tspan5-4-8-3-0-3-5-0-4-0-9-5"
+           style="font-size:3.88056px;stroke-width:0.291"
+           x="42.793747"
+           y="134.08354">11</tspan><tspan
+           sodipodi:role="line"
+           style="font-size:4.93889px;stroke-width:0.291"
+           x="42.793747"
+           y="140.25716"
+           id="tspan6-1-8-8-6-7-8-4-7-1-2-9" /><tspan
+           sodipodi:role="line"
+           style="font-size:4.93889px;stroke-width:0.291"
+           x="42.793747"
+           y="146.43077"
+           id="tspan7-2-6-0-8-3-7-8-9-7-5-3" /></text>
+      <text
+         xml:space="preserve"
+         style="font-size:4.93889px;font-family:sans-serif;-inkscape-font-specification:sans-serif;text-align:start;writing-mode:lr-tb;direction:ltr;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.290999;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none"
+         x="42.793747"
+         y="142.55025"
+         id="text6-6-8-3-9-3-6-1-2-3-4-4-1"><tspan
+           sodipodi:role="line"
+           id="tspan5-4-8-3-0-3-5-0-4-0-9-5-9"
+           style="font-size:3.88056px;stroke-width:0.291"
+           x="42.793747"
+           y="142.55025">12</tspan><tspan
+           sodipodi:role="line"
+           style="font-size:4.93889px;stroke-width:0.291"
+           x="42.793747"
+           y="148.72386"
+           id="tspan6-1-8-8-6-7-8-4-7-1-2-9-9" /><tspan
+           sodipodi:role="line"
+           style="font-size:4.93889px;stroke-width:0.291"
+           x="42.793747"
+           y="154.89748"
+           id="tspan7-2-6-0-8-3-7-8-9-7-5-3-7" /></text>
+      <text
+         xml:space="preserve"
+         style="font-size:4.93889px;font-family:sans-serif;-inkscape-font-specification:sans-serif;text-align:start;writing-mode:lr-tb;direction:ltr;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.290999;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none"
+         x="42.793747"
+         y="150.48779"
+         id="text6-6-8-3-9-3-6-1-2-3-4-4-1-4"><tspan
+           sodipodi:role="line"
+           id="tspan5-4-8-3-0-3-5-0-4-0-9-5-9-9"
+           style="font-size:3.88056px;stroke-width:0.291"
+           x="42.793747"
+           y="150.48779">13</tspan><tspan
+           sodipodi:role="line"
+           style="font-size:4.93889px;stroke-width:0.291"
+           x="42.793747"
+           y="156.66141"
+           id="tspan6-1-8-8-6-7-8-4-7-1-2-9-9-0" /><tspan
+           sodipodi:role="line"
+           style="font-size:4.93889px;stroke-width:0.291"
+           x="42.793747"
+           y="162.83502"
+           id="tspan7-2-6-0-8-3-7-8-9-7-5-3-7-2" /></text>
+      <text
+         xml:space="preserve"
+         style="font-size:4.93889px;font-family:sans-serif;-inkscape-font-specification:sans-serif;text-align:start;writing-mode:lr-tb;direction:ltr;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.290999;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none"
+         x="42.793747"
+         y="158.42526"
+         id="text6-6-8-3-9-3-6-1-2-3-4-4-1-4-2"><tspan
+           sodipodi:role="line"
+           id="tspan5-4-8-3-0-3-5-0-4-0-9-5-9-9-1"
+           style="font-size:3.88056px;stroke-width:0.291"
+           x="42.793747"
+           y="158.42526">14</tspan><tspan
+           sodipodi:role="line"
+           style="font-size:4.93889px;stroke-width:0.291"
+           x="42.793747"
+           y="164.59888"
+           id="tspan6-1-8-8-6-7-8-4-7-1-2-9-9-0-2" /><tspan
+           sodipodi:role="line"
+           style="font-size:4.93889px;stroke-width:0.291"
+           x="42.793747"
+           y="170.77249"
+           id="tspan7-2-6-0-8-3-7-8-9-7-5-3-7-2-0" /></text>
+      <text
+         xml:space="preserve"
+         style="font-size:4.93889px;font-family:sans-serif;-inkscape-font-specification:sans-serif;text-align:start;writing-mode:lr-tb;direction:ltr;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.290999;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none"
+         x="42.793747"
+         y="166.36281"
+         id="text6-6-8-3-9-3-6-1-2-3-4-4-1-4-2-9"><tspan
+           sodipodi:role="line"
+           id="tspan5-4-8-3-0-3-5-0-4-0-9-5-9-9-1-0"
+           style="font-size:3.88056px;stroke-width:0.291"
+           x="42.793747"
+           y="166.36281">15</tspan><tspan
+           sodipodi:role="line"
+           style="font-size:4.93889px;stroke-width:0.291"
+           x="42.793747"
+           y="172.53642"
+           id="tspan6-1-8-8-6-7-8-4-7-1-2-9-9-0-2-5" /><tspan
+           sodipodi:role="line"
+           style="font-size:4.93889px;stroke-width:0.291"
+           x="42.793747"
+           y="178.71004"
+           id="tspan7-2-6-0-8-3-7-8-9-7-5-3-7-2-0-6" /></text>
+    </g>
+    <text
+       xml:space="preserve"
+       style="font-size:6.35px;font-family:sans-serif;-inkscape-font-specification:sans-serif;text-align:start;writing-mode:lr-tb;direction:ltr;text-anchor:start;fill:#b3b3b3;fill-opacity:1;stroke:none;stroke-width:0.290999;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none"
+       x="122.55466"
+       y="39.049297"
+       id="text5"><tspan
+         sodipodi:role="line"
+         id="tspan4"
+         style="font-size:6.35px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.291"
+         x="122.55466"
+         y="39.049297">Do</tspan></text>
+    <rect
+       style="fill:none;stroke:#000000;stroke-width:0.278494;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
+       id="rect1"
+       width="123.32098"
+       height="156.98495"
+       x="33.657719"
+       y="21.55382"
+       ry="2.2735989" />
+  </g>
+</svg>
